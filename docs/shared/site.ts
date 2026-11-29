@@ -38,66 +38,33 @@ export interface SiteLink {
   to: string
 }
 
-/**
- * A starter project the playground page links to.
- * @remarks
- * Templates are plain folders in the repository. StackBlitz opens them straight
- * from GitHub, so there is nothing to host or keep in sync.
- */
+/** A starter project or template with NotForm. */
 export interface SiteTemplate {
-  /** Command that copies the template into a new folder. */
-  clone: string
-
   /** One or two sentences about what the template contains. */
   description: string
 
-  /** Link to the template's folder on GitHub. */
-  github: string
-
-  /** Name shown on the playground page. */
+  /** Name shown on the template card. */
   label: string
 
-  /** Link that opens the template in StackBlitz. */
-  stackblitz: string
-}
-
-/**
- * Where the templates live inside the repository.
- * @remarks
- * Change these two folders if the templates are stored somewhere else.
- */
-const templateFolders = {
-  nuxt: { entry: 'app/app.vue', folder: 'templates/nuxt' },
-  vue: { entry: 'src/App.vue', folder: 'templates/vue' },
-}
-
-/**
- * Builds the StackBlitz and GitHub links for one template folder.
- * @param key Which template folder to describe.
- * @returns The three links every template needs.
- */
-function templateLinks(key: keyof typeof templateFolders) {
-  const { entry, folder } = templateFolders[key]
-
-  return {
-    clone: `npx giget@latest gh:${owner}/${repo}/${folder} notform-${key}`,
-    github: `${repositoryUrl}/tree/main/${folder}`,
-    stackblitz: `https://stackblitz.com/github/${owner}/${repo}/tree/main/${folder}?file=${entry}`,
-  }
+  /** Link to the template (e.g. Github, StackBlitz, etc.). */
+  url: string
 }
 
 const templates = {
-  nuxt: {
-    ...templateLinks('nuxt'),
-    description: 'A Nuxt 4 project with the @notform/nuxt module, auto-imports, and a working form.',
-    label: 'Nuxt',
+  stackblitz: {
+    nuxt: {
+      description: 'A Nuxt 4 project with the @notform/nuxt module, auto-imports, and a working form.',
+      label: 'Nuxt',
+      url: 'https://stackblitz.com/edit/notform-nuxt',
+    },
+    vue: {
+      description: 'A Vue 3 and Vite project that imports notform directly, with a working form.',
+      label: 'Vue',
+      url: 'https://stackblitz.com/edit/notform-vue',
+    },
   },
-  vue: {
-    ...templateLinks('vue'),
-    description: 'A Vue 3 and Vite project that imports notform directly, with a working form.',
-    label: 'Vue',
-  },
-} satisfies Record<string, SiteTemplate>
+
+} satisfies Record<string, Record<string, SiteTemplate> | SiteTemplate>
 
 /**
  * Every destination the site links to from more than one place, by name.
@@ -192,12 +159,6 @@ const ogImageVariants = [
  *
  * This is unrelated to Nuxt Site Config's `useSiteConfig()`, which resolves the
  * deployed URL at runtime. `siteConfig` holds the static values that feed it.
- * @example
- * ```ts
- * import { siteConfig } from '#shared/site'
- *
- * const playgroundUrl = `${siteConfig.url}${siteConfig.links.playground.to}`
- * ```
  */
 export const siteConfig = {
   /** The person or organization that maintains NotForm. */
