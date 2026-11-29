@@ -86,12 +86,6 @@ const links = {
     label: 'GitHub',
     to: repositoryUrl,
   },
-  playground: {
-    activePrefix: '/playground',
-    description: 'Open a Vue or Nuxt starter project in StackBlitz and edit it like in your own editor.',
-    label: 'Playground',
-    to: '/playground',
-  },
   releases: {
     description: 'See what changed in every NotForm release.',
     external: true,
@@ -114,7 +108,6 @@ const links = {
  */
 const navigation: readonly SiteLink[] = [
   links.docs,
-  links.playground,
   links.releases,
 ]
 

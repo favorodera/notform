@@ -13,7 +13,7 @@ import { siteConfig } from '#shared/site'
  * database or builds a SQLite index. The palette filters the sections with
  * Fuse.js.
  *
- * `links` is the first group in the palette: the playground, then one entry per
+ * `links` is the first group in the palette: the releases, then one entry per
  * top-level documentation section. Each section entry uses the section's title,
  * links to its first page, and takes its description from
  * `siteConfig.docs.sectionDescriptions`.
@@ -21,7 +21,7 @@ import { siteConfig } from '#shared/site'
  * ```ts
  * const search = useSearch()
  *
- * search.links.value[0]?.label // 'Playground'
+ * search.links.value[0]?.label // 'Releases'
  * ```
  */
 export function useSearch() {
@@ -57,7 +57,7 @@ export function useSearch() {
   })
 
   const links = computed<ContentSearchLink[]>(() => {
-    const { playground } = siteConfig.links
+    const { releases } = siteConfig.links
 
     // The collection navigation holds the top-level sections of each collection.
     const sectionLinks = collectionNavigation.value.map((section) => {
@@ -70,9 +70,10 @@ export function useSearch() {
 
     return [
       {
-        description: playground.description,
-        label: playground.label,
-        to: playground.to,
+        description: releases.description,
+        external: true,
+        label: releases.label,
+        to: releases.to,
       },
       ...sectionLinks,
     ]

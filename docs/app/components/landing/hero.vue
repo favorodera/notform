@@ -35,8 +35,6 @@ import { siteConfig } from '#shared/site'
         mbs-6 flex flex-wrap items-center justify-center gap-3
 
         sm:mbs-8 sm:gap-4
-
-        lg:mbs-12
       "
     >
       <Button
@@ -46,16 +44,6 @@ import { siteConfig } from '#shared/site'
         color="primary"
       >
         Read the Docs
-      </Button>
-
-      <Button
-        :to="siteConfig.links.playground.to"
-        size="lg"
-        icon="tabler:player-play"
-        color="primary"
-        variant="soft"
-      >
-        Try the Playground
       </Button>
     </div>
   </Container>
