@@ -19,7 +19,6 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
-    "docs:copy-repl-workers": "tsx scripts/copy-repl-workers.ts",
     "typecheck": "nuxt prepare && nuxt typecheck",
     "lint": "nuxt prepare && eslint .",
     "lint:fix": "nuxt prepare && eslint . --fix"
@@ -33,7 +32,6 @@
     "@nuxtjs/seo": "catalog:",
     "@takumi-rs/core": "catalog:",
     "@vercel/analytics": "catalog:",
-    "@vue/repl": "catalog:",
     "@vueuse/core": "catalog:",
     "better-sqlite3": "catalog:",
     "nuxt": "catalog:",
@@ -43,13 +41,16 @@
   },
   "devDependencies": {
     "@favorodera/eslint-config": "catalog:",
+    "@notform/demo-native": "workspace:*",
+    "@notform/demo-nuxt-ui": "workspace:*",
+    "@notform/demo-shadcn-vue": "workspace:*",
+    "@notform/demo-vuetify": "workspace:*",
     "@nuxt/eslint": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "nuxtseo-devtools-host": "catalog:",
     "nuxtseo-layer-devtools": "catalog:",
     "tailwindcss": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:",
     "vue-tsc": "catalog:"
   }

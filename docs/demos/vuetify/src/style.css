@@ -1,0 +1,9 @@
+/*
+ * v-app fills the viewport by default. Inside an iframe that makes the content
+ * as tall as the frame, so the docs site could never shrink the frame again.
+ */
+.v-application,
+.v-application__wrap {
+  min-height: 0 !important;
+  background: transparent !important;
+}

@@ -39,6 +39,67 @@ export interface SiteLink {
 }
 
 /**
+ * A starter project the playground page links to.
+ * @remarks
+ * Templates are plain folders in the repository. StackBlitz opens them straight
+ * from GitHub, so there is nothing to host or keep in sync.
+ */
+export interface SiteTemplate {
+  /** Command that copies the template into a new folder. */
+  clone: string
+
+  /** One or two sentences about what the template contains. */
+  description: string
+
+  /** Link to the template's folder on GitHub. */
+  github: string
+
+  /** Name shown on the playground page. */
+  label: string
+
+  /** Link that opens the template in StackBlitz. */
+  stackblitz: string
+}
+
+/**
+ * Where the templates live inside the repository.
+ * @remarks
+ * Change these two folders if the templates are stored somewhere else.
+ */
+const templateFolders = {
+  nuxt: { entry: 'app/app.vue', folder: 'templates/nuxt' },
+  vue: { entry: 'src/App.vue', folder: 'templates/vue' },
+}
+
+/**
+ * Builds the StackBlitz and GitHub links for one template folder.
+ * @param key Which template folder to describe.
+ * @returns The three links every template needs.
+ */
+function templateLinks(key: keyof typeof templateFolders) {
+  const { entry, folder } = templateFolders[key]
+
+  return {
+    clone: `npx giget@latest gh:${owner}/${repo}/${folder} notform-${key}`,
+    github: `${repositoryUrl}/tree/main/${folder}`,
+    stackblitz: `https://stackblitz.com/github/${owner}/${repo}/tree/main/${folder}?file=${entry}`,
+  }
+}
+
+const templates = {
+  nuxt: {
+    ...templateLinks('nuxt'),
+    description: 'A Nuxt 4 project with the @notform/nuxt module, auto-imports, and a working form.',
+    label: 'Nuxt',
+  },
+  vue: {
+    ...templateLinks('vue'),
+    description: 'A Vue 3 and Vite project that imports notform directly, with a working form.',
+    label: 'Vue',
+  },
+} satisfies Record<string, SiteTemplate>
+
+/**
  * Every destination the site links to from more than one place, by name.
  * @remarks
  * `satisfies` checks each entry against {@link SiteLink} while keeping the
@@ -60,7 +121,7 @@ const links = {
   },
   playground: {
     activePrefix: '/playground',
-    description: 'Try NotForm in your browser with a live Vue playground you can share.',
+    description: 'Open a Vue or Nuxt starter project in StackBlitz and edit it like in your own editor.',
     label: 'Playground',
     to: '/playground',
   },
@@ -100,15 +161,13 @@ const navigation: readonly SiteLink[] = [
  * one. A section without an entry is shown without a description.
  */
 const docsSectionDescriptions: Readonly<Record<string, string>> = {
-  '/docs/ai': 'Work with AI coding assistants using llms.txt, Markdown pages, and an agent skill.',
-  '/docs/components': 'Reference for Form, Field, ArrayField, and FieldError.',
-  '/docs/composables': 'Reference for useForm: configuration, state, and actions.',
+  '/docs/ai': 'Give AI coding assistants accurate NotForm knowledge with llms.txt and an agent skill.',
+  '/docs/api': 'Exact contracts for useForm, Form, Field, ArrayField, FieldError, and every public type.',
   '/docs/getting-started': 'Install NotForm, build your first form, and learn the ideas behind it.',
-  '/docs/guides': 'Bind inputs, validate, show errors, submit, and work with arrays and types.',
-  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, Vuetify, or your own components.',
+  '/docs/guides': 'Bind inputs, validate, show errors, submit, work with arrays and types, and fix problems.',
+  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, Vuetify, or any component library.',
   '/docs/migrations': 'Move your forms from NotForm v3 to v4.',
   '/docs/recipes': 'Complete solutions for server errors, async checks, multi-step forms, and more.',
-  '/docs/reference': 'Exported types, troubleshooting steps, and answers to common questions.',
 }
 
 /**
@@ -198,6 +257,9 @@ export const siteConfig = {
 
   /** Open Graph image variants to generate for every page. */
   ogImageVariants,
+
+  /** Starter projects listed on the playground page. */
+  templates,
 
   /** Default page title and social card title. */
   title: `${name} - ${tagline}`,

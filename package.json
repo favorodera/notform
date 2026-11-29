@@ -38,7 +38,6 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "test:watch": "turbo test:watch",
-    "docs:copy-repl-workers": "turbo run docs:copy-repl-workers",
     "preview": "turbo preview",
     "prepublishOnly": "turbo prepublishOnly",
     "ready": "pnpm install && pnpm lint && pnpm typecheck && pnpm test && pnpm build"

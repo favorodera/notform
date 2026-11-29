@@ -1,4 +1,5 @@
-const getGithubStars = defineCachedFunction(
+/** Returns the github stars count of the repo. */
+export default defineCachedEventHandler(
   async () => {
     const data = await githubFetch<{ count: number }>(`/stargazers/count`)
 
@@ -15,13 +16,9 @@ const getGithubStars = defineCachedFunction(
   },
   {
     getKey: () => {
-      return 'githubStarsGet'
+      return 'stars'
     },
     maxAge: 60 * 60 * 24, // 24 hours
-    name: 'ghStars',
+    name: 'github',
   },
 )
-
-export default defineEventHandler(() => {
-  return getGithubStars()
-})

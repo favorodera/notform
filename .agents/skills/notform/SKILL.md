@@ -1,6 +1,6 @@
 ---
 name: notform
-description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, FieldError, form.field() and form.arrayField(). Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
+description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, FieldError, form.field() and form.arrayField(), and when connecting NotForm to Nuxt UI, ShadcnVue, Vuetify, or another component library. Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
 user-invocable: true
 ---
 
@@ -21,44 +21,48 @@ Docs: `https://notform.favorodera.dev`
 
 ## Choose pages by task
 
+Sections are `getting-started`, `guides`, `recipes`, `integrations`, `api`, `migrations`, and `ai`.
+
 | Task | Read (`<section>/<page>`) |
 | --- | --- |
 | New form, setup | `getting-started/installation`, `getting-started/quickstart` |
 | Nuxt setup, type imports, aliases, auto-import problems | `getting-started/nuxt-module` |
-| How the pieces fit together | `getting-started/core-concepts` |
+| How the pieces fit: schema, input vs output, initial values, paths, baseline | `getting-started/core-concepts` |
 | Binding native inputs (checkbox, radio, select, number, file) | `guides/binding-inputs` |
-| Schema typing, input vs output, initial values | `guides/schema-input-output`, `guides/typescript`, `composables/use-form` |
-| When errors appear, debounce, validation config | `guides/validation`, `components/field` |
-| Rendering errors | `guides/errors`, `components/field-error` |
+| When errors appear, debounce, validation config, async rules, reactive schema | `guides/validation`, `api/field` |
+| Rendering or adding errors, accessible markup | `guides/errors`, `api/field-error` |
 | Submit, reset, form flags | `guides/submission-and-reset`, `guides/form-state` |
-| Repeatable or nested lists | `guides/array-fields`, `components/array-field` |
+| Repeatable or nested lists | `guides/array-fields`, `api/array-field` |
+| Typing props, passing a form to a child, naming schema types | `guides/typescript`, `api/types` |
 | Errors returned by an API | `recipes/server-errors` |
 | Confirm password, dependent fields | `recipes/cross-field-validation` |
 | Async checks such as availability | `recipes/async-validation` |
 | Editing saved data, unsaved-changes guard | `recipes/editing-existing-data` |
 | Multi-step wizard | `recipes/multi-step-forms` |
-| Custom component or wrapper | `integrations/custom-components` |
-| Nuxt UI, ShadcnVue, Vuetify | `integrations/nuxt-ui`, `integrations/shadcn-vue`, `integrations/vuetify` |
-| Component or composable contracts | `components/form`, `components/field`, `components/array-field`, `components/field-error`, `composables/use-form` |
-| Exact type names | `reference/types` |
-| Something misbehaves | `reference/troubleshooting` |
+| Custom component, reusable field wrapper, a library not listed below | `integrations/overview` |
+| Nuxt UI, ShadcnVue, Vuetify | `integrations/overview`, then `integrations/nuxt-ui`, `integrations/shadcn-vue`, or `integrations/vuetify` |
+| Exact contract of a component or composable | `api/use-form`, `api/form`, `api/field`, `api/array-field`, `api/field-error` |
+| Something misbehaves | `guides/troubleshooting` |
 | Migrating from NotForm v3 | `migrations/notform-v3`, then the page for each API it names |
+| Pointing an assistant at the docs | `ai/llms-txt`, `ai/agent-skill` |
 
 For a task that touches several rows, read each row's pages. For example, "a registration form with a repeatable phone list and API errors" needs the quickstart, array fields, and server errors.
+
+Every library page under `integrations` has the same outline: Setup, Bindings, Showing errors, three examples (text, textarea and select; checkbox, radio group and switch; array field), Notes. Each control is assigned one of three patterns defined in `integrations/overview`: native events, value events, or manual. Use that pattern, not a guess.
 
 ## Rules that are easy to break
 
 The pages explain each of these. Check them before you finish.
 
 - Create fields with `form.field(path)` and `form.arrayField(path)` and pass the instance to `Field` or `ArrayField`. `Form` provides no context, and `Field` has no `path` prop.
-- Bind `field.model` and spread `field.events`, with `v-model` first.
+- Bind `field.model` and spread `field.events`, with `v-model` first. A control that emits only `update:modelValue` needs explicit handlers instead.
 - Schema **input** is what users edit (`form.values`). Schema **output** is what `onSubmit` receives.
 - Give `initialValues` for every bound field.
 - Array items: key by `item.id`, and change the array only through its methods.
 - `field.model` writes and `form.setValue` do not validate.
 - Field config is read once, on the first `form.field(path, config)` call for that path.
-- Show field errors with `<FieldError :errors="field" />`, and form-level errors from `form.errors`.
-- NotForm must be the only owner of a form's state. Do not combine it with another form library or with a component library's own form validation on the same form.
+- Show field errors with `<FieldError :errors="field" />`, and form-level errors from `form.errors`. A component library that renders its own error text takes the messages from `field.errors`.
+- NotForm must be the only owner of a form's state. Do not combine it with another form library, or with a component library's own form validation (`UForm`, `v-form` and `rules`), on the same form.
 - Import only from the public package exports for the current stack. Do not use internal modules.
 - In Nuxt, import types from `@notform/nuxt`; the module re-exports the public `notform` types.
 

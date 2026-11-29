@@ -1,0 +1,19 @@
+/*
+ * Layout rules every demo shares. The docs site reads the height of <body> to
+ * size the iframe, so nothing here may depend on the viewport height.
+ */
+html,
+body {
+  margin: 0;
+  height: auto;
+  background: transparent;
+}
+
+body {
+  box-sizing: border-box;
+  padding: 1rem;
+}
+
+#app {
+  display: flow-root;
+}

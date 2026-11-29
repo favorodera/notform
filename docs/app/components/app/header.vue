@@ -18,18 +18,18 @@ const collection = computed<ContentCollectionName | undefined>(() => {
 
 const navigation = useCollectionNavigation(collection)
 
-const numberFormatter = new Intl.NumberFormat('en', {
-  maximumFractionDigits: 1,
-  notation: 'compact',
-})
-
 const githubStars = useFetch('/api/github/stars', {
   default: () => {
     return '20' // shown while pending or on error
   },
-  key: 'github-stars',
+  key: 'github:stars',
   lazy: true, // don't block navigation
   transform: (stars: number) => {
+    const numberFormatter = new Intl.NumberFormat('en', {
+      maximumFractionDigits: 1,
+      notation: 'compact',
+    })
+
     return numberFormatter.format(stars)
   },
 })
@@ -146,10 +146,10 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
 
       <ClientOnly>
         <LazyContentSearch
+          :files="search.files.value"
           :links="search.links.value"
           :navigation="search.navigation.value"
-          :search="search.search"
-          :search-status="search.status.value"
+          :loading="search.status.value === 'pending'"
           :color-mode="false"
           placeholder="Search documentation..."
         />
@@ -173,10 +173,7 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
       />
     </template>
 
-    <!--
-      Mobile menu. Links first, then the documentation tree (docs routes only),
-      then the sponsor card.
-    -->
+    <!-- Mobile menu. Links first, then the route tree, then the sponsor card. -->
     <template #body>
       <NavigationMenu
         :items="mobileNavigationItems"

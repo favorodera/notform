@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineOrganization } from 'nuxt-schema-org/schema'
+import { legacyRedirects } from './shared/redirects'
 import { siteConfig } from './shared/site'
 
 export default defineNuxtConfig({
@@ -83,6 +84,13 @@ export default defineNuxtConfig({
   ogImage: {
     zeroRuntime: true,
   },
+  // Moved pages keep working: see shared/redirects.ts.
+  routeRules: Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
+    return [
+      [from, { redirect: { statusCode: 301, to } }],
+      [`${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } }],
+    ]
+  })),
   schemaOrg: {
     identity: defineOrganization({
       description: siteConfig.description,
@@ -107,18 +115,15 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
   },
-  typescript: {
-    nodeTsConfig: {
-      include: ['./scripts'],
-    },
-  },
   ui: {
     prefix: '',
   },
   vite: {
     optimizeDeps: {
-      exclude: ['@vue/repl'],
-      include: ['@vueuse/core'],
+      include: [
+        '@vueuse/core',
+        '@nuxt/content > @nuxtjs/mdc > unified > extend',
+      ],
     },
     plugins: [tailwindcss()],
   },

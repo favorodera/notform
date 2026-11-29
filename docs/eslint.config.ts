@@ -7,7 +7,8 @@ const config = defineConfig({
       'vue/no-mutating-props': 'off',
     },
   },
-  ignores: ['public/playground/'],
+  // Built demo output, and the component sources the shadcn-vue CLI generates.
+  ignores: ['public/demos/', 'demos/shadcn-vue/src/components/ui/', 'demos/*/*.d.ts'],
   tailwind: {
     settings: {
       entryPoint: 'app/assets/css/index.css',

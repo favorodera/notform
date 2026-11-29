@@ -1,24 +1,25 @@
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { ContentSearchLink } from '@nuxt/ui'
+import type { ContentSearchFile, ContentSearchLink } from '@nuxt/ui'
 import { contentCollectionNames } from '#shared/content-collections'
 import { siteConfig } from '#shared/site'
 
 /**
  * Creates the shared documentation search and collection navigation state.
- * @returns Search state and actions for the documentation header.
+ * @returns Search state for the documentation header.
  * @remarks
- * Navigation and search indexing start lazily when the content search opens.
- * This keeps route navigation responsive until the user needs search.
+ * Nothing is requested until the search palette opens. Then two small requests
+ * run: the navigation tree and the text sections of every collection. Both are
+ * plain JSON from `/api/content/*`, so the browser never downloads the content
+ * database or builds a SQLite index. The palette filters the sections with
+ * Fuse.js.
  *
- * `links` is shown as the first group in the search palette. It holds the
- * playground, then one entry per top-level documentation section. Each section
- * entry uses the section's title, links to its first page, and takes its
- * description from `siteConfig.docs.sectionDescriptions`. The section entries
- * appear once the navigation has loaded, which happens when the search opens.
+ * `links` is the first group in the palette: the playground, then one entry per
+ * top-level documentation section. Each section entry uses the section's title,
+ * links to its first page, and takes its description from
+ * `siteConfig.docs.sectionDescriptions`.
  * @example
  * ```ts
  * const search = useSearch()
- * await search.search('validation')
  *
  * search.links.value[0]?.label // 'Playground'
  * ```
@@ -31,10 +32,23 @@ export function useSearch() {
     return useCollectionNavigation(collection, false)
   })
 
-  const searchCollections = useSearchCollection(contentCollectionNames, {
-    ignoredTags: ['style'],
-    immediate: false,
-  })
+  const sections = useLazyAsyncData<ContentSearchFile[]>(
+    'content-search-sections',
+    async () => {
+      const results = await Promise.all(contentCollectionNames.map((collection) => {
+        return $fetch<ContentSearchFile[]>(`/api/content/${collection}/search`)
+      }))
+
+      return results.flat()
+    },
+    {
+      default() {
+        return []
+      },
+      immediate: false,
+      server: false,
+    },
+  )
 
   const collectionNavigation = computed(() => {
     return collectionsNavigations.flatMap((navigation) => {
@@ -64,27 +78,31 @@ export function useSearch() {
     ]
   })
 
-  watch(contentSearch.open, (isOpen) => {
+  watch(contentSearch.open, async (isOpen) => {
     if (!isOpen) {
       return
     }
 
-    if (searchCollections.status.value === 'idle') {
-      searchCollections.init()
+    const requests: Promise<unknown>[] = []
+
+    if (sections.status.value === 'idle') {
+      requests.push(sections.execute())
     }
 
     for (const navigation of collectionsNavigations) {
       if (navigation.status.value === 'idle') {
-        navigation.execute()
+        requests.push(navigation.execute())
       }
     }
+
+    await Promise.all(requests)
   }, { immediate: true })
 
   return {
+    files: sections.data,
     links,
     navigation: collectionNavigation,
-    search: searchCollections.search,
-    status: searchCollections.status,
+    status: sections.status,
   }
 }
 

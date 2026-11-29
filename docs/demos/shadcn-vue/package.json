@@ -1,0 +1,29 @@
+{
+  "name": "@notform/demo-shadcn-vue",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "add:components": "shadcn-vue add button checkbox field input input-group radio-group select switch",
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@lucide/vue": "catalog:",
+    "@vueuse/core": "catalog:",
+    "class-variance-authority": "catalog:",
+    "cn": "catalog:",
+    "notform": "workspace:*",
+    "reka-ui": "catalog:",
+    "shadcn-vue": "catalog:",
+    "tw-animate-css": "catalog:",
+    "vue": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

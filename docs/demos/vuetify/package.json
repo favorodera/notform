@@ -1,0 +1,20 @@
+{
+  "name": "@notform/demo-vuetify",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@mdi/font": "catalog:",
+    "notform": "workspace:*",
+    "vue": "catalog:",
+    "vuetify": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -1,0 +1,132 @@
+/* Just enough styling to make plain HTML inputs readable. */
+
+:root {
+  --fg: #171717;
+  --muted: #737373;
+  --border: #d4d4d4;
+  --accent: #171717;
+  --accent-fg: #fff;
+  --error: #dc2626;
+  --surface: #f5f5f5;
+
+  font: 15px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+html.dark {
+  --fg: #fafafa;
+  --muted: #a3a3a3;
+  --border: #404040;
+  --accent: #fafafa;
+  --accent-fg: #0a0a0a;
+  --error: #f87171;
+  --surface: #171717;
+}
+
+body {
+  color: var(--fg);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-inline-size: 28rem;
+}
+
+.field,
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+label,
+legend {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+input:not([type='checkbox'], [type='radio'], [type='file']),
+textarea,
+select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 1px;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  > input {
+    flex: 1;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.button {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.875rem;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.result {
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--surface);
+  font-size: 0.75rem;
+  overflow-x: auto;
+}
