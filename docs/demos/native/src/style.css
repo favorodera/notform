@@ -130,5 +130,6 @@ button:focus-visible {
   border-radius: 0.375rem;
   background: var(--surface);
   font-size: 0.75rem;
+  /* eslint-disable-next-line css/prefer-logical-properties */
   overflow-x: auto;
 }

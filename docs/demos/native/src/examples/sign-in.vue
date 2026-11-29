@@ -85,7 +85,7 @@ const form = useForm({
         Reset
       </button>
 
-       <button
+      <button
         type="submit"
         class="button button-primary"
         :disabled="form.isSubmitting"

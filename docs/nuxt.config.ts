@@ -65,8 +65,8 @@ export default defineNuxtConfig({
   },
   mdc: {
     highlight: {
-      shikiEngine: 'javascript',
       noApiRoute: false,
+      shikiEngine: 'javascript',
       theme: {
         dark: 'material-theme-palenight',
         default: 'material-theme-lighter',
