@@ -116,13 +116,15 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
   ui: {
+    experimental: {
+      componentDetection: true,
+    },
     prefix: '',
   },
   vite: {
     optimizeDeps: {
       include: [
         '@vueuse/core',
-        '@nuxt/content > @nuxtjs/mdc > unified > extend',
       ],
     },
     plugins: [tailwindcss()],

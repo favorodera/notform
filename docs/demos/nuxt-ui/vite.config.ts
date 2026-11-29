@@ -13,7 +13,20 @@ export default defineConfig({
     ui({
       // the harness switches the `dark` class from the docs site's theme
       colorMode: false,
-      ui: { colors: { neutral: 'neutral', primary: 'neutral' } },
+      experimental: {
+        componentDetection: true,
+      },
+      ui: {
+        colors: {
+          error: 'red',
+          info: 'blue',
+          neutral: 'neutral',
+          primary: 'neutral',
+          secondary: 'neutral',
+          success: 'emerald',
+          warning: 'amber',
+        },
+      },
     }),
   ],
   resolve: { dedupe: ['vue'] },
