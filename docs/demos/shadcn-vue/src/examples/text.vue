@@ -132,6 +132,7 @@ const form = useForm({
           </FieldLabel>
 
           <!-- the trigger is the focusable element: it takes the id and reports blur -->
+          <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
           <Select
             v-model="field.model"
             @update:model-value="field.events.onChange"

@@ -5,10 +5,15 @@ const config = defineConfig({
   codeInMarkdown: {
     overrides: {
       'vue/no-mutating-props': 'off',
+      'vue/no-unused-properties': 'off',
     },
   },
   // Built demo output, and the component sources the shadcn-vue CLI generates.
-  ignores: ['public/demos/', 'demos/shadcn-vue/src/components/ui/', 'demos/*/*.d.ts'],
+  ignores: [
+    'public/demos/',
+    'demos/shadcn-vue/src/components/ui/',
+    'demos/*/*.d.ts',
+  ],
   tailwind: {
     settings: {
       entryPoint: 'app/assets/css/index.css',
@@ -22,3 +27,10 @@ const config = defineConfig({
 })
 
 export default withNuxt(config)
+  .append({
+    files: ['demos/**/*'],
+    rules: {
+      'tailwind/no-unknown-classes': 'off',
+      'unicorn/max-nested-calls': 'off',
+    },
+  })

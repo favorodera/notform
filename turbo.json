@@ -29,7 +29,8 @@
     "dev": {
       "dependsOn": ["^build"],
       "persistent": true,
-      "cache": false
+      "cache": false,
+      "outputs": ["docs/public/demos/**"]
     },
     "preview": {
       "dependsOn": ["build"],

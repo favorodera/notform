@@ -33,7 +33,7 @@ const form = useForm({
     acceptTerms: z.boolean().refine((value) => {
       return value === true
     }, 'You must accept the terms.'),
-    avatar: z.instanceof(File, { error: 'Choose an image.' }),
+    avatar: z.file({ error: 'Choose an image.' }),
     birthday: z.string().min(1, 'Pick a date.'),
     country: z.string().min(1, 'Choose a country.'),
     interests: z.array(z.string()).min(1, 'Pick at least one.'),
@@ -270,7 +270,7 @@ const form = useForm({
           type="file"
           accept="image/*"
           @change="(event) => {
-            field.model = (event.target as HTMLInputElement).files?.[0]
+            field.model = (event.target as HTMLInputElement).files?.[0] as File
             field.events.onChange()
           }"
           @blur="field.events.onBlur"

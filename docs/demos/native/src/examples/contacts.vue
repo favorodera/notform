@@ -12,7 +12,9 @@ const form = useForm({
   },
   schema: z.object({
     contacts: z
-      .array(z.object({ email: z.email('Enter a valid email address.') }))
+      .array(z.object({
+        email: z.email('Enter a valid email address.'),
+      }))
       .min(1, 'Add at least one contact.'),
   }),
 })
