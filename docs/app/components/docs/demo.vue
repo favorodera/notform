@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 import { useEventListener } from '@vueuse/core'
 
 /**
@@ -65,10 +66,10 @@ const { data: markdown } = await useAsyncData(key, async () => {
 
   const source = await loadSource()
 
-  return `\`\`\`vue\n${source.trimEnd()}\n\`\`\``
+  return parseMarkdown(`\`\`\`vue\n${source.trimEnd()}\n\`\`\``)
 })
 
-const frame = useTemplateRef<HTMLIFrameElement>('frame')
+const frame = useTemplateRef('frame')
 
 /** Set after mount, so the iframe is never part of the server-rendered page. */
 const src = ref<string>()
@@ -110,47 +111,48 @@ useEventListener('message', (event: MessageEvent) => {
 </script>
 
 <template>
-  <div class="my-5">
-    <ProseCodePreview
-      v-if="markdown"
-      :ui="{
-        root: 'my-0',
-        preview: 'block overflow-hidden p-0',
-        code: '[&_div]:my-0 [&_pre]:rounded-t-none',
-      }"
-    >
-      <iframe
-        v-if="src"
-        ref="frame"
-        :src="src"
-        :title="`Live demo: ${name}`"
-        class="block border-0 bg-default inline-full"
-        loading="lazy"
-        :style="{ height: `${height}px` }"
-        @load="sendTheme"
-      />
+  <ProseCodePreview
+    v-if="markdown"
+    :ui="{
+      root: 'my-0',
+      preview: 'block p-0',
+      code: '[&_div]:my-0 [&_pre]:rounded-t-none',
+    }"
+  >
+    <iframe
+      v-if="src"
+      ref="frame"
+      :src="src"
+      :title="`Live demo: ${name}`"
+      class="block border-0 bg-default inline-full"
+      loading="lazy"
+      :style="{ height: `${height}px` }"
+      @load="sendTheme"
+    />
 
-      <div
-        v-else
-        aria-hidden="true"
-        class="bg-default inline-full"
-        :style="{ height: `${height}px` }"
-      />
-
-      <template #code>
-        <ProseCodeCollapse>
-          <ClientOnly>
-            <MDC :value="markdown" />
-          </ClientOnly>
-        </ProseCodeCollapse>
-      </template>
-    </ProseCodePreview>
-
-    <p
+    <Empty
       v-else
-      class="text-sm text-error"
-    >
-      Demo not found: docs/demos/{{ library }}/src/examples/{{ name }}.vue
-    </p>
-  </div>
+      loading
+      title="Loading demo..."
+      variant="naked"
+      :style="{ height: `${height}px` }"
+      size="sm"
+    />
+
+    <template #code>
+      <ProseCodeCollapse>
+        <MDCRenderer v-bind="markdown" />
+      </ProseCodeCollapse>
+    </template>
+  </ProseCodePreview>
+
+  <Empty
+    v-else
+    icon="i-lucide-file-x"
+    title="Demo not found"
+    :description="`docs/demos/${library}/src/examples/${name}.vue`"
+    variant="outline"
+    class="inline-full"
+    size="sm"
+  />
 </template>

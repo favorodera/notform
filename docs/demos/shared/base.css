@@ -5,15 +5,21 @@
 html,
 body {
   margin: 0;
-  block-size: auto;
+  block-size: 100%;
   background: transparent;
 }
 
 body {
   box-sizing: border-box;
   padding: 1rem;
+  display: grid;
 }
 
 #app {
-  display: flow-root;
+  block-size: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
 }
+
+

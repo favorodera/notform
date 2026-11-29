@@ -29,6 +29,7 @@
     "@iconify-json/vscode-icons": "catalog:",
     "@nuxt/content": "catalog:",
     "@nuxt/ui": "catalog:",
+    "@nuxtjs/mdc": "catalog:",
     "@nuxtjs/seo": "catalog:",
     "@takumi-rs/core": "catalog:",
     "@vercel/analytics": "catalog:",
@@ -41,10 +42,6 @@
   },
   "devDependencies": {
     "@favorodera/eslint-config": "catalog:",
-    "@notform/demo-native": "workspace:*",
-    "@notform/demo-nuxt-ui": "workspace:*",
-    "@notform/demo-shadcn-vue": "workspace:*",
-    "@notform/demo-vuetify": "workspace:*",
     "@nuxt/eslint": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",

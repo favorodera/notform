@@ -39,6 +39,8 @@ const form = useForm({
           :id="field.path"
           v-model="field.model"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
+          placeholder="Enter your email"
           autocomplete="email"
           type="email"
         >
@@ -60,7 +62,9 @@ const form = useForm({
         <input
           :id="field.path"
           v-model="field.model"
+          placeholder="Enter your password"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
           autocomplete="current-password"
           type="password"
         >
@@ -74,19 +78,19 @@ const form = useForm({
 
     <div class="actions">
       <button
-        type="submit"
-        class="button button-primary"
-        :disabled="form.isSubmitting"
-      >
-        {{ form.isSubmitting ? 'Signing in...' : 'Sign in' }}
-      </button>
-
-      <button
         type="reset"
         class="button"
         :disabled="form.isSubmitting"
       >
         Reset
+      </button>
+
+       <button
+        type="submit"
+        class="button button-primary"
+        :disabled="form.isSubmitting"
+      >
+        {{ form.isSubmitting ? 'Signing in...' : 'Sign in' }}
       </button>
     </div>
 

@@ -63,9 +63,20 @@ export default defineNuxtConfig({
     failOnError: true,
     showLiveInspections: true,
   },
+  mdc: {
+    highlight: {
+      shikiEngine: 'javascript',
+      noApiRoute: false,
+      theme: {
+        dark: 'material-theme-palenight',
+        default: 'material-theme-lighter',
+      },
+    },
+  },
   modules: [
     '@nuxtjs/seo',
     '@nuxt/ui',
+    '@nuxtjs/mdc',
     '@nuxt/content',
     '@vercel/analytics',
     '@nuxt/eslint',
@@ -123,9 +134,7 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: [
-        '@vueuse/core',
-      ],
+      include: ['@vueuse/core'],
     },
     plugins: [tailwindcss()],
   },
