@@ -49,7 +49,7 @@ html.dark {
 
 @utility focus-ring {
   &:focus-visible {
-    @apply ring-3 ring-ring/50 outline-hidden;
+    @apply ring-ring/50 ring-3 outline-hidden;
   }
 }
 
@@ -68,7 +68,7 @@ html.dark {
   }
 
   legend {
-    @apply mb-2 p-0;
+    @apply mbe-2 p-0;
   }
 
   fieldset {
@@ -78,11 +78,32 @@ html.dark {
   input:not([type='checkbox'], [type='radio'], [type='file']),
   textarea,
   select {
-    @apply inline-full border border-input bg-transparent px-3 py-1 text-base text-inherit transition-[color,box-shadow];
-    @apply placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground;
-    @apply focus-ring focus-visible:border-ring dark:bg-input/30;
-    @apply aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30;
-    @apply disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+    @apply
+      border-input border bg-transparent px-3 py-1 text-base text-inherit
+      transition-[color,box-shadow] inline-full
+    ;
+    @apply
+      placeholder:text-muted-foreground
+
+      selection:text-primary-foreground selection:bg-primary
+    ;
+    @apply
+      focus-ring
+
+      dark:bg-input/30
+
+      focus-visible:border-ring
+    ;
+    @apply
+      aria-invalid:border-destructive
+
+      aria-invalid:focus-visible:ring-destructive/30
+    ;
+    @apply
+      disabled:cursor-not-allowed disabled:opacity-50
+
+      md:text-sm
+    ;
   }
 
   input:not([type='checkbox'], [type='radio'], [type='file']),
@@ -91,18 +112,18 @@ html.dark {
   }
 
   textarea {
-    @apply min-block-16 py-2;
+    @apply py-2 min-block-16;
   }
 
   input[type='checkbox'],
   input[type='radio'] {
-    @apply size-4 accent-primary;
+    @apply accent-primary block-4 inline-4;
   }
 }
 
 @layer components {
   .stack {
-    @apply mx-auto flex inline-full max-inline-md flex-col gap-4 p-4;
+    @apply mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md;
   }
 
   .field {
@@ -126,20 +147,34 @@ html.dark {
   }
 
   .button {
-    @apply inline-flex block-9 shrink-0 cursor-pointer items-center justify-center gap-2 border border-input bg-transparent px-4 text-sm font-medium whitespace-nowrap text-inherit transition-colors;
-    @apply focus-ring hover:bg-muted disabled:pointer-events-none disabled:opacity-50;
+    @apply
+      border-input inline-flex shrink-0 cursor-pointer items-center
+      justify-center gap-2 border bg-transparent px-4 text-sm font-medium
+      whitespace-nowrap text-inherit transition-colors block-9
+    ;
+    @apply
+      focus-ring
+
+      hover:bg-muted
+
+      disabled:pointer-events-none disabled:opacity-50
+    ;
   }
 
   .button-primary {
-    @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90;
+    @apply
+      text-primary-foreground border-primary bg-primary
+
+      hover:bg-primary/90
+    ;
   }
 
   .error {
-    @apply text-sm text-destructive;
+    @apply text-destructive text-sm;
   }
 
   .status {
-    @apply m-0 text-center text-sm text-muted-foreground;
+    @apply text-muted-foreground m-0 text-center text-sm;
   }
 
   .result {
