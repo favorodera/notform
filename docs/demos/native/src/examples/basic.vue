@@ -8,7 +8,8 @@ const signedInAs = ref<string>()
 const form = useForm({
   initialValues: { email: '', password: '' },
   async onSubmit(data) {
-    // Replace this wait with your API call.
+    signedInAs.value = undefined
+
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
@@ -20,11 +21,6 @@ const form = useForm({
     password: z.string().min(8, 'Use at least 8 characters.'),
   }),
 })
-
-function onReset() {
-  void form.reset()
-  signedInAs.value = undefined
-}
 </script>
 
 <template>
@@ -32,7 +28,6 @@ function onReset() {
     :form="form"
     novalidate
     class="stack"
-    @reset.prevent="onReset"
   >
     <Field
       v-slot="{ field }"

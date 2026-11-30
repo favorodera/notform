@@ -14,6 +14,8 @@
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.577 0.245 27.325);
+  --success: oklch(0.527 0.154 150.069);
+  --warning: oklch(0.555 0.163 48.998);
 }
 
 html.dark {
@@ -27,6 +29,8 @@ html.dark {
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.792 0.209 151.711);
+  --warning: oklch(0.828 0.189 84.429);
 }
 
 @theme {
@@ -45,6 +49,8 @@ html.dark {
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
 }
 
 @utility focus-ring {
@@ -78,32 +84,11 @@ html.dark {
   input:not([type='checkbox'], [type='radio'], [type='file']),
   textarea,
   select {
-    @apply
-      border-input border bg-transparent px-3 py-1 text-base text-inherit
-      transition-[color,box-shadow] inline-full
-    ;
-    @apply
-      placeholder:text-muted-foreground
-
-      selection:text-primary-foreground selection:bg-primary
-    ;
-    @apply
-      focus-ring
-
-      dark:bg-input/30
-
-      focus-visible:border-ring
-    ;
-    @apply
-      aria-invalid:border-destructive
-
-      aria-invalid:focus-visible:ring-destructive/30
-    ;
-    @apply
-      disabled:cursor-not-allowed disabled:opacity-50
-
-      md:text-sm
-    ;
+    @apply border-input border bg-transparent px-3 py-1 text-base text-inherit transition-[color,box-shadow] inline-full;
+    @apply placeholder:text-muted-foreground selection:text-primary-foreground selection:bg-primary;
+    @apply focus-ring dark:bg-input/30 focus-visible:border-ring;
+    @apply aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30;
+    @apply disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
   }
 
   input:not([type='checkbox'], [type='radio'], [type='file']),
@@ -147,26 +132,12 @@ html.dark {
   }
 
   .button {
-    @apply
-      border-input inline-flex shrink-0 cursor-pointer items-center
-      justify-center gap-2 border bg-transparent px-4 text-sm font-medium
-      whitespace-nowrap text-inherit transition-colors block-9
-    ;
-    @apply
-      focus-ring
-
-      hover:bg-muted
-
-      disabled:pointer-events-none disabled:opacity-50
-    ;
+    @apply border-input inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 border bg-transparent px-4 text-sm font-medium whitespace-nowrap text-inherit transition-colors block-9;
+    @apply focus-ring hover:bg-muted disabled:pointer-events-none disabled:opacity-50;
   }
 
   .button-primary {
-    @apply
-      text-primary-foreground border-primary bg-primary
-
-      hover:bg-primary/90
-    ;
+    @apply text-primary-foreground border-primary bg-primary hover:bg-primary/90;
   }
 
   .error {
@@ -175,6 +146,14 @@ html.dark {
 
   .status {
     @apply text-muted-foreground m-0 text-center text-sm;
+  }
+
+  .status-pending {
+    @apply text-warning;
+  }
+
+  .status-success {
+    @apply text-success;
   }
 
   .result {

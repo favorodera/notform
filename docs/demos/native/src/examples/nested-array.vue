@@ -22,6 +22,8 @@ const form = useForm({
     groups: [{ members: [{ email: '' }], name: '' }],
   },
   async onSubmit(data) {
+    saved.value = undefined
+
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
@@ -38,11 +40,6 @@ const form = useForm({
   },
   schema,
 })
-
-function onReset() {
-  void form.reset()
-  saved.value = undefined
-}
 </script>
 
 <template>
@@ -50,7 +47,6 @@ function onReset() {
     :form="form"
     novalidate
     class="stack"
-    @reset.prevent="onReset"
   >
     <ArrayField
       v-slot="{ arrayField: groups }"
@@ -212,16 +208,6 @@ function onReset() {
           @click="groups.append({ name: '', members: [{ email: '' }] })"
         >
           Add group
-        </button>
-      </div>
-
-      <div class="actions">
-        <button
-          type="reset"
-          :disabled="form.isSubmitting"
-          class="button"
-        >
-          Reset
         </button>
 
         <button

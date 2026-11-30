@@ -8,6 +8,8 @@ const savedCount = ref<number>()
 const form = useForm({
   initialValues: { contacts: [{ email: '' }] },
   async onSubmit(data) {
+    savedCount.value = undefined
+
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
@@ -22,11 +24,6 @@ const form = useForm({
       .min(1, 'Add at least one contact.'),
   }),
 })
-
-function onReset() {
-  void form.reset()
-  savedCount.value = undefined
-}
 </script>
 
 <template>
@@ -34,7 +31,6 @@ function onReset() {
     :form="form"
     novalidate
     class="stack"
-    @reset.prevent="onReset"
   >
     <ArrayField
       v-slot="{ arrayField }"
@@ -111,16 +107,6 @@ function onReset() {
           @click="arrayField.append({ email: '' })"
         >
           Add contact
-        </button>
-      </div>
-
-      <div class="actions">
-        <button
-          type="reset"
-          :disabled="form.isSubmitting"
-          class="button"
-        >
-          Reset
         </button>
 
         <button

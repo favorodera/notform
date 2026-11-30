@@ -27,6 +27,8 @@ const form = useForm({
     quantity: 1,
   },
   async onSubmit(data) {
+    submittedValues.value = undefined
+
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
@@ -47,11 +49,6 @@ const form = useForm({
     quantity: z.number('Enter a number.').min(1, 'Order at least one.'),
   }),
 })
-
-function onReset() {
-  void form.reset()
-  submittedValues.value = undefined
-}
 </script>
 
 <template>
@@ -59,7 +56,6 @@ function onReset() {
     :form="form"
     novalidate
     class="stack"
-    @reset.prevent="onReset"
   >
     <!-- text -->
     <Field
