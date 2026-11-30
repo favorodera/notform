@@ -1,7 +1,10 @@
 {
-  "name": "@notform/demo-shadcn-vue",
+  "name": "@demo/shadcn-vue",
   "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=24.0.0 <27.0.0"
+  },
   "scripts": {
     "add:components": "shadcn-vue add button checkbox field input input-group radio-group select switch",
     "build": "vite build",

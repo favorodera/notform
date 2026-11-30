@@ -27,8 +27,7 @@
     }
   },
   "scripts": {
-    "dev": "turbo dev",
-    "dev:all": "turbo dev play",
+    "dev": "turbo dev play",
     "play": "turbo play",
     "build": "turbo build",
     "lint": "pnpm lint:root && turbo lint",
