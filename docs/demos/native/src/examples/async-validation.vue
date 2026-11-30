@@ -82,7 +82,7 @@ const form = useForm({
       })"
     >
       <div class="field">
-        <div class="row justify-between items-center w-full">
+        <div class="row items-center justify-between inline-full">
           <label :for="field.path">Username</label>
 
           <span
@@ -106,6 +106,7 @@ const form = useForm({
           :id="field.path"
           v-model="field.model"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
           type="text"
           placeholder="Enter your username"
           autocomplete="username"
@@ -130,6 +131,7 @@ const form = useForm({
           v-model="field.model"
           v-bind="field.events"
           placeholder="Enter your email"
+          :disabled="form.isSubmitting"
           autocomplete="email"
           type="email"
         >

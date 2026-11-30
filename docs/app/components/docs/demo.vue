@@ -80,7 +80,7 @@ const src = ref<string>()
 const reportedHeight = ref(0)
 
 const height = computed(() => {
-  return Math.max(Number(props.minHeight) || 0, reportedHeight.value || 280)
+  return Math.max(Number(props.minHeight) || 0, reportedHeight.value || 320)
 })
 
 onMounted(() => {
