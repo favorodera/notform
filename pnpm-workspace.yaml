@@ -14,52 +14,52 @@ packages:
 nodeOptions: --max_old_space_size=4096
 
 catalog:
-  '@ai-sdk/google': ^4.0.122
-  '@favorodera/eslint-config': ^3.6.0
-  '@iconify-json/simple-icons': ^1.2.103
-  '@iconify-json/tabler': ^1.2.46
-  '@iconify-json/vscode-icons': ^1.2.99
+  '@ai-sdk/google': ^4.0.128
+  '@favorodera/eslint-config': ^3.6.1
+  '@iconify-json/simple-icons': ^1.2.104
+  '@iconify-json/tabler': ^1.2.47
+  '@iconify-json/vscode-icons': ^1.2.100
   '@nuxt/content': ^3.17.0
   '@nuxt/eslint': ^1.17.0
-  '@nuxt/kit': ^4.6.4
+  '@nuxt/kit': ^4.7.0
   '@nuxt/module-builder': ^1.0.4
-  '@nuxt/schema': ^4.6.4
-  '@nuxt/ui': ^4.13.0
-  '@nuxtjs/seo': ^6.0.1
+  '@nuxt/schema': ^4.7.0
+  '@nuxt/ui': ^4.13.1
+  '@nuxtjs/seo': ^6.1.0
   '@standard-schema/spec': ^1.1.0
   '@tailwindcss/vite': ^4.3.5
-  '@takumi-rs/core': ^2.21.0
-  '@types/node': ^26.6.6
+  '@takumi-rs/core': ^2.22.1
+  '@types/node': ^26.6.11
   '@vercel/analytics': ^2.0.1
   '@vitejs/plugin-vue': ^6.0.11
-  '@vitest/coverage-v8': ^5.1.1
-  '@vitest/ui': ^5.1.1
+  '@vitest/coverage-v8': ^5.1.2
+  '@vitest/ui': ^5.1.2
   '@vue/repl': ^4.7.2
   '@vue/test-utils': ^2.6.0
-  '@vueuse/core': ^15.0.0
-  ai: ^7.0.177
+  '@vueuse/core': ^15.1.0
+  ai: ^7.0.183
   better-sqlite3: ^13.2.0
   dequal: ^2.0.3
   dot-prop: ^10.2.0
   eslint: ^10.15.0
   happy-dom: ^21.0.4
   klona: ^2.0.6
-  nuxt: ^4.6.4
-  nuxt-schema-org: ^7.0.1
+  nuxt: ^4.7.0
+  nuxt-schema-org: ^7.1.2
   nuxtseo-devtools-host: ^1.0.3
   nuxtseo-layer-devtools: ^6.0.2
   pkg-pr-new: ^0.0.94
-  relizy: ^2.3.0
+  relizy: ^2.4.0
   tailwindcss: ^4.3.5
   tsdown: ^0.23.7
   tsx: ^4.23.15
   turbo: ^2.11.13
   type-fest: ^6.0.3
   typescript: ^6.0.3
-  vite: ^8.3.8
-  vitest: ^5.1.1
-  vue: ^3.5.45
-  vue-router: ^5.5.1
+  vite: ^8.4.0
+  vitest: ^5.1.2
+  vue: ^3.5.46
+  vue-router: ^5.5.3
   vue-tsc: ^3.3.14
 
 allowBuilds:

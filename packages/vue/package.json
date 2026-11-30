@@ -48,7 +48,7 @@
     "prepublishOnly": "pnpm run build"
   },
   "peerDependencies": {
-    "vue": "^3.5.45"
+    "vue": "^3.5.46"
   },
   "dependencies": {
     "@standard-schema/spec": "catalog:",
