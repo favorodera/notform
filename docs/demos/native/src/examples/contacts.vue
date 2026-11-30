@@ -7,7 +7,11 @@ const savedCount = ref<number>()
 
 const form = useForm({
   initialValues: { contacts: [{ email: '' }] },
-  onSubmit(data) {
+  async onSubmit(data) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 800)
+    })
+
     savedCount.value = data.contacts.length
   },
   schema: z.object({
@@ -18,6 +22,11 @@ const form = useForm({
       .min(1, 'Add at least one contact.'),
   }),
 })
+
+function onReset() {
+  void form.reset()
+  savedCount.value = undefined
+}
 </script>
 
 <template>
@@ -25,6 +34,7 @@ const form = useForm({
     :form="form"
     novalidate
     class="stack"
+    @reset.prevent="onReset"
   >
     <ArrayField
       v-slot="{ arrayField }"
@@ -53,7 +63,7 @@ const form = useForm({
               type="button"
               class="button"
               aria-label="Move up"
-              :disabled="item.index === 0"
+              :disabled="item.index === 0 || form.isSubmitting"
               @click="arrayField.move(item.index, item.index - 1)"
             >
               &uarr;
@@ -63,7 +73,7 @@ const form = useForm({
               type="button"
               class="button"
               aria-label="Move down"
-              :disabled="item.index === arrayField.items.length - 1"
+              :disabled="item.index === arrayField.items.length - 1 || form.isSubmitting"
               @click="arrayField.move(item.index, item.index + 1)"
             >
               &darr;
@@ -73,6 +83,7 @@ const form = useForm({
               type="button"
               class="button"
               aria-label="Remove"
+              :disabled="form.isSubmitting"
               @click="arrayField.remove(item.index)"
             >
               &times;
@@ -95,17 +106,29 @@ const form = useForm({
       <div class="actions">
         <button
           type="button"
+          :disabled="form.isSubmitting"
           class="button"
           @click="arrayField.append({ email: '' })"
         >
           Add contact
         </button>
+      </div>
+
+      <div class="actions">
+        <button
+          type="reset"
+          :disabled="form.isSubmitting"
+          class="button"
+        >
+          Reset
+        </button>
 
         <button
           type="submit"
           class="button button-primary"
+          :disabled="form.isSubmitting"
         >
-          Save
+          {{ form.isSubmitting ? 'Saving...' : 'Save' }}
         </button>
       </div>
     </ArrayField>

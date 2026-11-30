@@ -148,7 +148,7 @@ useEventListener('message', (event: MessageEvent) => {
 
   <Empty
     v-else
-    icon="i-lucide-file-x"
+    icon="tabler:file-x"
     title="Demo not found"
     :description="`docs/demos/${library}/src/examples/${name}.vue`"
     variant="outline"

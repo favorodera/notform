@@ -26,7 +26,11 @@ const form = useForm({
     plan: 'free',
     quantity: 1,
   },
-  onSubmit(data) {
+  async onSubmit(data) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 800)
+    })
+
     submittedValues.value = { ...data, avatar: data.avatar.name }
   },
   schema: z.object({
@@ -69,6 +73,7 @@ function onReset() {
           :id="field.path"
           v-model="field.model"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
           type="text"
           placeholder="e.g. Ada Obi"
         >
@@ -92,6 +97,7 @@ function onReset() {
           :id="field.path"
           v-model="field.model"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
           rows="3"
           placeholder="Write at least 10 characters"
         />
@@ -115,6 +121,7 @@ function onReset() {
           :id="field.path"
           v-model.number="field.model"
           v-bind="field.events"
+          :disabled="form.isSubmitting"
           min="0"
           type="number"
           placeholder="Enter a quantity"
@@ -137,6 +144,7 @@ function onReset() {
           <input
             v-model="field.model"
             v-bind="field.events"
+            :disabled="form.isSubmitting"
             type="checkbox"
           >
           I accept the terms
@@ -154,7 +162,10 @@ function onReset() {
       v-slot="{ field }"
       :field="form.field('interests')"
     >
-      <fieldset class="field">
+      <fieldset
+        class="field"
+        :disabled="form.isSubmitting"
+      >
         <legend>Interests</legend>
 
         <label
@@ -183,7 +194,10 @@ function onReset() {
       v-slot="{ field }"
       :field="form.field('plan')"
     >
-      <fieldset class="field">
+      <fieldset
+        class="field"
+        :disabled="form.isSubmitting"
+      >
         <legend>Plan</legend>
 
         <label
@@ -194,6 +208,7 @@ function onReset() {
           <input
             v-model="field.model"
             v-bind="field.events"
+            :disabled="form.isSubmitting"
             type="radio"
             :name="field.path"
             :value="option"
@@ -219,6 +234,7 @@ function onReset() {
         <select
           :id="field.path"
           v-model="field.model"
+          :disabled="form.isSubmitting"
           v-bind="field.events"
         >
           <option
@@ -255,6 +271,7 @@ function onReset() {
         <input
           :id="field.path"
           v-model="field.model"
+          :disabled="form.isSubmitting"
           v-bind="field.events"
           type="date"
         >
@@ -276,6 +293,7 @@ function onReset() {
 
         <input
           :id="field.path"
+          :disabled="form.isSubmitting"
           type="file"
           accept="image/*"
           @change="(event) => {
@@ -295,6 +313,7 @@ function onReset() {
     <div class="actions">
       <button
         type="reset"
+        :disabled="form.isSubmitting"
         class="button"
       >
         Reset
@@ -303,8 +322,9 @@ function onReset() {
       <button
         type="submit"
         class="button button-primary"
+        :disabled="form.isSubmitting"
       >
-        Submit
+        {{ form.isSubmitting ? 'Submitting...' : 'Submit' }}
       </button>
     </div>
 
