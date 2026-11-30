@@ -1,3 +1,5 @@
+import { queryCollection, queryCollectionItemSurroundings } from '@nuxt/content/server'
+import { createError, defineHandler, getQuery, getRouterParam } from 'nuxt/server'
 import { isContentCollectionName } from '#shared/content-collections'
 
 /**
@@ -6,7 +8,7 @@ import { isContentCollectionName } from '#shared/content-collections'
  * Querying on the server means the browser never downloads the content
  * database. It asks for the page it is about to show and nothing else.
  */
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const collection = getRouterParam(event, 'collection') ?? ''
   const { path } = getQuery(event)
 
@@ -21,12 +23,7 @@ export default defineEventHandler(async (event) => {
     queryCollection(event, collection)
       .path(path)
       .first(),
-    queryCollectionItemSurroundings(
-      event,
-      collection,
-      path,
-      { fields: ['description'] },
-    ),
+    queryCollectionItemSurroundings(event, collection, path, { fields: ['description'] }),
   ])
 
   if (!page) {

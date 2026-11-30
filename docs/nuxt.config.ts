@@ -95,13 +95,19 @@ export default defineNuxtConfig({
   ogImage: {
     zeroRuntime: true,
   },
-  // Moved pages keep working: see shared/redirects.ts.
-  routeRules: Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
-    return [
-      [from, { redirect: { statusCode: 301, to } }],
-      [`${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } }],
-    ]
-  })),
+  routeRules: {
+    '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // 1 hour
+    '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // 1 hour
+    '/api/github/stars': { cache: { maxAge: 60 * 60 * 24 } }, // 24 hours
+
+    // Moved pages keep working: see shared/redirects.ts.
+    ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
+      return [
+        [from, { redirect: { statusCode: 301, to } }],
+        [`${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } }],
+      ]
+    })),
+  },
   schemaOrg: {
     identity: defineOrganization({
       description: siteConfig.description,

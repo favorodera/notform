@@ -1,24 +1,18 @@
-/** Returns the github stars count of the repo. */
-export default defineCachedEventHandler(
-  async () => {
-    const data = await githubFetch<{ count: number }>(`/stargazers/count`)
+import { createError, defineHandler } from 'nuxt/server'
+import { githubFetch } from '#server/utils/github'
 
-    const stars = data?.count
+/** Returns the github stars count of the repo. Cached with a route rule. */
+export default defineHandler(async () => {
+  const data = await githubFetch<{ count: number }>(`/stargazers/count`)
 
-    if (typeof stars !== 'number' || Number.isNaN(stars)) {
-      throw createError({
-        statusCode: 502,
-        statusMessage: 'Unexpected API response shape',
-      })
-    }
+  const stars = data?.count
 
-    return stars
-  },
-  {
-    getKey: () => {
-      return 'stars'
-    },
-    maxAge: 60 * 60 * 24, // 24 hours
-    name: 'github',
-  },
-)
+  if (typeof stars !== 'number' || Number.isNaN(stars)) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: 'Unexpected API response shape',
+    })
+  }
+
+  return stars
+})
