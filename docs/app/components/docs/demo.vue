@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 import { useEventListener } from '@vueuse/core'
 
 /**
@@ -12,7 +11,12 @@ import { useEventListener } from '@vueuse/core'
  * the two cannot drift apart.
  *
  * Usage in Markdown:
- * ::docs-demo{library="vuetify" name="text" min-height="460"}
+ * ::docs-demo
+ * ---
+ * library: vuetify
+ * name: text
+ * min-height: 460
+ * ---
  * ::
  *
  * The messages below are the whole contract with `docs/demos/shared/harness.ts`.
@@ -66,10 +70,10 @@ const { data: markdown } = await useAsyncData(key, async () => {
 
   const source = await loadSource()
 
-  return parseMarkdown(`\`\`\`vue\n${source.trimEnd()}\n\`\`\``)
+  return `\`\`\`vue\n${source.trim()}\n\`\`\``
 })
 
-const frame = useTemplateRef('frame')
+const frame = useTemplateRef('frameRef')
 
 /** Set after mount, so the iframe is never part of the server-rendered page. */
 const src = ref<string>()
@@ -121,7 +125,7 @@ useEventListener('message', (event: MessageEvent) => {
   >
     <iframe
       v-if="src"
-      ref="frame"
+      ref="frameRef"
       :src="src"
       :title="`Live demo: ${name}`"
       class="block border-0 bg-default inline-full"
@@ -141,7 +145,7 @@ useEventListener('message', (event: MessageEvent) => {
 
     <template #code>
       <ProseCodeCollapse>
-        <MDCRenderer v-bind="markdown" />
+        <MDC :value="markdown" />
       </ProseCodeCollapse>
     </template>
   </ProseCodePreview>
