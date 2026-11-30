@@ -3,31 +3,24 @@
 
 @source "../../../content/**/*";
 
-@theme static {
+@theme {
+  --font-sans: 'Outfit', sans-serif;
   --container-8xl: 90rem;
-
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root,
 .light {
   --ui-primary: black;
-
   --ui-container: var(--container-8xl);
-
   --ui-header-height: 3rem;
-
   --ui-radius: 0;
-
   @apply scroll-smooth;
 }
 
 .dark {
   --ui-primary: white;
-
   --ui-bg: black;
   --ui-bg-muted: var(--ui-color-neutral-950);
   --ui-bg-elevated: var(--ui-color-neutral-900);
-
   --ui-border: var(--ui-color-neutral-800);
 }

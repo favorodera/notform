@@ -1,13 +1,7 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      error: 'red',
-      info: 'blue',
       neutral: 'neutral',
-      primary: 'neutral',
-      secondary: 'neutral',
-      success: 'emerald',
-      warning: 'amber',
     },
     contentNavigation: {
       compoundVariants: [

@@ -15,7 +15,7 @@ pnpm --filter docs lint
 pnpm --filter docs typecheck
 ```
 
-Pages are Markdown in `content/docs`. Live demos are small separate apps in `demos`, embedded as iframes. How both work, and how to add a page, an example, or an integration, is in [CONTRIBUTING.md](./CONTRIBUTING.md).
+Pages are Markdown in `content/docs`. Live demos are small separate apps in `demos`, embedded as iframes.
 
 Documentation pages are served from `/api/content/*` on demand, so the browser never downloads the content database.
 

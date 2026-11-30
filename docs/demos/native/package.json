@@ -1,5 +1,5 @@
 {
-  "name": "@notform/demo-native",
+  "name": "@demo/native",
   "type": "module",
   "private": true,
   "scripts": {
@@ -7,12 +7,15 @@
     "dev": "vite build --watch"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "catalog:",
     "notform": "workspace:*",
     "vue": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
     "vite": "catalog:"
   }
 }

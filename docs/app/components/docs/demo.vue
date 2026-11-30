@@ -133,7 +133,7 @@ useEventListener('message', (event: MessageEvent) => {
     <Empty
       v-else
       loading
-      title="Loading demo..."
+      title="Loading demo"
       variant="naked"
       :style="{ height: `${height}px` }"
       size="sm"

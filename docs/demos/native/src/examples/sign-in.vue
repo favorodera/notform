@@ -20,6 +20,11 @@ const form = useForm({
     password: z.string().min(8, 'Use at least 8 characters.'),
   }),
 })
+
+function onReset() {
+  void form.reset()
+  signedInAs.value = undefined
+}
 </script>
 
 <template>
@@ -27,6 +32,7 @@ const form = useForm({
     :form="form"
     novalidate
     class="stack"
+    @reset.prevent="onReset"
   >
     <Field
       v-slot="{ field }"

@@ -12,7 +12,7 @@ const countries = [
 const interests = ['design', 'code', 'writing']
 const plans = ['free', 'pro']
 
-const submitted = ref<unknown>()
+const submittedValues = ref<unknown>()
 
 const form = useForm({
   initialValues: {
@@ -27,22 +27,27 @@ const form = useForm({
     quantity: 1,
   },
   onSubmit(data) {
-    submitted.value = { ...data, avatar: data.avatar.name }
+    submittedValues.value = { ...data, avatar: data.avatar.name }
   },
   schema: z.object({
     acceptTerms: z.boolean().refine((value) => {
       return value === true
     }, 'You must accept the terms.'),
-    avatar: z.file({ error: 'Choose an image.' }),
+    avatar: z.file('Choose an image.'),
     birthday: z.string().min(1, 'Pick a date.'),
     country: z.string().min(1, 'Choose a country.'),
     interests: z.array(z.string()).min(1, 'Pick at least one.'),
     message: z.string().min(10, 'Write at least 10 characters.'),
     name: z.string().min(1, 'Enter your name.'),
-    plan: z.enum(['free', 'pro'], { error: 'Choose a plan.' }),
-    quantity: z.number({ error: 'Enter a number.' }).min(1, 'Order at least one.'),
+    plan: z.enum(['free', 'pro'], 'Choose a plan.'),
+    quantity: z.number('Enter a number.').min(1, 'Order at least one.'),
   }),
 })
+
+function onReset() {
+  void form.reset()
+  submittedValues.value = undefined
+}
 </script>
 
 <template>
@@ -50,6 +55,7 @@ const form = useForm({
     :form="form"
     novalidate
     class="stack"
+    @reset.prevent="onReset"
   >
     <!-- text -->
     <Field
@@ -64,6 +70,7 @@ const form = useForm({
           v-model="field.model"
           v-bind="field.events"
           type="text"
+          placeholder="e.g. Ada Obi"
         >
 
         <FieldError
@@ -86,6 +93,7 @@ const form = useForm({
           v-model="field.model"
           v-bind="field.events"
           rows="3"
+          placeholder="Write at least 10 characters"
         />
 
         <FieldError
@@ -109,6 +117,7 @@ const form = useForm({
           v-bind="field.events"
           min="0"
           type="number"
+          placeholder="Enter a quantity"
         >
 
         <FieldError
@@ -145,7 +154,7 @@ const form = useForm({
       v-slot="{ field }"
       :field="form.field('interests')"
     >
-      <fieldset>
+      <fieldset class="field">
         <legend>Interests</legend>
 
         <label
@@ -174,7 +183,7 @@ const form = useForm({
       v-slot="{ field }"
       :field="form.field('plan')"
     >
-      <fieldset>
+      <fieldset class="field">
         <legend>Plan</legend>
 
         <label
@@ -285,23 +294,23 @@ const form = useForm({
 
     <div class="actions">
       <button
-        type="submit"
-        class="button button-primary"
-      >
-        Submit
-      </button>
-
-      <button
         type="reset"
         class="button"
       >
         Reset
       </button>
+
+      <button
+        type="submit"
+        class="button button-primary"
+      >
+        Submit
+      </button>
     </div>
 
     <pre
-      v-if="submitted"
+      v-if="submittedValues"
       class="result"
-    >{{ submitted }}</pre>
+    >{{ submittedValues }}</pre>
   </Form>
 </template>
