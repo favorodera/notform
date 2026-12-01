@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import { ArrayField, Field, Form, useForm, type ValidationIssue } from 'notform'
-import { ref } from 'vue'
+import { ArrayField, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
+import { getFirstErrorMessage } from '@/utils/errors'
 
-const savedCount = ref<number>()
+const toast = useToast()
 
 const form = useForm({
   initialValues: { emails: [{ address: '' }, { address: '' }] },
   onSubmit(data) {
-    savedCount.value = data.emails.length
+    toast.add({
+      title: `Saved ${data.emails.length} address(es).`,
+    })
   },
   schema: z.object({
     emails: z
@@ -17,17 +19,13 @@ const form = useForm({
       .max(5, 'You can add up to 5 email addresses.'),
   }),
 })
-
-function getFirstErrorMessage(errors?: ValidationIssue[]) {
-  return errors?.[0]?.message
-}
 </script>
 
 <template>
   <Form
     :form="form"
     novalidate
-    class="space-y-5 max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <ArrayField
       v-slot="{ arrayField }"
@@ -52,6 +50,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
                 v-model="field.model"
                 class="inline-full"
                 placeholder="name@example.com"
+                :disabled=" form.isSubmitting"
                 type="email"
                 @update:model-value="field.events.onInput"
                 @blur="field.events.onBlur"
@@ -63,8 +62,8 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
                   <UButton
                     aria-label="Move up"
                     color="neutral"
-                    :disabled="item.index === 0"
-                    icon="i-lucide-chevron-up"
+                    :disabled="item.index === 0 || form.isSubmitting"
+                    icon="lucide:chevron-up"
                     size="xs"
                     type="button"
                     variant="ghost"
@@ -74,8 +73,8 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
                   <UButton
                     aria-label="Move down"
                     color="neutral"
-                    :disabled="item.index === arrayField.items.length - 1"
-                    icon="i-lucide-chevron-down"
+                    :disabled="item.index === arrayField.items.length - 1 || form.isSubmitting"
+                    icon="lucide:chevron-down"
                     size="xs"
                     type="button"
                     variant="ghost"
@@ -85,7 +84,8 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
                   <UButton
                     aria-label="Remove"
                     color="neutral"
-                    icon="i-lucide-x"
+                    :disabled="form.isSubmitting"
+                    icon="lucide:x"
                     size="xs"
                     type="button"
                     variant="ghost"
@@ -99,7 +99,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
           <UButton
             block
             color="neutral"
-            :disabled="arrayField.items.length >= 5"
+            :disabled="arrayField.items.length >= 5 || form.isSubmitting"
             size="sm"
             type="button"
             variant="outline"
@@ -111,16 +111,12 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       </UFormField>
     </ArrayField>
 
-    <UButton type="submit">
+    <UButton
+      type="submit"
+      :disabled="form.isSubmitting"
+      class="self-end"
+    >
       Save
     </UButton>
-
-    <p
-      v-if="savedCount !== undefined"
-      class="text-sm text-muted"
-      role="status"
-    >
-      Saved {{ savedCount }} address(es).
-    </p>
   </Form>
 </template>

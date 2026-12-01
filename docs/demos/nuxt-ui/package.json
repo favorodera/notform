@@ -10,14 +10,14 @@
     "dev": "vite build --watch"
   },
   "dependencies": {
+    "@fontsource-variable/outfit": "catalog:",
     "@nuxt/ui": "catalog:",
     "notform": "workspace:*",
-    "tailwindcss": "catalog:",
     "vue": "catalog:",
-    "vue-router": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
+    "tailwindcss": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
     "vite": "catalog:"
   }

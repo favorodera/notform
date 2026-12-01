@@ -6,6 +6,7 @@ export default defineConfig({
   base: '/demos/nuxt-ui/',
   build: {
     emptyOutDir: true,
+    minify: true,
     outDir: '../../public/demos/nuxt-ui',
   },
   plugins: [
@@ -18,13 +19,7 @@ export default defineConfig({
       },
       ui: {
         colors: {
-          error: 'red',
-          info: 'blue',
           neutral: 'neutral',
-          primary: 'neutral',
-          secondary: 'neutral',
-          success: 'emerald',
-          warning: 'amber',
         },
       },
     }),

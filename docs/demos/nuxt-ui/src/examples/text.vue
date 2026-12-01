@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Field, Form, useForm, type ValidationIssue } from 'notform'
-import { ref } from 'vue'
+import { Field, Form, useForm } from 'notform'
+import { h } from 'vue'
 import { z } from 'zod'
+import { getFirstErrorMessage } from '@/utils/errors'
 
 const languages = [
   { label: 'Auto', value: 'auto' },
@@ -11,36 +12,38 @@ const languages = [
   { label: 'French', value: 'fr' },
 ]
 
-const submitted = ref<unknown>()
+const toast = useToast()
 
 const form = useForm({
   initialValues: { description: '', language: '', title: '' },
   onSubmit(data) {
-    submitted.value = data
+    toast.add({
+      description: h('pre', JSON.stringify(data, undefined, 2)),
+      title: 'You submitted the following values:',
+    })
   },
   schema: z.object({
-    description: z.string().min(20, 'Description must be at least 20 characters.')
+    description: z.string()
+      .min(20, 'Description must be at least 20 characters.')
       .max(100),
     // "Auto" can be picked, but the schema rejects it: a custom rule on a select.
-    language: z.string().min(1, 'Please select your spoken language.')
+    language: z.string()
+      .min(1, 'Please select your spoken language.')
       .refine((value) => {
         return value !== 'auto'
       }, 'Auto-detection is not allowed.'),
-    title: z.string().min(5, 'Bug title must be at least 5 characters.')
+    title: z.string()
+      .min(5, 'Bug title must be at least 5 characters.')
       .max(32),
   }),
 })
-
-function getFirstErrorMessage(errors?: ValidationIssue[]) {
-  return errors?.[0]?.message
-}
 </script>
 
 <template>
   <Form
     :form="form"
     novalidate
-    class="space-y-5 max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <Field
       v-slot="{ field }"
@@ -53,6 +56,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
         <UInput
           v-model="field.model"
           autocomplete="off"
+          :disabled="form.isSubmitting"
           class="inline-full"
           placeholder="Login button not working on mobile"
           @update:model-value="field.events.onInput"
@@ -73,6 +77,8 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
         <UTextarea
           v-model="field.model"
           class="inline-full"
+          :disabled="form.isSubmitting"
+          placeholder="I'm having an issue with the login button on mobile."
           :rows="4"
           @update:model-value="field.events.onInput"
           @blur="field.events.onBlur"
@@ -94,6 +100,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       >
         <USelect
           v-model="field.model"
+          :disabled="form.isSubmitting"
           class="inline-full"
           :items="languages"
           placeholder="Select"
@@ -103,23 +110,22 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       </UFormField>
     </Field>
 
-    <div class="flex gap-2">
+    <div class="flex gap-2 justify-end">
       <UButton
         type="reset"
         color="neutral"
         variant="outline"
+        :disabled="form.isSubmitting"
       >
         Reset
       </UButton>
 
-      <UButton type="submit">
+      <UButton
+        type="submit"
+        :disabled="form.isSubmitting"
+      >
         Submit
       </UButton>
     </div>
-
-    <pre
-      v-if="submitted"
-      class="overflow-x-auto rounded-md bg-elevated p-3 text-xs"
-    >{{ submitted }}</pre>
   </Form>
 </template>

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { Field, Form, useForm, type ValidationIssue } from 'notform'
-import { ref } from 'vue'
+import { Field, Form, useForm } from 'notform'
+import { h } from 'vue'
 import { z } from 'zod'
+import { getFirstErrorMessage } from '@/utils/errors'
 
 const tasks = [
   { label: 'Push notifications', value: 'push' },
@@ -13,7 +14,7 @@ const plans = [
   { description: 'For advanced usage with more features.', label: 'Pro', value: 'pro' },
 ]
 
-const submitted = ref<unknown>()
+const toast = useToast()
 
 const form = useForm({
   initialValues: {
@@ -23,7 +24,10 @@ const form = useForm({
     twoFactor: false,
   },
   onSubmit(data) {
-    submitted.value = data
+    toast.add({
+      description: h('pre', JSON.stringify(data, undefined, 2)),
+      title: 'You submitted the following values:',
+    })
   },
   schema: z.object({
     plan: z.string().min(1, 'Choose a plan to continue.'),
@@ -34,17 +38,13 @@ const form = useForm({
     }, 'We recommend turning on two-factor authentication.'),
   }),
 })
-
-function getFirstErrorMessage(errors?: ValidationIssue[]) {
-  return errors?.[0]?.message
-}
 </script>
 
 <template>
   <Form
     :form="form"
     novalidate
-    class="space-y-5 max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <!-- single checkbox: a boolean -->
     <Field
@@ -57,6 +57,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       >
         <UCheckbox
           v-model="field.model"
+          :disabled="form.isSubmitting"
           label="Push notifications"
           @update:model-value="field.events.onChange"
           @blur="field.events.onBlur"
@@ -72,6 +73,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       <UFormField :error="getFirstErrorMessage(field.errors)">
         <UCheckboxGroup
           v-model="field.model"
+          :disabled="form.isSubmitting"
           legend="Tasks"
           :items="tasks"
           @update:model-value="field.events.onChange"
@@ -90,6 +92,7 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
           indicator="end"
           legend="Plan"
           :items="plans"
+          :disabled="form.isSubmitting"
           variant="card"
           @update:model-value="field.events.onChange"
           @blur="field.events.onBlur"
@@ -108,29 +111,29 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
       >
         <USwitch
           v-model="field.model"
+          :disabled="form.isSubmitting"
           @update:model-value="field.events.onChange"
           @blur="field.events.onBlur"
         />
       </UFormField>
     </Field>
 
-    <div class="flex gap-2">
+    <div class="flex gap-2 justify-end">
       <UButton
         type="reset"
         color="neutral"
         variant="outline"
+        :disabled="form.isSubmitting"
       >
         Reset
       </UButton>
 
-      <UButton type="submit">
+      <UButton
+        type="submit"
+        :disabled="form.isSubmitting"
+      >
         Submit
       </UButton>
     </div>
-
-    <pre
-      v-if="submitted"
-      class="overflow-x-auto rounded-md bg-elevated p-3 text-xs"
-    >{{ submitted }}</pre>
   </Form>
 </template>
