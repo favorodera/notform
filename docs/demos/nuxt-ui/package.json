@@ -14,11 +14,12 @@
     "@nuxt/ui": "catalog:",
     "notform": "workspace:*",
     "vue": "catalog:",
+    "vue-router": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "tailwindcss": "catalog:",
     "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
     "vite": "catalog:"
   }
 }

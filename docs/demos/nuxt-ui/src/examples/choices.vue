@@ -118,7 +118,7 @@ const form = useForm({
       </UFormField>
     </Field>
 
-    <div class="flex gap-2 justify-end">
+    <div class="flex justify-end gap-2">
       <UButton
         type="reset"
         color="neutral"
