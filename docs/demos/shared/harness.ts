@@ -11,7 +11,7 @@ import './base.css'
  * - reports the page height so the docs site can size the iframe.
  *
  * The messages are the whole contract with `app/components/content/docs-demo.vue`
- * in the docs app. Keep the two files in step.
+ * in the docs app.
  */
 
 type Theme = 'dark' | 'light'
@@ -100,7 +100,8 @@ function applyTheme(theme: Theme, options: MountDemoOptions): void {
  */
 function notifyDocs(message: Record<string, unknown>): void {
   // opened on its own, outside the docs site: nobody to tell
-  if (window.parent === globalThis) {
+  // eslint-disable-next-line unicorn/prefer-global-this
+  if (window.parent === window) {
     return
   }
 

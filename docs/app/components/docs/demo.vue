@@ -2,7 +2,7 @@
 import { useEventListener } from '@vueuse/core'
 
 /**
- * `::docs-demo`: a live example next to its source.
+ * A live example next to its source.
  *
  * The example runs in an iframe served from `/demos/<library>/`, a separate
  * little app built from `docs/demos/<library>`. That keeps a library's styles,
@@ -10,20 +10,10 @@ import { useEventListener } from '@vueuse/core'
  * The source shown below the preview is the same `.vue` file the iframe runs, so
  * the two cannot drift apart.
  *
- * Usage in Markdown:
- * ::docs-demo
- * ---
- * library: vuetify
- * name: text
- * min-height: 460
- * ---
- * ::
- *
  * The messages below are the whole contract with `docs/demos/shared/harness.ts`.
- * Keep the two files in step.
  */
 const props = withDefaults(defineProps<{
-  /** Folder under `docs/demos`: `native`, `nuxt-ui`, `shadcn-vue`, or `vuetify`. */
+  /** Folder under `docs/demos`: `native`, `nuxt-ui`, or `shadcn-vue`. */
   library: string
 
   /** Lower bound for the frame height, in pixels. Use it when the demo opens popups, such as select menus. */

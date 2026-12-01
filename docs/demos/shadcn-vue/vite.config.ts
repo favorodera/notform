@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/demos/shadcn-vue/',
   build: {
     emptyOutDir: true,
+    minify: true,
     outDir: '../../public/demos/shadcn-vue',
   },
   plugins: [vue(), tailwindcss()],

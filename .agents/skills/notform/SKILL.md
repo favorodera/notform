@@ -40,7 +40,7 @@ Sections are `getting-started`, `guides`, `recipes`, `integrations`, `api`, `mig
 | Editing saved data, unsaved-changes guard | `recipes/editing-existing-data` |
 | Multi-step wizard | `recipes/multi-step-forms` |
 | Custom component, reusable field wrapper, a library not listed below | `integrations/overview` |
-| Nuxt UI, ShadcnVue, Vuetify | `integrations/overview`, then `integrations/nuxt-ui`, `integrations/shadcn-vue`, or `integrations/vuetify` |
+| Nuxt UI, ShadcnVue | `integrations/overview`, then `integrations/nuxt-ui`, or `integrations/shadcn-vue` |
 | Exact contract of a component or composable | `api/use-form`, `api/form`, `api/field`, `api/array-field`, `api/field-error` |
 | Something misbehaves | `guides/troubleshooting` |
 | Migrating from NotForm v3 | `migrations/notform-v3`, then the page for each API it names |

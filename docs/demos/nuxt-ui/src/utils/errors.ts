@@ -1,7 +1,7 @@
 import type { ValidationIssue } from 'notform'
 
 /**
- * Get the first error message from a field's validation issues.
+ * Get the first error message from validation issues.
  * @param errors The array of validation issues.
  * @returns The first error message, or undefined if there are no errors.
  */

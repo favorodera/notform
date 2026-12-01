@@ -8,7 +8,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="w-full h-full">
+  <div class="block-full inline-full">
     <component :is="example" />
 
     <Toaster />

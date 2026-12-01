@@ -10,8 +10,8 @@
     "dev": "vite build --watch"
   },
   "dependencies": {
-    "@lucide/vue": "catalog:",
     "@fontsource-variable/outfit": "catalog:",
+    "@lucide/vue": "catalog:",
     "@vueuse/core": "catalog:",
     "class-variance-authority": "catalog:",
     "cn": "catalog:",
