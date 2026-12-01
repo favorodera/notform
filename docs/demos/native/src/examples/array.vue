@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { ArrayField, Field, FieldError, Form, useForm } from 'notform'
-import { ref } from 'vue'
 import { z } from 'zod'
-
-const savedCount = ref<number>()
+import { toast } from '@/utils/toast'
 
 const form = useForm({
   initialValues: { contacts: [{ email: '' }] },
   async onSubmit(data) {
-    savedCount.value = undefined
-
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    savedCount.value = data.contacts.length
+    toast(`Saved ${data.contacts.length} contact(s).`)
   },
   schema: z.object({
     contacts: z
@@ -118,13 +114,5 @@ const form = useForm({
         </button>
       </div>
     </ArrayField>
-
-    <p
-      v-if="savedCount !== undefined"
-      class="status"
-      role="status"
-    >
-      Saved {{ savedCount }} contact(s).
-    </p>
   </Form>
 </template>

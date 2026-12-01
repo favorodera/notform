@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ArrayField, Field, FieldError, Form, useForm } from 'notform'
-import { ref } from 'vue'
 import { z } from 'zod'
-
-const saved = ref<{ groups: number, members: number }>()
+import { toast } from '@/utils/toast'
 
 const schema = z.object({
   groups: z
@@ -22,21 +20,18 @@ const form = useForm({
     groups: [{ members: [{ email: '' }], name: '' }],
   },
   async onSubmit(data) {
-    saved.value = undefined
-
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    saved.value = {
-      groups: data.groups.length,
-      members: data.groups.reduce(
-        (total, group) => {
-          return total + group.members.length
-        },
-        0,
-      ),
-    }
+    const members = data.groups.reduce(
+      (total, group) => {
+        return total + group.members.length
+      },
+      0,
+    )
+
+    toast(`Saved ${data.groups.length} group(s) with ${members} member(s).`)
   },
   schema,
 })
@@ -219,13 +214,5 @@ const form = useForm({
         </button>
       </div>
     </ArrayField>
-
-    <p
-      v-if="saved"
-      class="status"
-      role="status"
-    >
-      Saved {{ saved.groups }} group(s) with {{ saved.members }} member(s).
-    </p>
   </Form>
 </template>

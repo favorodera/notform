@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Field, FieldError, Form, useForm } from 'notform'
-import { ref } from 'vue'
 import { z } from 'zod'
+import { toast } from '@/utils/toast'
 
 const countries = [
   { code: 'ng', name: 'Nigeria' },
@@ -11,8 +11,6 @@ const countries = [
 
 const interests = ['design', 'code', 'writing']
 const plans = ['free', 'pro']
-
-const submittedValues = ref<unknown>()
 
 const form = useForm({
   initialValues: {
@@ -27,13 +25,11 @@ const form = useForm({
     quantity: 1,
   },
   async onSubmit(data) {
-    submittedValues.value = undefined
-
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    submittedValues.value = { ...data, avatar: data.avatar.name }
+    toast(JSON.stringify({ ...data, avatar: data.avatar.name }, undefined, 2), 6000)
   },
   schema: z.object({
     acceptTerms: z.boolean().refine((value) => {
@@ -323,10 +319,5 @@ const form = useForm({
         {{ form.isSubmitting ? 'Submitting...' : 'Submit' }}
       </button>
     </div>
-
-    <pre
-      v-if="submittedValues"
-      class="result"
-    >{{ submittedValues }}</pre>
   </Form>
 </template>

@@ -2,6 +2,7 @@
 import { Field, FieldError, Form, useForm } from 'notform'
 import { computed, ref } from 'vue'
 import { z } from 'zod'
+import { toast } from '@/utils/toast'
 
 const plans = ['free', 'pro'] as const
 
@@ -19,7 +20,6 @@ const planSchema = profileSchema.extend({
 const stepSchemas = [profileSchema, planSchema] as const
 
 const stepIndex = ref(0)
-const submittedValues = ref<unknown>()
 
 const isFirstStep = computed(() => {
   return stepIndex.value === 0
@@ -49,13 +49,12 @@ const form = useForm({
       setTimeout(resolve, 800)
     })
 
-    submittedValues.value = values
+    toast(JSON.stringify(values, undefined, 2), 6000)
   },
   schema: activeSchema,
 })
 
 function goToPreviousStep() {
-  submittedValues.value = undefined
   stepIndex.value--
 }
 </script>
@@ -171,10 +170,5 @@ function goToPreviousStep() {
         {{ isLastStep ? 'Finish' : 'Next' }}
       </button>
     </div>
-
-    <pre
-      v-if="submittedValues"
-      class="result"
-    >{{ submittedValues }}</pre>
   </Form>
 </template>

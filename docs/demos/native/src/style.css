@@ -179,20 +179,10 @@ html.dark {
     @apply text-destructive text-sm;
   }
 
-  .status {
-    @apply text-muted-foreground m-0 text-center text-sm;
-  }
-
-  .status-pending {
-    @apply text-warning;
-  }
-
-  .status-success {
-    @apply text-success;
-  }
-
-  .result {
-    @apply m-0 border bg-muted p-3 font-mono text-xs;
-    @apply overflow-x-auto;
+  .toast {
+    @apply
+      bg-background text-foreground fixed inset-auto inset-s-1/2 inset-be-4 m-0
+      -translate-x-1/2 border p-3 text-sm whitespace-pre-wrap
+    ;
   }
 }

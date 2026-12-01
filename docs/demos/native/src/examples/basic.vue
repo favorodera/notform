@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { Field, FieldError, Form, useForm } from 'notform'
-import { ref } from 'vue'
 import { z } from 'zod'
-
-const signedInAs = ref<string>()
+import { toast } from '@/utils/toast'
 
 const form = useForm({
   initialValues: { email: '', password: '' },
   async onSubmit(data) {
-    signedInAs.value = undefined
-
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    signedInAs.value = data.email
+    toast(`Signed in as ${data.email}.`)
   },
   schema: z.object({
     email: z.email('Enter a valid email address.'),
@@ -94,13 +90,5 @@ const form = useForm({
         {{ form.isSubmitting ? 'Signing in...' : 'Sign in' }}
       </button>
     </div>
-
-    <p
-      v-if="signedInAs"
-      class="status"
-      role="status"
-    >
-      Signed in as {{ signedInAs }}.
-    </p>
   </Form>
 </template>

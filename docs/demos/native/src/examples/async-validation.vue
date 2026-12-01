@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Field, FieldError, Form, useForm } from 'notform'
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
 import { z } from 'zod'
+import { toast } from '@/utils/toast'
 
 /*
  * Demo only, stands in for a real endpoint. To use one, replace the body
@@ -30,20 +31,17 @@ async function isUsernameTaken(username: string): Promise<boolean> {
  */
 const checked = reactive(new Map<string, boolean>())
 
-const successMessage = ref<string>()
-
 const form = useForm({
   initialValues: { email: '', username: '' },
   async onSubmit(data) {
     checked.clear()
-    successMessage.value = undefined
 
     // Demo only, stands in for the register request.
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    successMessage.value = `Account created for ${data.email}.`
+    toast(`Account created for ${data.email}.`)
   },
   schema: z.object({
     email: z.email('Enter a valid email address.'),
@@ -87,7 +85,7 @@ const form = useForm({
 
           <span
             v-if="field.isValidating"
-            class="status status-pending"
+            class="text-sm font-normal text-warning"
             role="status"
           >
             Checking...
@@ -95,7 +93,7 @@ const form = useForm({
 
           <span
             v-else-if="checked.get(field.model) === false"
-            class="status status-success"
+            class="text-sm font-normal text-success"
             role="status"
           >
             Username available
@@ -152,13 +150,5 @@ const form = useForm({
         {{ form.isSubmitting ? 'Creating account...' : 'Create account' }}
       </button>
     </div>
-
-    <p
-      v-if="successMessage"
-      class="status"
-      role="status"
-    >
-      {{ successMessage }}
-    </p>
   </Form>
 </template>

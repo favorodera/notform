@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { Field, FieldError, Form, useForm } from 'notform'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { z } from 'zod'
+import { toast } from '@/utils/toast'
 
 /*
  * Demo only, stands in for a real endpoint. To use one, replace the
@@ -49,13 +50,9 @@ async function mockRegister(data: { email: string, username: string }) {
   return new Response(undefined, { status: 201 })
 }
 
-const successMessage = ref<string>()
-
 const form = useForm({
   initialValues: { email: '', username: '' },
   async onSubmit(data) {
-    successMessage.value = undefined
-
     try {
       const response = await mockRegister(data)
 
@@ -75,7 +72,7 @@ const form = useForm({
         return
       }
 
-      successMessage.value = `Account created for ${data.email}.`
+      toast(`Account created for ${data.email}.`)
     } catch {
       form.setError({ message: 'We could not reach the server. Check your connection.' })
     }
@@ -164,13 +161,5 @@ const formErrors = computed(() => {
         {{ form.isSubmitting ? 'Creating account...' : 'Create account' }}
       </button>
     </div>
-
-    <p
-      v-if="successMessage"
-      class="status"
-      role="status"
-    >
-      {{ successMessage }}
-    </p>
   </Form>
 </template>
