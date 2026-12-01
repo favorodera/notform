@@ -152,6 +152,9 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
           :loading="search.status.value === 'pending'"
           :color-mode="false"
           placeholder="Search documentation..."
+          :ui="{
+            itemLeadingIcon: 'hidden',
+          }"
         />
       </ClientOnly>
 
