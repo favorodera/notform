@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ChevronDown, ChevronUp, X } from '@lucide/vue'
 import { ArrayField, Form, Field as NotField, useForm } from 'notform'
-import { ref } from 'vue'
+import { toast } from 'vue-sonner'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
@@ -20,12 +20,10 @@ import {
   InputGroupInput,
 } from '@/components/ui/input-group'
 
-const savedCount = ref<number>()
-
 const form = useForm({
   initialValues: { emails: [{ address: '' }, { address: '' }] },
   onSubmit(data) {
-    savedCount.value = data.emails.length
+    toast(`Saved ${data.emails.length} address(es).`)
   },
   schema: z.object({
     emails: z
@@ -40,7 +38,7 @@ const form = useForm({
   <Form
     :form="form"
     novalidate
-    class="max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <ArrayField
       v-slot="{ arrayField }"
@@ -71,6 +69,7 @@ const form = useForm({
                     v-model="field.model"
                     v-bind="field.events"
                     :aria-invalid="!field.isValid"
+                    :disabled=" form.isSubmitting"
                     autocomplete="email"
                     placeholder="name@example.com"
                     type="email"
@@ -82,7 +81,7 @@ const form = useForm({
                   >
                     <InputGroupButton
                       aria-label="Move up"
-                      :disabled="item.index === 0"
+                      :disabled="item.index === 0 || form.isSubmitting"
                       size="icon-xs"
                       type="button"
                       variant="ghost"
@@ -93,7 +92,7 @@ const form = useForm({
 
                     <InputGroupButton
                       aria-label="Move down"
-                      :disabled="item.index === arrayField.items.length - 1"
+                      :disabled="item.index === arrayField.items.length - 1 || form.isSubmitting"
                       size="icon-xs"
                       type="button"
                       variant="ghost"
@@ -104,6 +103,7 @@ const form = useForm({
 
                     <InputGroupButton
                       aria-label="Remove"
+                      :disabled="form.isSubmitting"
                       size="icon-xs"
                       type="button"
                       variant="ghost"
@@ -123,7 +123,7 @@ const form = useForm({
           </NotField>
 
           <Button
-            :disabled="arrayField.items.length >= 5"
+            :disabled="arrayField.items.length >= 5 || form.isSubmitting"
             size="sm"
             type="button"
             variant="outline"
@@ -142,18 +142,11 @@ const form = useForm({
     </ArrayField>
 
     <Button
-      class="mbs-4"
       type="submit"
+      :disabled="form.isSubmitting"
+      class="self-end"
     >
       Save
     </Button>
-
-    <p
-      v-if="savedCount !== undefined"
-      class="text-muted-foreground mbs-3 text-sm"
-      role="status"
-    >
-      Saved {{ savedCount }} address(es).
-    </p>
   </Form>
 </template>

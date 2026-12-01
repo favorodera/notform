@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Form, Field as NotField, useForm } from 'notform'
-import { ref } from 'vue'
+import { h } from 'vue'
+import { toast } from 'vue-sonner'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
@@ -32,22 +33,25 @@ const languages = [
   { label: 'French', value: 'fr' },
 ]
 
-const submitted = ref<unknown>()
-
 const form = useForm({
   initialValues: { description: '', language: '', title: '' },
   onSubmit(data) {
-    submitted.value = data
+    toast('You submitted the following values:', {
+      description: h('pre', JSON.stringify(data, undefined, 2)),
+    })
   },
   schema: z.object({
-    description: z.string().min(20, 'Description must be at least 20 characters.')
+    description: z.string()
+      .min(20, 'Description must be at least 20 characters.')
       .max(100, 'Description must be at most 100 characters.'),
     // "Auto" can be picked, but the schema rejects it: a custom rule on a select.
-    language: z.string().min(1, 'Please select your spoken language.')
+    language: z.string()
+      .min(1, 'Please select your spoken language.')
       .refine((value) => {
         return value !== 'auto'
       }, 'Auto-detection is not allowed.'),
-    title: z.string().min(5, 'Bug title must be at least 5 characters.')
+    title: z.string()
+      .min(5, 'Bug title must be at least 5 characters.')
       .max(32, 'Bug title must be at most 32 characters.'),
   }),
 })
@@ -57,7 +61,7 @@ const form = useForm({
   <Form
     :form="form"
     novalidate
-    class="max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <FieldGroup>
       <NotField
@@ -74,6 +78,7 @@ const form = useForm({
             v-model="field.model"
             v-bind="field.events"
             :aria-invalid="!field.isValid"
+            :disabled="form.isSubmitting"
             autocomplete="off"
             placeholder="Login button not working on mobile"
           />
@@ -100,7 +105,8 @@ const form = useForm({
               v-model="field.model"
               v-bind="field.events"
               :aria-invalid="!field.isValid"
-              class="resize-none min-block-20"
+              placeholder="I'm having an issue with the login button on mobile."
+              :disabled="form.isSubmitting"
               :rows="4"
             />
 
@@ -140,6 +146,7 @@ const form = useForm({
             <SelectTrigger
               :id="field.path"
               :aria-invalid="!field.isValid"
+              :disabled="form.isSubmitting"
               @blur="field.events.onBlur"
             >
               <SelectValue placeholder="Select" />
@@ -169,23 +176,25 @@ const form = useForm({
         </Field>
       </NotField>
 
-      <Field orientation="horizontal">
+      <Field
+        orientation="horizontal"
+        class="justify-end"
+      >
         <Button
           type="reset"
           variant="outline"
+          :disabled="form.isSubmitting"
         >
           Reset
         </Button>
 
-        <Button type="submit">
+        <Button
+          type="submit"
+          :disabled="form.isSubmitting"
+        >
           Submit
         </Button>
       </Field>
     </FieldGroup>
-
-    <pre
-      v-if="submitted"
-      class="mbs-4 overflow-x-auto rounded-md bg-muted p-3 text-xs"
-    >{{ submitted }}</pre>
   </Form>
 </template>

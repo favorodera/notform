@@ -65,7 +65,7 @@ html.dark {
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-transparent text-foreground antialiased;
   }
 
   label,

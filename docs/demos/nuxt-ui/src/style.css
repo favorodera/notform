@@ -2,10 +2,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme {
-  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
-}
-
 :root,
 .light {
   --ui-primary: black;
@@ -18,4 +14,15 @@
   --ui-bg-muted: var(--ui-color-neutral-950);
   --ui-bg-elevated: var(--ui-color-neutral-900);
   --ui-border: var(--ui-color-neutral-800);
+}
+
+@theme {
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  /* transparent: the docs page behind the iframe supplies the background */
+  body {
+    @apply bg-transparent;
+  }
 }

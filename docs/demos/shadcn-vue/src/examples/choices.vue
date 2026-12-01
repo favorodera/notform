@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Form, Field as NotField, useForm } from 'notform'
-import { ref } from 'vue'
+import { h } from 'vue'
+import { toast } from 'vue-sonner'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -28,8 +29,6 @@ const plans = [
   { description: 'For advanced usage with more features.', id: 'pro', title: 'Pro' },
 ]
 
-const submitted = ref<unknown>()
-
 const form = useForm({
   initialValues: {
     plan: '',
@@ -38,7 +37,9 @@ const form = useForm({
     twoFactor: false,
   },
   onSubmit(data) {
-    submitted.value = data
+    toast('You submitted the following values:', {
+      description: h('pre', JSON.stringify(data, undefined, 2)),
+    })
   },
   schema: z.object({
     plan: z.string().min(1, 'Choose a plan to continue.'),
@@ -55,7 +56,7 @@ const form = useForm({
   <Form
     :form="form"
     novalidate
-    class="max-inline-md"
+    class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <FieldGroup>
       <!-- single checkbox: a boolean -->
@@ -63,30 +64,39 @@ const form = useForm({
         v-slot="{ field }"
         :field="form.field('responses')"
       >
-        <Field
+        <FieldSet
           orientation="horizontal"
           :data-invalid="!field.isValid"
         >
-          <Checkbox
-            :id="field.path"
-            v-model="field.model"
-            :aria-invalid="!field.isValid"
-            @blur="field.events.onBlur"
-            @update:model-value="field.events.onChange"
+          <FieldLegend variant="label">
+            Responses
+          </FieldLegend>
+
+          <FieldGroup>
+            <Field orientation="horizontal">
+              <Checkbox
+                :id="field.path"
+                v-model="field.model"
+                :aria-invalid="!field.isValid"
+                :disabled="form.isSubmitting"
+                @blur="field.events.onBlur"
+                @update:model-value="field.events.onChange"
+              />
+
+              <FieldLabel
+                :for="field.path"
+                class="font-normal"
+              >
+                Push notifications
+              </FieldLabel>
+            </Field>
+          </FieldGroup>
+
+          <FieldError
+            v-if="!field.isValid"
+            :errors="field.errors"
           />
-
-          <FieldLabel
-            :for="field.path"
-            class="font-normal"
-          >
-            Push notifications
-          </FieldLabel>
-        </Field>
-
-        <FieldError
-          v-if="!field.isValid"
-          :errors="field.errors"
-        />
+        </FieldSet>
       </NotField>
 
       <!--
@@ -113,6 +123,7 @@ const form = useForm({
                 :id="`${field.path}-${task.id}`"
                 :aria-invalid="!field.isValid"
                 :model-value="field.model?.includes(task.id)"
+                :disabled="form.isSubmitting"
                 @blur="field.events.onBlur"
                 @update:model-value="(checked: boolean | 'indeterminate') => {
                   field.model = checked === true
@@ -150,6 +161,7 @@ const form = useForm({
           <RadioGroup
             v-model="field.model"
             :aria-invalid="!field.isValid"
+            :disabled="form.isSubmitting"
             @blur="field.events.onBlur"
             @update:model-value="field.events.onChange"
           >
@@ -213,29 +225,32 @@ const form = useForm({
             :id="field.path"
             v-model="field.model"
             :aria-invalid="!field.isValid"
+            :disabled="form.isSubmitting"
             @blur="field.events.onBlur"
             @update:model-value="field.events.onChange"
           />
         </Field>
       </NotField>
 
-      <Field orientation="horizontal">
+      <Field
+        orientation="horizontal"
+        class="justify-end"
+      >
         <Button
           type="reset"
           variant="outline"
+          :disabled="form.isSubmitting"
         >
           Reset
         </Button>
 
-        <Button type="submit">
+        <Button
+          type="submit"
+          :disabled="form.isSubmitting"
+        >
           Submit
         </Button>
       </Field>
     </FieldGroup>
-
-    <pre
-      v-if="submitted"
-      class="mbs-4 overflow-x-auto rounded-md bg-muted p-3 text-xs"
-    >{{ submitted }}</pre>
   </Form>
 </template>
