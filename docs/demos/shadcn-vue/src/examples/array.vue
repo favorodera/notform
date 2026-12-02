@@ -67,6 +67,7 @@ const form = useForm({
                   <InputGroupInput
                     :id="field.path"
                     v-model="field.model"
+                    :aria-label="`Email address ${item.index + 1}`"
                     v-bind="field.events"
                     :aria-invalid="!field.isValid"
                     :disabled=" form.isSubmitting"
