@@ -6,8 +6,7 @@
       "outputs": [
         "dist/**",
         ".nuxt/**",
-        ".output/**",
-        "docs/public/demos/**"
+        ".output/**"
       ]
     },
     "postinstall": {
@@ -32,8 +31,7 @@
     "dev": {
       "dependsOn": ["^build"],
       "persistent": true,
-      "cache": false,
-      "outputs": ["docs/public/demos/**"]
+      "cache": false
     },
     "preview": {
       "dependsOn": ["build"],
