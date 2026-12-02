@@ -4,7 +4,7 @@
 @source "../../../content/**/*";
 
 @theme {
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif`;
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   --container-8xl: 90rem;
 }
 
