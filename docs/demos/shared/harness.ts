@@ -50,7 +50,14 @@ export async function mountDemo(options: MountDemoOptions): Promise<void> {
     return
   }
 
-  const module = await entry[1]() as { default: Component }
+  let module: { default: Component }
+  try {
+    module = await entry[1]() as { default: Component }
+  } catch {
+    root.textContent = `Failed to load example "${name}".`
+    return
+  }
+
   const app = createApp(options.App, { example: module.default })
 
   options.install?.(app)
