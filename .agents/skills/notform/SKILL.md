@@ -1,6 +1,6 @@
 ---
 name: notform
-description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, FieldError, form.field() and form.arrayField(), and when connecting NotForm to Nuxt UI, ShadcnVue, Vuetify, or another component library. Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
+description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, FieldError, form.field() and form.arrayField(), and when connecting NotForm to Nuxt UI, ShadcnVue, or another component library. Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
 user-invocable: true
 ---
 

@@ -4,7 +4,8 @@ import { computed } from 'vue'
 import { z } from 'zod'
 import { toast } from '@/utils/toast'
 
-/* Mock cases: `admin` and `taken@example.com` return 422, `broken` returns 500,
+/*
+ * Mock cases: `admin` and `taken@example.com` return 422, `broken` returns 500,
  * and `offline` simulates a network error.
  */
 async function mockRegister(data: { email: string, username: string }) {

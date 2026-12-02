@@ -116,7 +116,7 @@ const docsSectionDescriptions: Readonly<Record<string, string>> = {
   '/docs/api': 'Exact contracts for useForm, Form, Field, ArrayField, FieldError, and every public type.',
   '/docs/getting-started': 'Install NotForm, build your first form, and learn the ideas behind it.',
   '/docs/guides': 'Bind inputs, validate, show errors, submit, work with arrays and types, and fix problems.',
-  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, Vuetify, or any component library.',
+  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, or any component library.',
   '/docs/migrations': 'Move your forms from NotForm v3 to v4.',
   '/docs/recipes': 'Complete solutions for server errors, async checks, multi-step forms, and more.',
 }
