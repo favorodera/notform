@@ -282,6 +282,7 @@ const form = useForm({
 
         <input
           :id="field.path"
+          :key="form.resetCount"
           :disabled="form.isSubmitting"
           type="file"
           accept="image/*"
