@@ -20,14 +20,12 @@ async function isUsernameTaken(username: string): Promise<boolean> {
   return username === 'admin'
 }
 
-// Cache results to avoid repeat checks; clear before submit to recheck availability.
+// Cache results to avoid repeat checks. The registration request must enforce uniqueness.
 const checked = reactive(new Map<string, boolean>())
 
 const form = useForm({
   initialValues: { email: '', username: '' },
   async onSubmit(data) {
-    checked.clear()
-
     // Stand in for the registration request.
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
