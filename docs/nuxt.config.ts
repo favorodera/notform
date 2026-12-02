@@ -96,11 +96,11 @@ export default defineNuxtConfig({
     zeroRuntime: true,
   },
   routeRules: {
-    '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // 1 hour
-    '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // 1 hour
-    '/api/github/stars': { cache: { maxAge: 60 * 60 * 24 } }, // 24 hours
+    '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // One hour.
+    '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // One hour.
+    '/api/github/stars': { cache: { maxAge: 60 * 60 * 24 } }, // One day.
 
-    // Moved pages keep working: see shared/redirects.ts.
+    // Preserve moved URLs; see shared/redirects.ts.
     ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
       return [
         [from, { redirect: { statusCode: 301, to } }],
@@ -121,7 +121,7 @@ export default defineNuxtConfig({
       url: siteConfig.url,
     }),
   },
-  // Nuxt Site Config module options. Unrelated to the `siteConfig` object above, which only supplies its values.
+  // Nuxt Site Config options; values come from `siteConfig`.
   site: {
     defaultLocale: siteConfig.locale,
     description: siteConfig.description,

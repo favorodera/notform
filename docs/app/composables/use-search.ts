@@ -4,19 +4,12 @@ import { contentCollectionNames } from '#shared/content-collections'
 import { siteConfig } from '#shared/site'
 
 /**
- * Creates the shared documentation search and collection navigation state.
+ * Creates shared docs search and navigation state.
  * @returns Search state for the documentation header.
  * @remarks
- * Nothing is requested until the search palette opens. Then two small requests
- * run: the navigation tree and the text sections of every collection. Both are
- * plain JSON from `/api/content/*`, so the browser never downloads the content
- * database or builds a SQLite index. The palette filters the sections with
- * Fuse.js.
- *
- * `links` is the first group in the palette: the releases, then one entry per
- * top-level documentation section. Each section entry uses the section's title,
- * links to its first page, and takes its description from
- * `siteConfig.docs.sectionDescriptions`.
+ * Requests navigation and search text only when the palette opens. The browser
+ * receives JSON instead of the content database.
+ * `links` contains Releases and the top-level docs sections.
  * @example
  * ```ts
  * const search = useSearch()
@@ -27,7 +20,7 @@ import { siteConfig } from '#shared/site'
 export function useSearch() {
   const contentSearch = useContentSearch()
 
-  // Keep navigation state for each collection so search can combine its results.
+  // Keep each collection's navigation for combined search results.
   const collectionsNavigations = contentCollectionNames.map((collection) => {
     return useCollectionNavigation(collection, false)
   })
@@ -59,7 +52,7 @@ export function useSearch() {
   const links = computed<ContentSearchLink[]>(() => {
     const { releases } = siteConfig.links
 
-    // The collection navigation holds the top-level sections of each collection.
+    // Collection navigation provides each top-level section.
     const sectionLinks = collectionNavigation.value.map((section) => {
       return {
         description: siteConfig.docs.sectionDescriptions[section.path],
@@ -108,13 +101,11 @@ export function useSearch() {
 }
 
 /**
- * Finds the first page inside a navigation section.
+ * Finds the first page in a navigation branch.
  * @param item Navigation item for a section, or for a page inside one.
- * @returns Path of the first leaf page, or the item's own path when it has no
- * children.
+ * @returns First leaf path, or the item's path when it has no children.
  * @remarks
- * Nuxt Content orders navigation by the numeric prefixes of files and folders,
- * so the first leaf is the page a reader should open first.
+ * Numeric file prefixes determine Nuxt Content's navigation order.
  * @example
  * ```ts
  * getFirstPagePath(gettingStartedSection)

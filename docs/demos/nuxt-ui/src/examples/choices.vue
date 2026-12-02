@@ -46,7 +46,7 @@ const form = useForm({
     novalidate
     class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
-    <!-- single checkbox: a boolean -->
+    <!-- Bind a single checkbox to a boolean. -->
     <Field
       v-slot="{ field }"
       :field="form.field('responses')"
@@ -65,7 +65,7 @@ const form = useForm({
       </UFormField>
     </Field>
 
-    <!-- checkbox group: binds the array of selected values directly -->
+    <!-- Bind a checkbox group to an array of selected values. -->
     <Field
       v-slot="{ field }"
       :field="form.field('tasks')"

@@ -1,10 +1,9 @@
 import type { Collections } from '@nuxt/content'
 
 /**
- * Content collection names used by the documentation application.
+ * Collection names used by the docs app.
  * @remarks
- * Keep collection names in this central list so search and route navigation
- * use the same values.
+ * Search and navigation use this shared list.
  */
 export const contentCollectionNames: (keyof Collections)[] = ['docs']
 
@@ -12,13 +11,13 @@ export const contentCollectionNames: (keyof Collections)[] = ['docs']
 export type ContentCollectionName = typeof contentCollectionNames[number]
 
 /**
- * Checks whether a route segment names an available content collection.
+ * Checks whether a value names a content collection.
  * @param value Route segment or collection name to validate.
- * @returns `true` when `value` is a declared content collection name.
+ * @returns `true` when the value is a declared collection name.
  * @example
  * ```ts
  * if (isContentCollectionName('docs')) {
- *   // Load documentation collection navigation.
+ *    // Load docs collection navigation.
  * }
  * ```
  */

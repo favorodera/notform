@@ -1,7 +1,7 @@
 import { createError, defineHandler } from 'nuxt/server'
 import { githubFetch } from '#server/utils/github'
 
-/** Returns the github stars count of the repo. Cached with a route rule. */
+/** Returns the cached GitHub star count. */
 export default defineHandler(async () => {
   const data = await githubFetch<{ count: number }>(`/stargazers/count`)
 

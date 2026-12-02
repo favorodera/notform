@@ -31,14 +31,14 @@ const form = useForm({
       v-slot="{ arrayField }"
       :array-field="form.arrayField('emails')"
     >
-      <!-- errors on the array itself, such as the minimum count -->
+      <!-- Show array-level validation errors. -->
       <UFormField
         label="Email addresses"
         description="Add up to 5 addresses where we can contact you."
         :error="getFirstErrorMessage(arrayField.errors)"
       >
         <div class="space-y-3">
-          <!-- key by item.id: the index changes when items move -->
+          <!-- Stable IDs preserve item state when items move. -->
           <Field
             v-for="item in arrayField.items"
             :key="item.id"

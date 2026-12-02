@@ -10,18 +10,15 @@ const name = 'NotForm'
 const tagline = 'Vue forms without the friction'
 
 /**
- * A destination the site links to from more than one place.
+ * A reusable site destination.
  * @remarks
- * Keeping each destination here means the header, the mobile menu, content
- * search, and calls to action always agree on its label and target.
+ * Shared by navigation, search, and calls to action.
  */
 export interface SiteLink {
   /**
-   * Route prefix that keeps the link highlighted on nested routes.
+   * Prefix used to mark nested routes active.
    * @remarks
-   * Matched against whole path segments, so `/docs` is active on
-   * `/docs/guides/validation` but not on `/docs-archive`. Leave it out for
-   * links that should never appear active, such as external ones.
+   * Matches full path segments; omit for links that never become active.
    */
   activePrefix?: string
 
@@ -38,15 +35,15 @@ export interface SiteLink {
   to: string
 }
 
-/** A starter project or template with NotForm. */
+/** Starter project or template with NotForm. */
 export interface SiteTemplate {
-  /** One or two sentences about what the template contains. */
+  /** Summary shown on the template card. */
   description: string
 
   /** Name shown on the template card. */
   label: string
 
-  /** Link to the template (e.g. Github, StackBlitz, etc.). */
+  /** Template URL. */
   url: string
 }
 
@@ -67,11 +64,9 @@ const templates = {
 } satisfies Record<string, Record<string, SiteTemplate> | SiteTemplate>
 
 /**
- * Every destination the site links to from more than one place, by name.
+ * Reusable site destinations, keyed by name.
  * @remarks
- * `satisfies` checks each entry against {@link SiteLink} while keeping the
- * object's keys literal, so `links.docs` autocompletes and `links.nope` is a
- * type error.
+ * `satisfies` checks each link while preserving literal keys.
  */
 const links = {
   docs: {
@@ -103,8 +98,7 @@ const links = {
 /**
  * Links shown in the primary navigation, in display order.
  * @remarks
- * Rendered in the center of the header on desktop and at the top of the menu
- * on mobile.
+ * Shown in the desktop header and mobile menu.
  */
 const navigation: readonly SiteLink[] = [
   links.docs,
@@ -112,13 +106,10 @@ const navigation: readonly SiteLink[] = [
 ]
 
 /**
- * One-line descriptions for the top-level documentation sections, keyed by the
- * section's route path.
+ * Descriptions for top-level docs sections, keyed by route path.
  * @remarks
- * Section titles and their first page come from the content navigation, so
- * renaming or reordering sections in `content/docs` needs no change here. Only
- * the description lives in this map, because the navigation tree does not carry
- * one. A section without an entry is shown without a description.
+ * Titles and first pages come from content navigation; sections without a
+ * description omit it.
  */
 const docsSectionDescriptions: Readonly<Record<string, string>> = {
   '/docs/ai': 'Give AI coding assistants accurate NotForm knowledge with llms.txt and an agent skill.',
@@ -133,9 +124,7 @@ const docsSectionDescriptions: Readonly<Record<string, string>> = {
 /**
  * Open Graph image variants generated for every page.
  * @remarks
- * `og` uses the default dimensions. `whatsapp` is a square image for chat apps
- * that crop wide link previews. Pass this as the third argument of
- * `defineOgImage` so every page generates the same set.
+ * `whatsapp` adds a square variant for chat previews.
  */
 const ogImageVariants = [
   { key: 'og' },
@@ -143,15 +132,10 @@ const ogImageVariants = [
 ]
 
 /**
- * Single source of truth for site-wide facts.
+ * Static configuration shared across the site.
  * @remarks
- * Read it from components, pages, server utilities, and `nuxt.config.ts`
- * instead of repeating a URL, a label, or a locale. It is a plain object with
- * no Nuxt dependency, so it is safe to import on both the client and the
- * server.
- *
- * This is unrelated to Nuxt Site Config's `useSiteConfig()`, which resolves the
- * deployed URL at runtime. `siteConfig` holds the static values that feed it.
+ * Safe to import on both client and server; independent of Nuxt's runtime
+ * `useSiteConfig()`.
  */
 export const siteConfig = {
   /** The person or organization that maintains NotForm. */

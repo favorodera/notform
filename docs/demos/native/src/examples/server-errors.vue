@@ -4,21 +4,8 @@ import { computed } from 'vue'
 import { z } from 'zod'
 import { toast } from '@/utils/toast'
 
-/*
- * Demo only, stands in for a real endpoint. To use one, replace the
- * `mockRegister(data)` call below with:
- *
- *   fetch('/api/register', {
- *     body: JSON.stringify(data),
- *     headers: { 'content-type': 'application/json' },
- *     method: 'POST',
- *   })
- *
- * Try these values:
- *   username "admin"          -> 422, username error
- *   email "taken@example.com" -> 422, email error
- *   username "broken"         -> 500, form error
- *   username "offline"        -> network error, form error
+/* Mock cases: `admin` and `taken@example.com` return 422, `broken` returns 500,
+ * and `offline` simulates a network error.
  */
 async function mockRegister(data: { email: string, username: string }) {
   await new Promise((resolve) => {
@@ -56,7 +43,7 @@ const form = useForm({
     try {
       const response = await mockRegister(data)
 
-      // 422 body: { errors: { email: 'Already in use.' } }
+      // A 422 response contains field errors.
       if (response.status === 422) {
         const { errors } = await response.json()
 
@@ -83,7 +70,7 @@ const form = useForm({
   }),
 })
 
-// errors without a path belong to the form, not to a field
+// Issues without a path are form-level errors.
 const formErrors = computed(() => {
   return form.errors.filter((issue) => {
     return !issue.path?.length

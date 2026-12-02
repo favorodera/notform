@@ -26,7 +26,7 @@ const form = useForm({
     description: z.string()
       .min(20, 'Description must be at least 20 characters.')
       .max(100),
-    // "Auto" can be picked, but the schema rejects it: a custom rule on a select.
+    // The select includes "Auto", but validation rejects it.
     language: z.string()
       .min(1, 'Please select your spoken language.')
       .refine((value) => {

@@ -5,16 +5,12 @@ import { z } from 'zod'
 import { toast } from '@/utils/toast'
 
 /*
- * Demo only, stands in for a real endpoint. To use one, replace the body
- * of `isUsernameTaken` with:
+ * Replace this mock with a request returning `{ taken: boolean }`:
  *
  *   const response = await fetch(`/api/usernames/${encodeURIComponent(username)}`)
- *   const body = await response.json() as { taken: boolean }
+ *   return (await response.json() as { taken: boolean }).taken
  *
- *   return body.taken
- *
- * Try these values:
- *   username "admin" -> taken
+ * The mock marks `admin` unavailable.
  */
 async function isUsernameTaken(username: string): Promise<boolean> {
   await new Promise((resolve) => {
@@ -24,11 +20,7 @@ async function isUsernameTaken(username: string): Promise<boolean> {
   return username === 'admin'
 }
 
-/*
- * Unchanged values never hit the network twice. Cleared on submit, since a
- * username that was available may be taken by the time the form is sent.
- * Reactive, so the template only shows "available" for a value that was checked.
- */
+// Cache results to avoid repeat checks; clear before submit to recheck availability.
 const checked = reactive(new Map<string, boolean>())
 
 const form = useForm({
@@ -36,7 +28,7 @@ const form = useForm({
   async onSubmit(data) {
     checked.clear()
 
-    // Demo only, stands in for the register request.
+    // Stand in for the registration request.
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
@@ -48,7 +40,7 @@ const form = useForm({
     username: z.string()
       .min(3, 'Use at least 3 characters.')
       .refine(async (value) => {
-        // skip the request when the cheaper rule already fails
+        // Skip the request when the minimum-length rule fails.
         if (value.length < 3) {
           return true
         }

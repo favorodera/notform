@@ -54,7 +54,7 @@ const form = useForm({
         </FieldDescription>
 
         <FieldGroup class="gap-4">
-          <!-- key by item.id: the index changes when items move -->
+          <!-- Stable IDs preserve item state when items move. -->
           <NotField
             v-for="item in arrayField.items"
             :key="item.id"
@@ -133,7 +133,7 @@ const form = useForm({
           </Button>
         </FieldGroup>
 
-        <!-- errors on the array itself, such as the minimum count -->
+        <!-- Show array-level validation errors. -->
         <FieldError
           v-if="!arrayField.isValid"
           :errors="arrayField.errors"

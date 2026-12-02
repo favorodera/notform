@@ -21,7 +21,7 @@
 }
 
 @layer base {
-  /* transparent: the docs page behind the iframe supplies the background */
+  /* The docs page supplies the iframe background. */
   body {
     @apply bg-transparent;
   }

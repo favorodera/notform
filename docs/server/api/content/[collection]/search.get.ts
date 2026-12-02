@@ -3,9 +3,9 @@ import { createError, defineHandler, getRouterParam } from 'nuxt/server'
 import { isContentCollectionName } from '#shared/content-collections'
 
 /**
- * Returns the searchable text sections of a collection.
+ * Returns searchable text sections for a collection.
  * @remarks
- * Text only, no rendered content. Cached with a route rule.
+ * Returns text only; the route rule caches the response.
  */
 export default defineHandler(async (event) => {
   const collection = getRouterParam(event, 'collection') ?? ''

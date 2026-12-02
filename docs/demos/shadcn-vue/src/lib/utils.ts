@@ -1,2 +1,2 @@
-/** Re-exports `cn` for the `utils` alias in `components.json`, which the shadcn-vue CLI imports from. */
+/** Exposes `cn` through the CLI's `utils` alias. */
 export { cn } from 'cn'

@@ -77,7 +77,7 @@
     @apply border-border outline-ring/50;
   }
 
-  /* transparent: the docs page behind the iframe supplies the background */
+  /* The docs page supplies the iframe background. */
   body {
     @apply text-foreground antialiased;
   }

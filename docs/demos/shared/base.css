@@ -1,7 +1,4 @@
-/*
- * Layout rules every demo shares. The docs site reads the height of <body> to
- * size the iframe, so nothing here may depend on the viewport height.
- */
+/* Shared layout; the docs site sizes the iframe from the body height. */
 html,
 body {
   margin: 0;

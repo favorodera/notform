@@ -2,7 +2,7 @@ import { queryCollectionNavigation } from '@nuxt/content/server'
 import { createError, defineHandler, getRouterParam } from 'nuxt/server'
 import { isContentCollectionName } from '#shared/content-collections'
 
-/** Returns the navigation tree of a collection. Cached with a route rule. */
+/** Returns cached collection navigation. */
 export default defineHandler(async (event) => {
   const collection = getRouterParam(event, 'collection') ?? ''
 
@@ -15,6 +15,6 @@ export default defineHandler(async (event) => {
 
   const navigation = await queryCollectionNavigation(event, collection)
 
-  // the first level is the collection folder itself
+  // The first item is the collection folder.
   return navigation[0]?.children ?? []
 })

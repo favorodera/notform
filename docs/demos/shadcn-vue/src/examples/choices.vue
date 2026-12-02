@@ -59,7 +59,7 @@ const form = useForm({
     class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <FieldGroup>
-      <!-- single checkbox: a boolean -->
+      <!-- Bind a single checkbox to a boolean. -->
       <NotField
         v-slot="{ field }"
         :field="form.field('responses')"
@@ -99,10 +99,7 @@ const form = useForm({
         </FieldSet>
       </NotField>
 
-      <!--
-        Checkbox group: the checkboxes do not bind to field.model directly.
-        Derive each checked state, write the new array back, then report the change.
-      -->
+      <!-- Update the selected-value array when a checkbox changes. -->
       <NotField
         v-slot="{ field }"
         :field="form.field('tasks')"
@@ -150,7 +147,7 @@ const form = useForm({
         </FieldSet>
       </NotField>
 
-      <!-- radio group: bind the group, each item only needs its value -->
+      <!-- Bind the group; each radio only needs its value. -->
       <NotField
         v-slot="{ field }"
         :field="form.field('plan')"

@@ -1,9 +1,9 @@
 import type { ValidationIssue } from 'notform'
 
 /**
- * Get the first error message from validation issues.
- * @param errors The array of validation issues.
- * @returns The first error message, or undefined if there are no errors.
+ * Returns the first validation message.
+ * @param errors Validation issues.
+ * @returns The first message, or `undefined`.
  */
 export function getFirstErrorMessage(errors?: ValidationIssue[]) {
   return errors?.[0]?.message

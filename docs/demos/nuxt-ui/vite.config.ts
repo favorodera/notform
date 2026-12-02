@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [
     vue(),
     ui({
-      // the harness switches the `dark` class from the docs site's theme
+      // The harness controls the `dark` class.
       colorMode: false,
       experimental: {
         componentDetection: true,

@@ -4,7 +4,7 @@ import { mountDemo } from '../../shared/harness'
 import App from './App.vue'
 import './style.css'
 
-// Memory history keeps the router away from the URL hash, which names the example.
+// Keep the router from changing the example hash.
 const router = createRouter({ history: createMemoryHistory(), routes: [] })
 
 void mountDemo({

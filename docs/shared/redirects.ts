@@ -1,9 +1,7 @@
 /**
- * Documentation URLs that moved, mapped to where their content lives now.
+ * Moved documentation URLs and their destinations.
  * @remarks
- * `nuxt.config.ts` turns each entry into a permanent redirect, for the page and
- * for its `.md` variant, so links from the README, npm, search engines and AI
- * tools keep working. Add a line here whenever a page is renamed or merged.
+ * `nuxt.config.ts` redirects page and `.md` URLs. Add entries when pages move.
  */
 export const legacyRedirects: Readonly<Record<string, string>> = {
   '/docs/ai/working-with-ai': '/docs/ai/llms-txt',

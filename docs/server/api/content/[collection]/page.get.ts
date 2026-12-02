@@ -3,10 +3,9 @@ import { createError, defineHandler, getQuery, getRouterParam } from 'nuxt/serve
 import { isContentCollectionName } from '#shared/content-collections'
 
 /**
- * Returns one documentation page and its previous/next neighbours.
+ * Returns a page and its previous/next neighbors.
  * @remarks
- * Querying on the server means the browser never downloads the content
- * database. It asks for the page it is about to show and nothing else.
+ * The server queries the content database; the browser receives only this data.
  */
 export default defineHandler(async (event) => {
   const collection = getRouterParam(event, 'collection') ?? ''

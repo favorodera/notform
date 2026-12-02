@@ -44,7 +44,7 @@ const form = useForm({
     description: z.string()
       .min(20, 'Description must be at least 20 characters.')
       .max(100, 'Description must be at most 100 characters.'),
-    // "Auto" can be picked, but the schema rejects it: a custom rule on a select.
+    // The select includes "Auto", but validation rejects it.
     language: z.string()
       .min(1, 'Please select your spoken language.')
       .refine((value) => {
@@ -137,7 +137,7 @@ const form = useForm({
             Spoken language
           </FieldLabel>
 
-          <!-- the trigger is the focusable element: it takes the id and reports blur -->
+          <!-- The trigger owns focus, the ID, and blur handling. -->
           <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
           <Select
             v-model="field.model"

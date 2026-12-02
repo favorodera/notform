@@ -1,47 +1,35 @@
 import { type App, type Component, createApp } from 'vue'
+import {
+  DEMO_MESSAGE_SOURCE,
+  type DemoTheme,
+  type DemoToDocsMessage,
+  type DemoToDocsMessagePayload,
+  isDocsToDemoMessage,
+} from '../../shared/demo-messages'
 import './base.css'
 
 /**
  * @file
- * Runs one example inside the iframe the docs site embeds.
- *
- * What it does:
- * - picks the example named in the URL hash (`index.html#text` runs `examples/text.vue`);
- * - applies the docs site's theme, first from `?theme=`, then from messages;
- * - reports the page height so the docs site can size the iframe.
- *
- * The messages are the whole contract with `app/components/content/docs-demo.vue`
- * in the docs app.
+ * Loads an example and syncs its theme and height with the docs site.
  */
 
-type Theme = 'dark' | 'light'
-
-/** `source` value of messages sent by this file. */
-const DEMO_SOURCE = 'notform-demo'
-
-/** `source` value of messages sent by the docs site. */
-const DOCS_SOURCE = 'notform-docs'
-
 export type MountDemoOptions = {
-  /**
-   * The library's root component. It receives the example as the `example` prop
-   * and renders it inside the library's own providers, such as `<UApp>` or `<v-app>`.
-   */
+  /** Root component that renders the example inside library providers. */
   App: Component
 
-  /** `import.meta.glob('./examples/*.vue')` from the library app. */
+  /** Example modules from `import.meta.glob('./examples/*.vue')`. */
   examples: Record<string, () => Promise<unknown>>
 
-  /** Installs the library's plugins on the app. */
+  /** Installs the library's plugins. */
   install?: (app: App) => void
 
-  /** Called with the site's theme at startup and whenever it changes. */
-  onTheme?: (theme: Theme) => void
+  /** Applies the docs site's theme. */
+  onTheme?: (theme: DemoTheme) => void
 }
 
 /**
- * Mounts the example the URL hash asks for.
- * @param options The library's root component, example files, and hooks.
+ * Mounts the example named in the URL hash.
+ * @param options Root component, examples, and optional hooks.
  */
 export async function mountDemo(options: MountDemoOptions): Promise<void> {
   const root = document.querySelector<HTMLElement>('#app')
@@ -69,10 +57,12 @@ export async function mountDemo(options: MountDemoOptions): Promise<void> {
   app.mount(root)
 
   window.addEventListener('message', (event) => {
-    const isFromDocs = event.origin === location.origin && event.source === window.parent
-
-    if (isFromDocs && event.data?.source === DOCS_SOURCE && event.data.type === 'theme') {
-      applyTheme(event.data.theme === 'dark' ? 'dark' : 'light', options)
+    if (
+      event.origin === location.origin
+      && event.source === window.parent
+      && isDocsToDemoMessage(event.data)
+    ) {
+      applyTheme(event.data.theme, options)
     }
   })
 
@@ -84,26 +74,27 @@ export async function mountDemo(options: MountDemoOptions): Promise<void> {
 }
 
 /**
- * Switches the page, and the library, to a theme.
- * @param theme The theme to show.
- * @param options Carries the library's own theme hook.
+ * Applies the theme to the page and library.
+ * @param theme Theme to apply.
+ * @param options Demo hooks.
  */
-function applyTheme(theme: Theme, options: MountDemoOptions): void {
+function applyTheme(theme: DemoTheme, options: MountDemoOptions): void {
   document.documentElement.classList.toggle('dark', theme === 'dark')
   document.documentElement.style.colorScheme = theme
   options.onTheme?.(theme)
 }
 
 /**
- * Sends a message to the docs page that embeds this demo.
- * @param message What to tell the page.
+ * Sends a message to the embedding docs page.
+ * @param message Message payload.
  */
-function notifyDocs(message: Record<string, unknown>): void {
-  // opened on its own, outside the docs site: nobody to tell
+function notifyDocs(message: DemoToDocsMessagePayload): void {
+  // Skip when the demo has no parent page.
   // eslint-disable-next-line unicorn/prefer-global-this
   if (window.parent === window) {
     return
   }
 
-  window.parent.postMessage({ source: DEMO_SOURCE, ...message }, location.origin)
+  const payload: DemoToDocsMessage = { source: DEMO_MESSAGE_SOURCE, ...message }
+  window.parent.postMessage(payload, location.origin)
 }

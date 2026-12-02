@@ -32,7 +32,7 @@ const form = useForm({
       v-slot="{ arrayField }"
       :array-field="form.arrayField('contacts')"
     >
-      <!-- key by item.id: the index changes when items move -->
+      <!-- Stable IDs preserve item state when items move. -->
       <Field
         v-for="item in arrayField.items"
         :key="item.id"
@@ -89,7 +89,7 @@ const form = useForm({
         </div>
       </Field>
 
-      <!-- errors on the array itself, such as the minimum count -->
+      <!-- Show array-level validation errors. -->
       <FieldError
         :errors="arrayField"
         class="error"

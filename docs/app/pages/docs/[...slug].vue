@@ -8,11 +8,7 @@ definePageMeta({
 
 const route = useRoute()
 
-/*
- * One request per page, answered by the server. The page and its previous/next
- * neighbours travel together. Prerendered pages are served from their payload,
- * so a link the reader follows usually costs a single small JSON file.
- */
+// Fetch the page and its neighbors together; prerendered pages use the payload.
 const { data, error } = await useAsyncData(route.path, () => {
   type DocsPageResponse = {
     page: Collections['docs']
@@ -109,10 +105,7 @@ defineOgImage(
             link: 'text-[0.8rem]',
           }"
         >
-          <!--
-            Large screens only: ContentToc hides this slot below `lg`. On
-            smaller screens the same card is the last item of the mobile menu.
-          -->
+          <!-- On small screens, the sponsor card appears in the mobile menu. -->
           <template #bottom>
             <AppSponsorCard />
           </template>

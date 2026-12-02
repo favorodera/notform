@@ -53,7 +53,6 @@ const form = useForm({
     novalidate
     class="stack"
   >
-    <!-- text -->
     <Field
       v-slot="{ field }"
       :field="form.field('name')"
@@ -77,7 +76,6 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- textarea -->
     <Field
       v-slot="{ field }"
       :field="form.field('message')"
@@ -101,7 +99,7 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- number: v-model.number converts the text to a number -->
+    <!-- `.number` converts the input value to a number. -->
     <Field
       v-slot="{ field }"
       :field="form.field('quantity')"
@@ -126,7 +124,7 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- single checkbox: a boolean -->
+    <!-- Bind a single checkbox to a boolean. -->
     <Field
       v-slot="{ field }"
       :field="form.field('acceptTerms')"
@@ -149,7 +147,7 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- checkbox group: one field, an array of the checked values -->
+    <!-- Bind a checkbox group to an array of values. -->
     <Field
       v-slot="{ field }"
       :field="form.field('interests')"
@@ -181,7 +179,7 @@ const form = useForm({
       </fieldset>
     </Field>
 
-    <!-- radio group: all radios share one field -->
+    <!-- Bind the radio group to one field. -->
     <Field
       v-slot="{ field }"
       :field="form.field('plan')"
@@ -215,7 +213,6 @@ const form = useForm({
       </fieldset>
     </Field>
 
-    <!-- select -->
     <Field
       v-slot="{ field }"
       :field="form.field('country')"
@@ -252,7 +249,7 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- date: the value is a string such as 2026-11-02 -->
+    <!-- Date inputs bind an ISO date string. -->
     <Field
       v-slot="{ field }"
       :field="form.field('birthday')"
@@ -275,7 +272,7 @@ const form = useForm({
       </div>
     </Field>
 
-    <!-- file: v-model does not work on file inputs, so write the value and report the change yourself -->
+    <!-- File inputs require manual value assignment and change notification. -->
     <Field
       v-slot="{ field }"
       :field="form.field('avatar')"

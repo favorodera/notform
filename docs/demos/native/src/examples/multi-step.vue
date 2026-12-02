@@ -6,13 +6,13 @@ import { toast } from '@/utils/toast'
 
 const plans = ['free', 'pro'] as const
 
-// Step 1: personal information.
+// Step 1 collects personal information.
 const profileSchema = z.object({
   email: z.email('Enter a valid email address.'),
   name: z.string().min(1, 'Enter your name.'),
 })
 
-// Step 2 extends step 1, so the final submit receives every field.
+// Step 2 adds a plan to the final form data.
 const planSchema = profileSchema.extend({
   plan: z.enum(plans, 'Choose a plan.'),
 })
@@ -29,22 +29,22 @@ const isLastStep = computed(() => {
   return stepIndex.value === stepSchemas.length - 1
 })
 
-// Validate only against the schema of the step the user is on.
+// Validate only the active step.
 const activeSchema = computed(() => {
   return stepSchemas[stepIndex.value]
 })
 
 const form = useForm({
-  // `plan` has no default, so it is left out on purpose
+  // `plan` has no default until step 2.
   initialValues: { email: '', name: '' },
-  // Runs only after the active step has passed validation.
+  // Submit runs after the active schema passes.
   async onSubmit(values) {
     if (!isLastStep.value) {
       stepIndex.value++
       return
     }
 
-    // Demo only, stands in for the sign-up request.
+    // Stand in for the sign-up request.
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })

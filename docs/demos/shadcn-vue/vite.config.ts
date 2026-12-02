@@ -12,7 +12,7 @@ export default defineConfig({
   },
   plugins: [vue(), tailwindcss()],
   resolve: {
-    // `@/` is the alias shadcn-vue components use to import each other
+    // shadcn-vue components use `@/` for internal imports.
     alias: { '@': fileURLToPath(new URL('src', import.meta.url)) },
     dedupe: ['vue'],
   },

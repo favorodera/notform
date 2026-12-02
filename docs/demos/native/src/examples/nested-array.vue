@@ -47,7 +47,7 @@ const form = useForm({
       v-slot="{ arrayField: groups }"
       :array-field="form.arrayField('groups')"
     >
-      <!-- key by id: the index changes when items move -->
+      <!-- Stable IDs preserve item state when items move. -->
       <fieldset
         v-for="group in groups.items"
         :key="group.id"
@@ -109,7 +109,7 @@ const form = useForm({
           </div>
         </Field>
 
-        <!-- inner array: created from the group item, not from the form -->
+        <!-- Create the nested array from its group item. -->
         <ArrayField
           v-slot="{ arrayField: members }"
           :array-field="group.arrayField('members')"
@@ -170,7 +170,7 @@ const form = useForm({
             </div>
           </Field>
 
-          <!-- errors on the members array itself, such as the minimum count -->
+          <!-- Show member-array validation errors. -->
           <FieldError
             :errors="members"
             class="error"
@@ -189,7 +189,7 @@ const form = useForm({
         </ArrayField>
       </fieldset>
 
-      <!-- errors on the groups array itself, such as the minimum count -->
+      <!-- Show group-array validation errors. -->
       <FieldError
         :errors="groups"
         class="error"

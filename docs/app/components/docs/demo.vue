@@ -1,35 +1,24 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
+import {
+  DOCS_MESSAGE_SOURCE,
+  type DocsToDemoMessage,
+  isDemoToDocsMessage,
+} from '../../../shared/demo-messages'
 
-/**
- * A live example next to its source.
- *
- * The example runs in an iframe served from `/demos/<library>/`, a separate
- * little app built from `docs/demos/<library>`. That keeps a library's styles,
- * plugins, and resets out of this site, and keeps this site's out of the demo.
- * The source shown below the preview is the same `.vue` file the iframe runs, so
- * the two cannot drift apart.
- *
- * The messages below are the whole contract with `docs/demos/shared/harness.ts`.
- */
+/** Renders a demo iframe beside its source. */
 const props = withDefaults(defineProps<{
-  /** Folder under `docs/demos`: `native`, `nuxt-ui`, or `shadcn-vue`. */
+  /** Demo folder under `docs/demos`. */
   library: string
 
-  /** Lower bound for the frame height, in pixels. Use it when the demo opens popups, such as select menus. */
+  /** Minimum iframe height in pixels, for popups. */
   minHeight?: number | string
 
-  /** File name, without extension, in `docs/demos/<library>/src/examples`. */
+  /** Example filename without its extension. */
   name: string
 }>(), {
   minHeight: 0,
 })
-
-/** `source` value of messages sent by the demo app. */
-const DEMO_SOURCE = 'notform-demo'
-
-/** `source` value of messages sent by this component. */
-const DOCS_SOURCE = 'notform-docs'
 
 const colorMode = useColorMode()
 
@@ -37,7 +26,7 @@ const theme = computed(() => {
   return colorMode.value === 'dark' ? 'dark' : 'light'
 })
 
-// Each example is its own chunk and loads only when its demo is on the page.
+// Load source only for demos rendered on this page.
 const sources = import.meta.glob<string>('../../../demos/*/src/examples/*.vue', {
   import: 'default',
   query: '?raw',
@@ -65,7 +54,7 @@ const { data: markdown } = await useAsyncData(key, async () => {
 
 const frame = useTemplateRef('frameRef')
 
-/** Set after mount, so the iframe is never part of the server-rendered page. */
+/** Set after mount to keep the iframe client-only. */
 const src = ref<string>()
 const reportedHeight = ref(0)
 
@@ -77,10 +66,16 @@ onMounted(() => {
   src.value = `/demos/${props.library}/index.html?theme=${theme.value}#${props.name}`
 })
 
-/** Tells the demo which theme the site uses. */
+/** Syncs the iframe theme with the docs site. */
 function sendTheme() {
+  const message: DocsToDemoMessage = {
+    source: DOCS_MESSAGE_SOURCE,
+    theme: theme.value,
+    type: 'theme',
+  }
+
   frame.value?.contentWindow?.postMessage(
-    { source: DOCS_SOURCE, theme: theme.value, type: 'theme' },
+    message,
     location.origin,
   )
 }
@@ -88,18 +83,23 @@ function sendTheme() {
 watch(theme, sendTheme)
 
 useEventListener('message', (event: MessageEvent) => {
-  const isFromThisFrame = event.origin === location.origin && event.source === frame.value?.contentWindow
-
-  if (!isFromThisFrame || event.data?.source !== DEMO_SOURCE) {
+  if (
+    event.origin !== location.origin
+    || event.source !== frame.value?.contentWindow
+    || !isDemoToDocsMessage(event.data)
+  ) {
     return
   }
 
-  if (event.data.type === 'ready') {
-    sendTheme()
-  }
-
-  if (event.data.type === 'height' && typeof event.data.height === 'number') {
-    reportedHeight.value = Math.ceil(event.data.height)
+  switch (event.data.type) {
+    case 'height': {
+      reportedHeight.value = Math.ceil(event.data.height)
+      break
+    }
+    case 'ready': {
+      sendTheme()
+      break
+    }
   }
 })
 </script>
