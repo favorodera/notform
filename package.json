@@ -30,6 +30,7 @@
     "dev": "turbo dev play",
     "play": "turbo play",
     "build": "turbo build",
+    "postinstall": "turbo postinstall",
     "lint": "pnpm lint:root && turbo lint",
     "lint:root": "eslint .",
     "lint:root:fix": "eslint . --fix",

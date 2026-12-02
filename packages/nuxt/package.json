@@ -46,11 +46,12 @@
     "node": ">=24.0.0 <27.0.0"
   },
   "scripts": {
-    "build": "nuxt-module-build prepare && nuxt-module-build build",
-    "dev": "nuxt-module-build prepare && nuxt-module-build build --stub",
-    "lint": "nuxt-module-build prepare && eslint .",
-    "lint:fix": "nuxt-module-build prepare && eslint . --fix",
-    "typecheck": "nuxt-module-build prepare && vue-tsc --noEmit",
+    "postinstall": "nuxt-module-build prepare",
+    "build": "nuxt-module-build build",
+    "dev": "nuxt-module-build build --stub",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "vue-tsc --noEmit",
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {

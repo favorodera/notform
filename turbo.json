@@ -10,6 +10,9 @@
         "docs/public/demos/**"
       ]
     },
+    "postinstall": {
+      "outputs": [".nuxt/**"]
+    },
     "typecheck": {
       "dependsOn": ["^build"],
       "outputs": []
