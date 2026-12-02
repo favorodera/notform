@@ -18,12 +18,9 @@ export default defineHandler(async (event) => {
     })
   }
 
-  const [page, surround] = await Promise.all([
-    queryCollection(event, collection)
-      .path(path)
-      .first(),
-    queryCollectionItemSurroundings(event, collection, path, { fields: ['description'] }),
-  ])
+  const page = await queryCollection(event, collection)
+    .path(path)
+    .first()
 
   if (!page) {
     throw createError({
@@ -31,6 +28,8 @@ export default defineHandler(async (event) => {
       statusMessage: 'Page not found',
     })
   }
+
+  const surround = await queryCollectionItemSurroundings(event, collection, path, { fields: ['description'] })
 
   return { page, surround }
 })

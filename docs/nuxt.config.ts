@@ -98,8 +98,6 @@ export default defineNuxtConfig({
   routeRules: {
     '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // One hour.
     '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // One hour.
-    '/api/github/stars': { cache: { maxAge: 60 * 60 * 24 } }, // One day.
-
     // Preserve moved URLs; see shared/redirects.ts.
     ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
       return [

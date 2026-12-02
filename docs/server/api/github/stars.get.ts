@@ -1,8 +1,9 @@
-import { createError, defineHandler } from 'nuxt/server'
+import { defineCachedEventHandler } from 'nitropack/runtime'
+import { createError } from 'nuxt/server'
 import { githubFetch } from '#server/utils/github'
 
 /** Returns the cached GitHub star count. */
-export default defineHandler(async () => {
+export default defineCachedEventHandler(async () => {
   const data = await githubFetch<{ count: number }>(`/stargazers/count`)
 
   const stars = data?.count
@@ -15,4 +16,9 @@ export default defineHandler(async () => {
   }
 
   return stars
+}, {
+  getKey: () => {
+    return 'github-stars'
+  },
+  maxAge: 60 * 60 * 24, // One day
 })

@@ -3,6 +3,11 @@
   "extends": ["//"],
   "tasks": {
     "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../demos/shared/**",
+        "../../shared/demo-messages.ts"
+      ],
       "outputs": ["../../public/demos/native/**"]
     }
   }
