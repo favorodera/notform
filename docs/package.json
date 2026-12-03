@@ -17,7 +17,7 @@
   },
   "scripts": {
     "build": "nuxt build",
-    "dev:prepare": "nuxt-module-build prepare",
+    "dev:prepare": "nuxt prepare",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
