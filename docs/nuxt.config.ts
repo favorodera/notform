@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineOrganization } from 'nuxt-schema-org/schema'
+import { legacyRedirects } from './shared/redirects'
 import { siteConfig } from './shared/site'
 
 export default defineNuxtConfig({
@@ -62,9 +63,20 @@ export default defineNuxtConfig({
     failOnError: true,
     showLiveInspections: true,
   },
+  mdc: {
+    highlight: {
+      noApiRoute: false,
+      shikiEngine: 'javascript',
+      theme: {
+        dark: 'material-theme-palenight',
+        default: 'material-theme-lighter',
+      },
+    },
+  },
   modules: [
     '@nuxtjs/seo',
     '@nuxt/ui',
+    '@nuxtjs/mdc',
     '@nuxt/content',
     '@vercel/analytics',
     '@nuxt/eslint',
@@ -83,6 +95,17 @@ export default defineNuxtConfig({
   ogImage: {
     zeroRuntime: true,
   },
+  routeRules: {
+    '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // One hour.
+    '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // One hour.
+    // Preserve moved URLs; see shared/redirects.ts.
+    ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
+      return [
+        [from, { redirect: { statusCode: 301, to } }],
+        [`${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } }],
+      ]
+    })),
+  },
   schemaOrg: {
     identity: defineOrganization({
       description: siteConfig.description,
@@ -96,7 +119,7 @@ export default defineNuxtConfig({
       url: siteConfig.url,
     }),
   },
-  // Nuxt Site Config module options. Unrelated to the `siteConfig` object above, which only supplies its values.
+  // Nuxt Site Config options; values come from `siteConfig`.
   site: {
     defaultLocale: siteConfig.locale,
     description: siteConfig.description,
@@ -107,17 +130,14 @@ export default defineNuxtConfig({
   sitemap: {
     zeroRuntime: true,
   },
-  typescript: {
-    nodeTsConfig: {
-      include: ['./scripts'],
-    },
-  },
   ui: {
+    experimental: {
+      componentDetection: true,
+    },
     prefix: '',
   },
   vite: {
     optimizeDeps: {
-      exclude: ['@vue/repl'],
       include: ['@vueuse/core'],
     },
     plugins: [tailwindcss()],

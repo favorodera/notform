@@ -23,6 +23,12 @@ defineOgImage(
 
 <template>
   <App>
+    <NuxtLoadingIndicator
+      :height="4"
+      color="var(--ui-primary)"
+      error-color="var(--ui-error)"
+    />
+
     <NuxtLayout>
       <NuxtRouteAnnouncer />
 

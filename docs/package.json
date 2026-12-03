@@ -17,12 +17,12 @@
   },
   "scripts": {
     "build": "nuxt build",
+    "dev:prepare": "nuxt prepare",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
-    "docs:copy-repl-workers": "tsx scripts/copy-repl-workers.ts",
-    "typecheck": "nuxt prepare && nuxt typecheck",
-    "lint": "nuxt prepare && eslint .",
-    "lint:fix": "nuxt prepare && eslint . --fix"
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@iconify-json/simple-icons": "catalog:",
@@ -30,10 +30,10 @@
     "@iconify-json/vscode-icons": "catalog:",
     "@nuxt/content": "catalog:",
     "@nuxt/ui": "catalog:",
+    "@nuxtjs/mdc": "catalog:",
     "@nuxtjs/seo": "catalog:",
     "@takumi-rs/core": "catalog:",
     "@vercel/analytics": "catalog:",
-    "@vue/repl": "catalog:",
     "@vueuse/core": "catalog:",
     "better-sqlite3": "catalog:",
     "nuxt": "catalog:",
@@ -49,7 +49,6 @@
     "nuxtseo-devtools-host": "catalog:",
     "nuxtseo-layer-devtools": "catalog:",
     "tailwindcss": "catalog:",
-    "tsx": "catalog:",
     "typescript": "catalog:",
     "vue-tsc": "catalog:"
   }

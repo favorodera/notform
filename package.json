@@ -27,10 +27,10 @@
     }
   },
   "scripts": {
-    "dev": "turbo dev",
-    "dev:all": "turbo dev play",
+    "dev": "turbo dev play",
     "play": "turbo play",
     "build": "turbo build",
+    "postinstall": "turbo run dev:prepare",
     "lint": "pnpm lint:root && turbo lint",
     "lint:root": "eslint .",
     "lint:root:fix": "eslint . --fix",
@@ -38,7 +38,6 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "test:watch": "turbo test:watch",
-    "docs:copy-repl-workers": "turbo run docs:copy-repl-workers",
     "preview": "turbo preview",
     "prepublishOnly": "turbo prepublishOnly",
     "ready": "pnpm install && pnpm lint && pnpm typecheck && pnpm test && pnpm build"

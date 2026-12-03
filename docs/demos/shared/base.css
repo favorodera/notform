@@ -1,0 +1,19 @@
+/* Shared layout; the docs site sizes the iframe from the body height. */
+html,
+body {
+  margin: 0;
+  background: transparent;
+}
+
+body {
+  box-sizing: border-box;
+  display: grid;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+}
+
+

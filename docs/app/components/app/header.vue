@@ -18,34 +18,28 @@ const collection = computed<ContentCollectionName | undefined>(() => {
 
 const navigation = useCollectionNavigation(collection)
 
-const numberFormatter = new Intl.NumberFormat('en', {
-  maximumFractionDigits: 1,
-  notation: 'compact',
-})
-
 const githubStars = useFetch('/api/github/stars', {
   default: () => {
     return '20' // shown while pending or on error
   },
-  key: 'github-stars',
+  key: 'github:stars',
   lazy: true, // don't block navigation
   transform: (stars: number) => {
+    const numberFormatter = new Intl.NumberFormat('en', {
+      maximumFractionDigits: 1,
+      notation: 'compact',
+    })
+
     return numberFormatter.format(stars)
   },
 })
 
 /**
- * Checks whether the current route belongs to a navigation link.
+ * Checks whether the current route matches a navigation link.
  * @param link Link from `siteConfig`.
- * @returns `true` when the route is the link's `activePrefix` or sits below it.
+ * @returns `true` when the route matches the link's active prefix.
  * @remarks
- * Matching whole path segments keeps `/docs` active on `/docs/guides/validation`
- * without also matching `/docs-archive`. Links without an `activePrefix`, such
- * as external ones, are never active.
- *
- * The active state is passed to `NavigationMenu` explicitly because a link such
- * as Documentation points at one page but should stay highlighted across the
- * whole section.
+ * Matches full path segments, so `/docs` doesn't match `/docs-archive`.
  */
 function isLinkActive(link: SiteLink) {
   const { activePrefix } = link
@@ -58,10 +52,9 @@ function isLinkActive(link: SiteLink) {
 }
 
 /**
- * Primary navigation items shared by the desktop header and the mobile menu.
+ * Builds primary navigation items for desktop and mobile.
  * @remarks
- * Built from `siteConfig.navigation`, so changing the links there updates both
- * places. Recomputed on every route change to keep the active state current.
+ * Recomputed on route changes to update active states.
  */
 const navigationItems = computed<NavigationMenuItem[]>(() => {
   return siteConfig.navigation.map((link) => {
@@ -76,11 +69,9 @@ const navigationItems = computed<NavigationMenuItem[]>(() => {
 })
 
 /**
- * Mobile menu items: the primary navigation plus a GitHub link.
+ * Adds the GitHub link and star count to the mobile menu.
  * @remarks
- * On desktop the GitHub link lives in the header as a button with the star
- * count. That button is hidden on small screens, so the menu carries the link
- * instead, with the same star count as a badge.
+ * The desktop header hides its GitHub button on small screens.
  */
 const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
   return [
@@ -123,7 +114,7 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
       />
     </template>
 
-    <!-- Center of the header. Hidden below the `lg` breakpoint by Header itself. -->
+    <!-- Hidden below the `lg` breakpoint. -->
     <NavigationMenu
       :items="navigationItems"
       aria-label="Primary"
@@ -146,12 +137,15 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
 
       <ClientOnly>
         <LazyContentSearch
+          :files="search.files.value"
           :links="search.links.value"
           :navigation="search.navigation.value"
-          :search="search.search"
-          :search-status="search.status.value"
+          :loading="search.status.value === 'pending'"
           :color-mode="false"
           placeholder="Search documentation..."
+          :ui="{
+            itemLeadingIcon: 'hidden',
+          }"
         />
       </ClientOnly>
 
@@ -173,10 +167,7 @@ const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
       />
     </template>
 
-    <!--
-      Mobile menu. Links first, then the documentation tree (docs routes only),
-      then the sponsor card.
-    -->
+    <!-- Mobile navigation, route tree, then sponsor card. -->
     <template #body>
       <NavigationMenu
         :items="mobileNavigationItems"

@@ -1,0 +1,20 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "dev": {
+      "with": [
+        "@demo/native#dev",
+        "@demo/nuxt-ui#dev",
+        "@demo/shadcn-vue#dev"
+      ] 
+    },
+    "build": {
+      "dependsOn": [
+        "$TURBO_EXTENDS$",
+        "@demo/native#build",
+        "@demo/nuxt-ui#build",
+        "@demo/shadcn-vue#build"
+      ] 
+    } 
+  } 
+}

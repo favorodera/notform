@@ -4,7 +4,7 @@
   <p>Vue forms without the friction</p>
 </div>
 
-The [documentation site](https://notform.favorodera.dev/) for NotForm.
+The [documentation site](https://notform.favorodera.dev/) for NotForm, built with Nuxt, Nuxt Content, and Nuxt UI.
 
 ## License
 

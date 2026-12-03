@@ -3,12 +3,12 @@ import type { MaybeRefOrGetter } from 'vue'
 import type { ContentCollectionName } from '#shared/content-collections'
 
 /**
- * Loads the navigation tree for a Nuxt Content collection.
+ * Loads a Nuxt Content collection's navigation tree.
  * @param collection Collection key, or a reactive getter for it.
- * @param requiresImmediate Whether to execute the query during setup.
- * Pass `false` to load navigation only when the caller executes it.
- * @returns Nuxt async data containing the collection's top-level navigation.
- * @throws Rejects if Nuxt Content cannot query the collection.
+ * @param requiresImmediate Fetch during setup; set `false` for manual execution.
+ * @returns Async data containing the collection navigation.
+ * @remarks
+ * Fetches JSON from `/api/content/:collection/navigation`.
  * @example
  * ```ts
  * const navigation = useCollectionNavigation('docs')
@@ -27,10 +27,7 @@ export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentColl
         return []
       }
 
-      const navigation = await queryCollectionNavigation(resolvedCollection)
-
-      // the first level is the collection folder itself
-      return navigation[0]?.children ?? []
+      return $fetch<ContentNavigationItem[]>(`/api/content/${resolvedCollection}/navigation`)
     },
     {
       default() {

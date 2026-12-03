@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { Collections, ContentNavigationItem } from '@nuxt/content'
 import { siteConfig } from '#shared/site'
 
 definePageMeta({
@@ -7,29 +8,38 @@ definePageMeta({
 
 const route = useRoute()
 
-const page = await useAsyncData(route.path, () => {
-  return queryCollection('docs').path(route.path)
-    .first()
+// Fetch the page and its neighbors together; prerendered pages use the payload.
+const { data, error } = await useAsyncData(route.path, () => {
+  type DocsPageResponse = {
+    page: Collections['docs']
+    surround: ContentNavigationItem[]
+  }
+
+  return $fetch<DocsPageResponse>('/api/content/docs/page', {
+    query: { path: route.path },
+  })
 })
 
-if (!page.data.value) {
+if (!data.value) {
   throw createError({
     fatal: true,
-    statusCode: 404,
-    statusMessage: 'Page not found',
+    statusCode: error.value?.status ?? 404,
+    statusMessage: error.value?.statusText ?? 'Page not found',
   })
 }
 
-const pageSurround = await useAsyncData(`${route.path}-surround`, () => {
-  return queryCollectionItemSurroundings('docs', route.path, {
-    fields: ['description'],
-  })
+const page = computed(() => {
+  return data.value?.page
+})
+
+const surround = computed(() => {
+  return data.value?.surround ?? []
 })
 
 const seo = computed(() => {
   return {
-    description: page.data.value?.description ?? siteConfig.description,
-    title: page.data.value?.title ?? siteConfig.name,
+    description: page.value?.description ?? siteConfig.description,
+    title: page.value?.title ?? siteConfig.name,
   }
 })
 
@@ -62,10 +72,10 @@ defineOgImage(
 
 <template>
   <Main class="grid grid-cols-1">
-    <Page v-if="page.data.value">
+    <Page v-if="page">
       <PageHeader
-        :title="page.data.value.title"
-        :description="page.data.value.description"
+        :title="page.title"
+        :description="page.description"
       >
         <template #links>
           <DocsContextExporter />
@@ -73,35 +83,29 @@ defineOgImage(
       </PageHeader>
 
       <PageBody>
-        <ContentRenderer
-          v-if="page.data.value"
-          :value="page.data.value"
-        />
+        <ContentRenderer :value="page" />
 
         <Separator />
 
         <ContentSurround
-          :surround="pageSurround.data.value"
+          :surround="surround"
           prev-icon="tabler:chevron-left"
           next-icon="tabler:chevron-right"
         />
       </PageBody>
 
       <template
-        v-if="page.data.value?.body?.toc?.links?.length"
+        v-if="page.body?.toc?.links?.length"
         #right
       >
         <ContentToc
-          :links="page.data.value?.body?.toc?.links"
+          :links="page.body.toc?.links"
           :ui="{
             title: 'text-xs text-muted font-medium',
             link: 'text-[0.8rem]',
           }"
         >
-          <!--
-            Large screens only: ContentToc hides this slot below `lg`. On
-            smaller screens the same card is the last item of the mobile menu.
-          -->
+          <!-- On small screens, the sponsor card appears in the mobile menu. -->
           <template #bottom>
             <AppSponsorCard />
           </template>

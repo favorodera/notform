@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import { ArrayField, Field, FieldError, Form, useForm } from 'notform'
+import { z } from 'zod'
+import { toast } from '@/utils/toast'
+
+const form = useForm({
+  initialValues: { contacts: [{ email: '' }] },
+  async onSubmit(data) {
+    await new Promise((resolve) => {
+      setTimeout(resolve, 800)
+    })
+
+    toast(`Saved ${data.contacts.length} contact(s).`)
+  },
+  schema: z.object({
+    contacts: z
+      .array(z.object({
+        email: z.email('Enter a valid email address.'),
+      }))
+      .min(1, 'Add at least one contact.'),
+  }),
+})
+</script>
+
+<template>
+  <Form
+    :form="form"
+    novalidate
+    class="stack"
+  >
+    <ArrayField
+      v-slot="{ arrayField }"
+      :array-field="form.arrayField('contacts')"
+    >
+      <!-- Stable IDs preserve item state when items move. -->
+      <Field
+        v-for="item in arrayField.items"
+        :key="item.id"
+        v-slot="{ field }"
+        :field="item.field('email')"
+      >
+        <div class="field">
+          <label :for="field.path">Contact {{ item.index + 1 }}</label>
+
+          <div class="row">
+            <input
+              :id="field.path"
+              v-model="field.model"
+              v-bind="field.events"
+              placeholder="name@example.com"
+              type="email"
+            >
+
+            <button
+              type="button"
+              class="button"
+              aria-label="Move up"
+              :disabled="item.index === 0 || form.isSubmitting"
+              @click="arrayField.move(item.index, item.index - 1)"
+            >
+              &uarr;
+            </button>
+
+            <button
+              type="button"
+              class="button"
+              aria-label="Move down"
+              :disabled="item.index === arrayField.items.length - 1 || form.isSubmitting"
+              @click="arrayField.move(item.index, item.index + 1)"
+            >
+              &darr;
+            </button>
+
+            <button
+              type="button"
+              class="button"
+              aria-label="Remove"
+              :disabled="form.isSubmitting"
+              @click="arrayField.remove(item.index)"
+            >
+              &times;
+            </button>
+          </div>
+
+          <FieldError
+            :errors="field"
+            class="error"
+          />
+        </div>
+      </Field>
+
+      <!-- Show array-level validation errors. -->
+      <FieldError
+        :errors="arrayField"
+        class="error"
+      />
+
+      <div class="actions">
+        <button
+          type="button"
+          :disabled="form.isSubmitting"
+          class="button"
+          @click="arrayField.append({ email: '' })"
+        >
+          Add contact
+        </button>
+
+        <button
+          type="submit"
+          class="button button-primary"
+          :disabled="form.isSubmitting"
+        >
+          {{ form.isSubmitting ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </ArrayField>
+  </Form>
+</template>

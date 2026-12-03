@@ -10,18 +10,15 @@ const name = 'NotForm'
 const tagline = 'Vue forms without the friction'
 
 /**
- * A destination the site links to from more than one place.
+ * A reusable site destination.
  * @remarks
- * Keeping each destination here means the header, the mobile menu, content
- * search, and calls to action always agree on its label and target.
+ * Shared by navigation, search, and calls to action.
  */
 export interface SiteLink {
   /**
-   * Route prefix that keeps the link highlighted on nested routes.
+   * Prefix used to mark nested routes active.
    * @remarks
-   * Matched against whole path segments, so `/docs` is active on
-   * `/docs/guides/validation` but not on `/docs-archive`. Leave it out for
-   * links that should never appear active, such as external ones.
+   * Matches full path segments; omit for links that never become active.
    */
   activePrefix?: string
 
@@ -38,12 +35,38 @@ export interface SiteLink {
   to: string
 }
 
+/** Starter project or template with NotForm. */
+export interface SiteTemplate {
+  /** Summary shown on the template card. */
+  description: string
+
+  /** Name shown on the template card. */
+  label: string
+
+  /** Template URL. */
+  url: string
+}
+
+const templates = {
+  stackblitz: {
+    nuxt: {
+      description: 'A Nuxt 4 project with the @notform/nuxt module, auto-imports, and a working form.',
+      label: 'Nuxt',
+      url: 'https://stackblitz.com/edit/notform-nuxt',
+    },
+    vue: {
+      description: 'A Vue 3 and Vite project that imports notform directly, with a working form.',
+      label: 'Vue',
+      url: 'https://stackblitz.com/edit/notform-vue',
+    },
+  },
+
+} satisfies Record<string, Record<string, SiteTemplate> | SiteTemplate>
+
 /**
- * Every destination the site links to from more than one place, by name.
+ * Reusable site destinations, keyed by name.
  * @remarks
- * `satisfies` checks each entry against {@link SiteLink} while keeping the
- * object's keys literal, so `links.docs` autocompletes and `links.nope` is a
- * type error.
+ * `satisfies` checks each link while preserving literal keys.
  */
 const links = {
   docs: {
@@ -57,12 +80,6 @@ const links = {
     external: true,
     label: 'GitHub',
     to: repositoryUrl,
-  },
-  playground: {
-    activePrefix: '/playground',
-    description: 'Try NotForm in your browser with a live Vue playground you can share.',
-    label: 'Playground',
-    to: '/playground',
   },
   releases: {
     description: 'See what changed in every NotForm release.',
@@ -81,42 +98,33 @@ const links = {
 /**
  * Links shown in the primary navigation, in display order.
  * @remarks
- * Rendered in the center of the header on desktop and at the top of the menu
- * on mobile.
+ * Shown in the desktop header and mobile menu.
  */
 const navigation: readonly SiteLink[] = [
   links.docs,
-  links.playground,
   links.releases,
 ]
 
 /**
- * One-line descriptions for the top-level documentation sections, keyed by the
- * section's route path.
+ * Descriptions for top-level docs sections, keyed by route path.
  * @remarks
- * Section titles and their first page come from the content navigation, so
- * renaming or reordering sections in `content/docs` needs no change here. Only
- * the description lives in this map, because the navigation tree does not carry
- * one. A section without an entry is shown without a description.
+ * Titles and first pages come from content navigation; sections without a
+ * description omit it.
  */
 const docsSectionDescriptions: Readonly<Record<string, string>> = {
-  '/docs/ai': 'Work with AI coding assistants using llms.txt, Markdown pages, and an agent skill.',
-  '/docs/components': 'Reference for Form, Field, ArrayField, and FieldError.',
-  '/docs/composables': 'Reference for useForm: configuration, state, and actions.',
+  '/docs/ai': 'Give AI coding assistants accurate NotForm knowledge with llms.txt and an agent skill.',
+  '/docs/api': 'Exact contracts for useForm, Form, Field, ArrayField, FieldError, and every public type.',
   '/docs/getting-started': 'Install NotForm, build your first form, and learn the ideas behind it.',
-  '/docs/guides': 'Bind inputs, validate, show errors, submit, and work with arrays and types.',
-  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, Vuetify, or your own components.',
+  '/docs/guides': 'Bind inputs, validate, show errors, submit, work with arrays and types, and fix problems.',
+  '/docs/integrations': 'Use NotForm with Nuxt UI, ShadcnVue, or any component library.',
   '/docs/migrations': 'Move your forms from NotForm v3 to v4.',
   '/docs/recipes': 'Complete solutions for server errors, async checks, multi-step forms, and more.',
-  '/docs/reference': 'Exported types, troubleshooting steps, and answers to common questions.',
 }
 
 /**
  * Open Graph image variants generated for every page.
  * @remarks
- * `og` uses the default dimensions. `whatsapp` is a square image for chat apps
- * that crop wide link previews. Pass this as the third argument of
- * `defineOgImage` so every page generates the same set.
+ * `whatsapp` adds a square variant for chat previews.
  */
 const ogImageVariants = [
   { key: 'og' },
@@ -124,21 +132,10 @@ const ogImageVariants = [
 ]
 
 /**
- * Single source of truth for site-wide facts.
+ * Static configuration shared across the site.
  * @remarks
- * Read it from components, pages, server utilities, and `nuxt.config.ts`
- * instead of repeating a URL, a label, or a locale. It is a plain object with
- * no Nuxt dependency, so it is safe to import on both the client and the
- * server.
- *
- * This is unrelated to Nuxt Site Config's `useSiteConfig()`, which resolves the
- * deployed URL at runtime. `siteConfig` holds the static values that feed it.
- * @example
- * ```ts
- * import { siteConfig } from '#shared/site'
- *
- * const playgroundUrl = `${siteConfig.url}${siteConfig.links.playground.to}`
- * ```
+ * Safe to import on both client and server; independent of Nuxt's runtime
+ * `useSiteConfig()`.
  */
 export const siteConfig = {
   /** The person or organization that maintains NotForm. */
@@ -198,6 +195,9 @@ export const siteConfig = {
 
   /** Open Graph image variants to generate for every page. */
   ogImageVariants,
+
+  /** Starter projects listed on the playground page. */
+  templates,
 
   /** Default page title and social card title. */
   title: `${name} - ${tagline}`,

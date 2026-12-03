@@ -1,40 +1,47 @@
 import type { ContentNavigationItem } from '@nuxt/content'
-import type { ContentSearchLink } from '@nuxt/ui'
+import type { ContentSearchFile, ContentSearchLink } from '@nuxt/ui'
 import { contentCollectionNames } from '#shared/content-collections'
 import { siteConfig } from '#shared/site'
 
 /**
- * Creates the shared documentation search and collection navigation state.
- * @returns Search state and actions for the documentation header.
+ * Creates shared docs search and navigation state.
+ * @returns Search state for the documentation header.
  * @remarks
- * Navigation and search indexing start lazily when the content search opens.
- * This keeps route navigation responsive until the user needs search.
- *
- * `links` is shown as the first group in the search palette. It holds the
- * playground, then one entry per top-level documentation section. Each section
- * entry uses the section's title, links to its first page, and takes its
- * description from `siteConfig.docs.sectionDescriptions`. The section entries
- * appear once the navigation has loaded, which happens when the search opens.
+ * Requests navigation and search text only when the palette opens. The browser
+ * receives JSON instead of the content database.
+ * `links` contains Releases and the top-level docs sections.
  * @example
  * ```ts
  * const search = useSearch()
- * await search.search('validation')
  *
- * search.links.value[0]?.label // 'Playground'
+ * search.links.value[0]?.label // 'Releases'
  * ```
  */
 export function useSearch() {
   const contentSearch = useContentSearch()
 
-  // Keep navigation state for each collection so search can combine its results.
+  // Keep each collection's navigation for combined search results.
   const collectionsNavigations = contentCollectionNames.map((collection) => {
     return useCollectionNavigation(collection, false)
   })
 
-  const searchCollections = useSearchCollection(contentCollectionNames, {
-    ignoredTags: ['style'],
-    immediate: false,
-  })
+  const sections = useLazyAsyncData<ContentSearchFile[]>(
+    'content-search-sections',
+    async () => {
+      const results = await Promise.all(contentCollectionNames.map((collection) => {
+        return $fetch<ContentSearchFile[]>(`/api/content/${collection}/search`)
+      }))
+
+      return results.flat()
+    },
+    {
+      default() {
+        return []
+      },
+      immediate: false,
+      server: false,
+    },
+  )
 
   const collectionNavigation = computed(() => {
     return collectionsNavigations.flatMap((navigation) => {
@@ -43,9 +50,9 @@ export function useSearch() {
   })
 
   const links = computed<ContentSearchLink[]>(() => {
-    const { playground } = siteConfig.links
+    const { releases } = siteConfig.links
 
-    // The collection navigation holds the top-level sections of each collection.
+    // Collection navigation provides each top-level section.
     const sectionLinks = collectionNavigation.value.map((section) => {
       return {
         description: siteConfig.docs.sectionDescriptions[section.path],
@@ -56,46 +63,49 @@ export function useSearch() {
 
     return [
       {
-        description: playground.description,
-        label: playground.label,
-        to: playground.to,
+        description: releases.description,
+        external: true,
+        label: releases.label,
+        to: releases.to,
       },
       ...sectionLinks,
     ]
   })
 
-  watch(contentSearch.open, (isOpen) => {
+  watch(contentSearch.open, async (isOpen) => {
     if (!isOpen) {
       return
     }
 
-    if (searchCollections.status.value === 'idle') {
-      searchCollections.init()
+    const requests: Promise<unknown>[] = []
+
+    if (sections.status.value === 'idle') {
+      requests.push(sections.execute())
     }
 
     for (const navigation of collectionsNavigations) {
       if (navigation.status.value === 'idle') {
-        navigation.execute()
+        requests.push(navigation.execute())
       }
     }
+
+    await Promise.all(requests)
   }, { immediate: true })
 
   return {
+    files: sections.data,
     links,
     navigation: collectionNavigation,
-    search: searchCollections.search,
-    status: searchCollections.status,
+    status: sections.status,
   }
 }
 
 /**
- * Finds the first page inside a navigation section.
+ * Finds the first page in a navigation branch.
  * @param item Navigation item for a section, or for a page inside one.
- * @returns Path of the first leaf page, or the item's own path when it has no
- * children.
+ * @returns First leaf path, or the item's path when it has no children.
  * @remarks
- * Nuxt Content orders navigation by the numeric prefixes of files and folders,
- * so the first leaf is the page a reader should open first.
+ * Numeric file prefixes determine Nuxt Content's navigation order.
  * @example
  * ```ts
  * getFirstPagePath(gettingStartedSection)

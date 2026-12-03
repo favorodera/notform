@@ -1,27 +1,24 @@
-const getGithubStars = defineCachedFunction(
-  async () => {
-    const data = await githubFetch<{ count: number }>(`/stargazers/count`)
+import { defineCachedEventHandler } from 'nitropack/runtime'
+import { createError } from 'nuxt/server'
+import { githubFetch } from '#server/utils/github'
 
-    const stars = data?.count
+/** Returns the cached GitHub star count. */
+export default defineCachedEventHandler(async () => {
+  const data = await githubFetch<{ count: number }>(`/stargazers/count`)
 
-    if (typeof stars !== 'number' || Number.isNaN(stars)) {
-      throw createError({
-        statusCode: 502,
-        statusMessage: 'Unexpected API response shape',
-      })
-    }
+  const stars = data?.count
 
-    return stars
+  if (typeof stars !== 'number' || Number.isNaN(stars)) {
+    throw createError({
+      statusCode: 502,
+      statusMessage: 'Unexpected API response shape',
+    })
+  }
+
+  return stars
+}, {
+  getKey: () => {
+    return 'github-stars'
   },
-  {
-    getKey: () => {
-      return 'githubStarsGet'
-    },
-    maxAge: 60 * 60 * 24, // 24 hours
-    name: 'ghStars',
-  },
-)
-
-export default defineEventHandler(() => {
-  return getGithubStars()
+  maxAge: 60 * 60 * 24, // One day
 })

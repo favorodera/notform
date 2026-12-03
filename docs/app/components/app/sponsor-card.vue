@@ -4,7 +4,7 @@ import { siteConfig } from '#shared/site'
 
 const appConfig = useAppConfig()
 
-// Unique per instance, because the card can be in the DOM twice (toc and menu).
+// The card can appear in both the table of contents and mobile menu.
 const titleId = useId()
 </script>
 
