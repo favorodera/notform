@@ -9,8 +9,9 @@
         ".output/**"
       ]
     },
-    "postinstall": {
-      "outputs": [".nuxt/**"]
+    "dev:prepare": {
+      "dependsOn": ["^dev:prepare"],
+      "cache": false
     },
     "typecheck": {
       "dependsOn": ["^build"],
