@@ -73,9 +73,9 @@ export default defineNuxtConfig({
     },
   },
   modules: [
+    '@nuxt/ui',
     '@nuxtjs/mdc',
     '@nuxt/content',
-    '@nuxt/ui',
     '@nuxtjs/seo',
     '@vercel/analytics',
     '@nuxt/eslint',
