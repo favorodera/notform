@@ -73,10 +73,10 @@ export default defineNuxtConfig({
     },
   },
   modules: [
-    '@nuxtjs/seo',
-    '@nuxt/ui',
     '@nuxtjs/mdc',
     '@nuxt/content',
+    '@nuxt/ui',
+    '@nuxtjs/seo',
     '@vercel/analytics',
     '@nuxt/eslint',
   ],
@@ -113,7 +113,7 @@ export default defineNuxtConfig({
         name: siteConfig.author.name,
         url: siteConfig.author.url,
       },
-      logo: `${siteConfig.url}/apple-touch-icon.png`, // Google requires a raster format (>=112x112px) for Organization schema; reusing iOS touch icon (180x180)
+      logo: `${siteConfig.url}/apple-touch-icon.png`, // Expects a raster format (>=112x112px); reusing iOS touch icon (180x180).
       name: siteConfig.name,
       sameAs: [siteConfig.github.url, siteConfig.npm.vue, siteConfig.npm.nuxt],
       url: siteConfig.url,
