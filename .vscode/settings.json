@@ -127,13 +127,15 @@
     ".vscode-insiders",
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",
-    "yarn.lock"
+    "yarn.lock",
+    "**/*.svg"
   ],
   "cSpell.language": "en-GB",
   "cSpell.words": [
     "arktype",
     "beforeunload",
     "Behavior",
+    "coderabbitai",
     "colors",
     "dequal",
     "describedby",

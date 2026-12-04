@@ -1,8 +1,8 @@
-/* Shared layout; the docs site sizes the iframe from the body height. */
+/* Shared layout for the iframes */
 html,
 body {
   margin: 0;
-  background: transparent;
+  background: transparent; /* Background comes from the docs site */
 }
 
 body {

@@ -43,6 +43,7 @@
   },
   "devDependencies": {
     "@favorodera/eslint-config": "catalog:",
+    "@nuxt/devtools": "catalog:",
     "@nuxt/eslint": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",

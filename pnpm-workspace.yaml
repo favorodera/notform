@@ -23,6 +23,7 @@ catalog:
   '@iconify-json/vscode-icons': ^1.2.100
   '@lucide/vue': ^1.82.0
   '@nuxt/content': ^3.17.0
+  '@nuxt/devtools': ^4.3.0
   '@nuxt/eslint': ^1.17.0
   '@nuxt/kit': ^4.7.0
   '@nuxt/module-builder': ^1.0.4
