@@ -3,6 +3,10 @@ import { siteConfig } from '#shared/site'
 
 useSeoMeta({
   colorScheme: 'dark light',
+  themeColor: [
+    { content: '#000000', media: '(prefers-color-scheme: light)' },
+    { content: '#FFFFFF', media: '(prefers-color-scheme: dark)' },
+  ],
   titleTemplate: (titleChunk) => {
     return titleChunk ? `${titleChunk} | ${siteConfig.name}` : siteConfig.title
   },

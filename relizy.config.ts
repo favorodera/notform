@@ -27,7 +27,6 @@ export default defineConfig({
   },
   templates: {
     changelogTitle: '{{newVersion}} [{{date}}]',
-    emptyChangelogContent: 'No relevant changes since last release',
   },
   types: {
     build: false,
@@ -38,7 +37,7 @@ export default defineConfig({
     fix: { semver: 'patch', title: 'Bug Fixes' },
     perf: { semver: 'patch', title: 'Performance' },
     refactor: { semver: 'patch', title: 'Refactors' },
-    styles: false,
+    style: false,
     test: false,
   },
 })

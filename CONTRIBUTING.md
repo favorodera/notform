@@ -13,8 +13,6 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` builds the packages in watch mode and serves the docs site at `http://localhost:3000`. Run `pnpm play` to open the Vue playground.
-
 | Path | Contents |
 | --- | --- |
 | `packages/vue` | `notform`, the core package |
@@ -40,9 +38,13 @@ Or run all of them at once with `pnpm ready`.
 
 ## Commits
 
-Use [Conventional Commits](https://www.conventionalcommits.org) with the package as the scope, for example `feat(vue): add field reset` or `fix(nuxt): resolve alias conflict`.
+Use [Conventional Commits](https://www.conventionalcommits.org) with the appropriate scopes for example:
 
-Commits of type `feat`, `fix`, `perf`, `refactor`, `docs`, and `chore` appear in the changelog. `ci`, `styles`, `build`, and `test` do not.
+```text
+fix(nuxt): resolve alias conflict
+feat(vue): add field reset
+docs: update installation guide
+```
 
 ## Pull requests
 

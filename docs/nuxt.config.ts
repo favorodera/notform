@@ -16,10 +16,9 @@ export default defineNuxtConfig({
       },
       link: [
         { href: '/favicon.ico', rel: 'icon', type: 'image/x-icon' },
+        { href: '/favicon.svg', rel: 'icon', type: 'image/svg+xml' },
         { href: '/icon-16x16.png', rel: 'icon', sizes: '16x16', type: 'image/png' },
         { href: '/icon-32x32.png', rel: 'icon', sizes: '32x32', type: 'image/png' },
-        { href: '/icon-192x192.png', rel: 'icon', sizes: '192x192', type: 'image/png' },
-        { href: '/icon-512x512.png', rel: 'icon', sizes: '512x512', type: 'image/png' },
         { href: '/apple-touch-icon.png', rel: 'apple-touch-icon', sizes: '180x180' },
       ],
     },
@@ -36,7 +35,7 @@ export default defineNuxtConfig({
   },
   css: ['~/assets/css/index.css'],
   devtools: {
-    enabled: false,
+    enabled: true,
   },
   eslint: {
     config: {
@@ -98,6 +97,7 @@ export default defineNuxtConfig({
   routeRules: {
     '/api/content/*/navigation': { cache: { maxAge: 60 * 60 } }, // One hour.
     '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // One hour.
+
     // Preserve moved URLs; see shared/redirects.ts.
     ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
       return [
@@ -113,7 +113,7 @@ export default defineNuxtConfig({
         name: siteConfig.author.name,
         url: siteConfig.author.url,
       },
-      logo: `${siteConfig.url}/icon-512x512.png`,
+      logo: `${siteConfig.url}/apple-touch-icon.png`, // Google requires a raster format (>=112x112px) for Organization schema; reusing iOS touch icon (180x180)
       name: siteConfig.name,
       sameAs: [siteConfig.github.url, siteConfig.npm.vue, siteConfig.npm.nuxt],
       url: siteConfig.url,

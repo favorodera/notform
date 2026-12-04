@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="NotForm logo" src="https://notform.favorodera.dev/favicon.svg" width="50" height="50">
+  <img alt="NotForm logo" src="https://notform.favorodera.dev/logo.svg" width="50" height="50">
   <h1>NotForm for Nuxt</h1>
   <p>Official Nuxt integration for NotForm.</p>
 </div>
