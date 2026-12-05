@@ -9,6 +9,10 @@ contact_links:
     url: https://github.com/favorodera/notform/discussions
     about: Ask questions and discuss ideas
 
-  - name: Playground
-    url: https://notform.favorodera.dev/playground
-    about: Build, reproduce, and share Vue 3 NotForm examples in the browser
+  - name: Vue 3 starter (StackBlitz)
+    url: https://stackblitz.com/edit/notform-vue
+    about: Fork the Vue 3 starter to build and share a reproduction.
+
+  - name: Nuxt 4 starter (StackBlitz)
+    url: https://stackblitz.com/edit/notform-nuxt
+    about: Fork the Nuxt 4 starter to build and share a reproduction for @notform/nuxt issues.

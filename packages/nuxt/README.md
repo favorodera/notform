@@ -12,8 +12,6 @@ This module registers NotForm's components and composable so you can use them in
 pnpm add @notform/nuxt
 ```
 
-The module brings `notform` with it. Add `notform` to your own dependencies only if you want to import its types directly.
-
 Register the module in `nuxt.config.ts`:
 
 ```ts
@@ -24,9 +22,13 @@ export default defineNuxtConfig({
 
 ## Auto-imports
 
-The module registers `Form`, `Field`, `ArrayField`, `FieldError`, and `useForm`. 
+The module registers `Form`, `Field`, `ArrayField`, `FieldError`, and `useForm`.
 
-These APIs are otherwise identical to the vue package.
+Public types aren't auto-imported; import them explicitly from the module:
+
+```ts
+import type { SchemaInput, SchemaOutput, UseFormInstance } from '@notform/nuxt'
+```
 
 Use `notform.aliases` to change selected names:
 
