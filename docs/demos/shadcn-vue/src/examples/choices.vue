@@ -17,11 +17,19 @@ import {
   FieldTitle,
 } from '@/components/ui/field'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Switch } from '@/components/ui/switch'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
-const tasks = [
-  { id: 'push', label: 'Push notifications' },
-  { id: 'email', label: 'Email notifications' },
+const languages = [
+  { label: 'English', value: 'en' },
+  { label: 'Spanish', value: 'es' },
+  { label: 'French', value: 'fr' },
 ]
 
 const plans = [
@@ -29,25 +37,27 @@ const plans = [
   { description: 'For advanced usage with more features.', id: 'pro', title: 'Pro' },
 ]
 
+const tasks = [
+  { id: 'push', label: 'Push notifications' },
+  { id: 'email', label: 'Email notifications' },
+]
+
 const form = useForm({
-  initialValues: {
-    plan: '',
-    responses: true,
-    tasks: [],
-    twoFactor: false,
-  },
+  initialValues: { language: '', plan: '', tasks: [] },
   onSubmit(data) {
     toast('You submitted the following values:', {
       description: h('pre', JSON.stringify(data, undefined, 2)),
     })
   },
   schema: z.object({
+    // The select includes "Auto", but validation rejects it.
+    language: z.string()
+      .min(1, 'Please select your spoken language.')
+      .refine((value) => {
+        return value !== 'auto'
+      }, 'Auto-detection is not allowed.'),
     plan: z.string().min(1, 'Choose a plan to continue.'),
-    responses: z.literal(true, 'Notifications are mandatory'),
     tasks: z.array(z.string()).min(1, 'Pick at least one notification type.'),
-    twoFactor: z.boolean().refine((value) => {
-      return value === true
-    }, 'We recommend turning on two-factor authentication.'),
   }),
 })
 </script>
@@ -59,38 +69,94 @@ const form = useForm({
     class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <FieldGroup>
-      <!-- Bind a single checkbox to a boolean. -->
       <NotField
         v-slot="{ field }"
-        :field="form.field('responses')"
+        :field="form.field('language')"
       >
-        <FieldSet
-          orientation="horizontal"
-          :data-invalid="!field.isValid"
-        >
-          <FieldLegend variant="label">
-            Responses
-          </FieldLegend>
+        <Field :data-invalid="!field.isValid">
+          <FieldLabel :for="field.path">
+            Spoken language
+          </FieldLabel>
 
-          <FieldGroup>
-            <Field orientation="horizontal">
-              <Checkbox
-                :id="field.path"
-                v-model="field.model"
-                :aria-invalid="!field.isValid"
-                :disabled="form.isSubmitting"
-                @blur="field.events.onBlur"
-                @update:model-value="field.events.onChange"
-              />
+          <!-- The trigger owns focus, the ID, and blur handling. -->
+          <!-- eslint-disable-next-line vue-a11y/form-control-has-label -->
+          <Select
+            v-model="field.model"
+            @update:model-value="field.events.onChange"
+          >
+            <SelectTrigger
+              :id="field.path"
+              :aria-invalid="!field.isValid"
+              :disabled="form.isSubmitting"
+              @blur="field.events.onBlur"
+            >
+              <SelectValue placeholder="Select" />
+            </SelectTrigger>
 
-              <FieldLabel
-                :for="field.path"
-                class="font-normal"
+            <SelectContent>
+              <SelectItem value="auto">
+                Auto
+              </SelectItem>
+
+              <SelectSeparator />
+
+              <SelectItem
+                v-for="language in languages"
+                :key="language.value"
+                :value="language.value"
               >
-                Push notifications
-              </FieldLabel>
-            </Field>
-          </FieldGroup>
+                {{ language.label }}
+              </SelectItem>
+            </SelectContent>
+          </Select>
+
+          <FieldError
+            v-if="!field.isValid"
+            :errors="field.errors"
+          />
+        </Field>
+      </NotField>
+
+      <!-- Bind the group; each radio only needs its value. -->
+      <NotField
+        v-slot="{ field }"
+        :field="form.field('plan')"
+      >
+        <FieldSet :data-invalid="!field.isValid">
+          <FieldLegend>Plan</FieldLegend>
+
+          <RadioGroup
+            v-model="field.model"
+            :aria-invalid="!field.isValid"
+            :disabled="form.isSubmitting"
+            @blur="field.events.onBlur"
+            @update:model-value="field.events.onChange"
+          >
+            <FieldLabel
+              v-for="plan in plans"
+              :key="plan.id"
+              :for="`${field.path}-${plan.id}`"
+            >
+              <Field
+                orientation="horizontal"
+                :data-invalid="!field.isValid"
+              >
+                <FieldContent>
+                  <FieldTitle>{{ plan.title }}</FieldTitle>
+
+                  <FieldDescription>
+                    {{ plan.description }}
+                  </FieldDescription>
+                </FieldContent>
+
+                <RadioGroupItem
+                  :id="`${field.path}-${plan.id}`"
+                  :aria-invalid="!field.isValid"
+                  :value="plan.id"
+                />
+              </Field>
+            </FieldLabel>
+          </RadioGroup>
 
           <FieldError
             v-if="!field.isValid"
@@ -145,88 +211,6 @@ const form = useForm({
             :errors="field.errors"
           />
         </FieldSet>
-      </NotField>
-
-      <!-- Bind the group; each radio only needs its value. -->
-      <NotField
-        v-slot="{ field }"
-        :field="form.field('plan')"
-      >
-        <FieldSet :data-invalid="!field.isValid">
-          <FieldLegend>Plan</FieldLegend>
-
-          <RadioGroup
-            v-model="field.model"
-            :aria-invalid="!field.isValid"
-            :disabled="form.isSubmitting"
-            @blur="field.events.onBlur"
-            @update:model-value="field.events.onChange"
-          >
-            <FieldLabel
-              v-for="plan in plans"
-              :key="plan.id"
-              :for="`${field.path}-${plan.id}`"
-            >
-              <Field
-                orientation="horizontal"
-                :data-invalid="!field.isValid"
-              >
-                <FieldContent>
-                  <FieldTitle>{{ plan.title }}</FieldTitle>
-
-                  <FieldDescription>
-                    {{ plan.description }}
-                  </FieldDescription>
-                </FieldContent>
-
-                <RadioGroupItem
-                  :id="`${field.path}-${plan.id}`"
-                  :aria-invalid="!field.isValid"
-                  :value="plan.id"
-                />
-              </Field>
-            </FieldLabel>
-          </RadioGroup>
-
-          <FieldError
-            v-if="!field.isValid"
-            :errors="field.errors"
-          />
-        </FieldSet>
-      </NotField>
-
-      <NotField
-        v-slot="{ field }"
-        :field="form.field('twoFactor')"
-      >
-        <Field
-          orientation="horizontal"
-          :data-invalid="!field.isValid"
-        >
-          <FieldContent>
-            <FieldLabel :for="field.path">
-              Two-factor authentication
-            </FieldLabel>
-
-            <FieldDescription>
-              Add a second step when you sign in.
-            </FieldDescription>
-
-            <FieldError
-              v-if="!field.isValid"
-              :errors="field.errors"
-            />
-          </FieldContent>
-
-          <Switch
-            :id="field.path"
-            v-model="field.model"
-            :aria-invalid="!field.isValid"
-            :disabled="form.isSubmitting"
-            @blur="field.events.onBlur"
-            @update:model-value="field.events.onChange"
-          />
-        </Field>
       </NotField>
 
       <Field
