@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Field, Form, useForm } from 'notform'
+import { h } from 'vue'
 import { z } from 'zod'
 import { getFirstErrorMessage } from '@/utils/errors'
 
@@ -8,21 +9,32 @@ const toast = useToast()
 const form = useForm({
   initialValues: { documents: undefined, photo: undefined },
   onSubmit(data) {
+    const fileNames = [
+      ...(data.documents ?? []).map((file) => {
+        return file.name
+      }),
+      ...(data.photo ? [data.photo.name] : []),
+    ]
+
     toast.add({
-      title: `You submitted a profile photo and ${data.documents?.length || 0} document(s).`,
+      description: h('pre', undefined, fileNames.join('\n')),
+      title: 'You submitted the following files:',
     })
   },
   schema: z.object({
     documents: z.array(
-      z.file()
-        .max(2 * 1024 * 1024, 'The file is too large. Please choose a file smaller than 2MB.')
-        .mime('application/pdf', 'Please upload a valid PDF document.'),
-      'Please upload a document.',
+      z.file('Choose a document')
+        .max(2 * 1024 * 1024, 'Choose a document smaller than 2 MB.')
+        .mime('application/pdf', 'Choose a PDF document.'),
+      'Choose a document',
     )
       .max(3, 'You can upload a maximum of 3 documents.'),
-    photo: z.file('Please upload your profile photo.')
-      .max(2 * 1024 * 1024, 'The image is too large. Please choose an image smaller than 2MB.')
-      .mime(['image/jpeg', 'image/jpg', 'image/png', 'image/webp'], 'Please upload a valid image file (JPEG, PNG, JPG, or WebP).'),
+    photo: z.file('Choose a profile photo.')
+      .max(2 * 1024 * 1024, 'Choose an image smaller than 2 MB.')
+      .mime(
+        ['image/jpeg', 'image/png', 'image/webp'],
+        'Choose a JPEG, PNG, or WebP image.',
+      ),
   }),
 })
 </script>

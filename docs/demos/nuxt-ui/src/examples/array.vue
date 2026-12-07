@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ArrayField, Field, Form, useForm } from 'notform'
+import { h } from 'vue'
 import { z } from 'zod'
 import { getFirstErrorMessage } from '@/utils/errors'
 
@@ -8,8 +9,15 @@ const toast = useToast()
 const form = useForm({
   initialValues: { emails: [{ address: '' }, { address: '' }] },
   onSubmit(data) {
+    const emails = [
+      ...(data.emails ?? []).map((email) => {
+        return email.address
+      }),
+    ]
+
     toast.add({
-      title: `Saved ${data.emails.length} address(es).`,
+      description: h('pre', undefined, emails.join('\n')),
+      title: 'You submitted the following address(es):',
     })
   },
   schema: z.object({
