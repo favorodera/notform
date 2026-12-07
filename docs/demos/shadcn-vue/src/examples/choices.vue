@@ -189,10 +189,12 @@ const form = useForm({
                 :disabled="form.isSubmitting"
                 @blur="field.events.onBlur"
                 @update:model-value="(checked: boolean | 'indeterminate') => {
+                  // Derive each checked state and writes the new array back
                   field.model = checked === true
                     ? [...(field.model ?? []), task.id]
                     : (field.model ?? []).filter(value => value !== task.id)
 
+                  // Call an event listener so validation sees the new value.
                   field.events.onChange()
                 }"
               />

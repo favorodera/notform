@@ -7,7 +7,7 @@ import { getFirstErrorMessage } from '@/utils/errors'
 const toast = useToast()
 
 const form = useForm({
-  initialValues: { responses: true, twoFactor: false },
+  initialValues: { responses: true, twoFactor: true },
   onSubmit(data) {
     toast.add({
       description: h('pre', JSON.stringify(data, undefined, 2)),
@@ -16,9 +16,7 @@ const form = useForm({
   },
   schema: z.object({
     responses: z.literal(true, 'Notifications are mandatory'),
-    twoFactor: z.boolean().refine((value) => {
-      return value === true
-    }, 'We recommend turning on two-factor authentication.'),
+    twoFactor: z.literal(true, 'We recommend turning on two-factor authentication.'),
   }),
 })
 </script>

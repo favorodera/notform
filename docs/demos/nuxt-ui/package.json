@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "catalog:",
+    "@internationalized/date": "catalog:",
     "@nuxt/ui": "catalog:",
     "notform": "workspace:*",
     "vue": "catalog:",
