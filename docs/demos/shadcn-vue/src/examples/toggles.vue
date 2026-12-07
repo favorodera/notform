@@ -8,7 +8,6 @@ import { Checkbox } from '@/components/ui/checkbox'
 import {
   Field,
   FieldContent,
-  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -18,15 +17,19 @@ import {
 import { Switch } from '@/components/ui/switch'
 
 const form = useForm({
-  initialValues: { responses: true, twoFactor: true },
+  initialValues: { responses: false, twoFactor: false },
   onSubmit(data) {
     toast('You submitted the following values:', {
       description: h('pre', JSON.stringify(data, undefined, 2)),
     })
   },
   schema: z.object({
-    responses: z.literal(true, 'Notifications are mandatory'),
-    twoFactor: z.literal(true, 'We recommend turning on two-factor authentication.'),
+    responses: z.boolean().refine((value) => {
+      return value === true
+    }, 'Notifications are mandatory'),
+    twoFactor: z.boolean().refine((value) => {
+      return value === true
+    }, 'We recommend turning on two-factor authentication.'),
   }),
 })
 </script>
@@ -90,10 +93,6 @@ const form = useForm({
             <FieldLabel :for="field.path">
               Two-factor authentication
             </FieldLabel>
-
-            <FieldDescription>
-              Add a second step when you sign in.
-            </FieldDescription>
 
             <FieldError
               v-if="!field.isValid"

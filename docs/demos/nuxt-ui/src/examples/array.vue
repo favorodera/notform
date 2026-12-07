@@ -34,7 +34,6 @@ const form = useForm({
       <!-- Show array-level validation errors. -->
       <UFormField
         label="Email addresses"
-        description="Add up to 5 addresses where we can contact you."
         :error="getFirstErrorMessage(arrayField.errors)"
       >
         <div class="space-y-3">

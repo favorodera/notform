@@ -57,7 +57,6 @@ const form = useForm({
     >
       <UFormField
         label="Description"
-        help="Include steps to reproduce and what actually happened."
         :error="getFirstErrorMessage(field.errors)"
       >
         <UTextarea

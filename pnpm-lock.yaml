@@ -536,6 +536,9 @@ importers:
       '@fontsource-variable/outfit':
         specifier: 'catalog:'
         version: 5.3.0
+      '@internationalized/date':
+        specifier: 'catalog:'
+        version: 3.12.4
       '@lucide/vue':
         specifier: 'catalog:'
         version: 1.84.0(vue@3.5.46(typescript@6.0.3))

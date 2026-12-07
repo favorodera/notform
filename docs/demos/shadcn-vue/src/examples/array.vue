@@ -49,10 +49,6 @@ const form = useForm({
           Email addresses
         </FieldLegend>
 
-        <FieldDescription>
-          Add up to 5 addresses where we can contact you.
-        </FieldDescription>
-
         <FieldGroup class="gap-4">
           <!-- Stable IDs preserve item state when items move. -->
           <NotField

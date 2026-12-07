@@ -6,7 +6,6 @@ import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
   Field,
-  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
@@ -96,10 +95,6 @@ const form = useForm({
               </InputGroupText>
             </InputGroupAddon>
           </InputGroup>
-
-          <FieldDescription>
-            Include steps to reproduce and what actually happened.
-          </FieldDescription>
 
           <FieldError
             v-if="!field.isValid"

@@ -55,7 +55,6 @@ const form = useForm({
     >
       <UFormField
         label="Proficiency Level"
-        description="Rate your proficiency level (2-5)."
         :error="getFirstErrorMessage(field.errors)"
       >
         <UInputRating

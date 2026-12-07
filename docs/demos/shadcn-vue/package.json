@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@fontsource-variable/outfit": "catalog:",
+    "@internationalized/date": "catalog:",
     "@lucide/vue": "catalog:",
     "@vueuse/core": "catalog:",
     "class-variance-authority": "catalog:",

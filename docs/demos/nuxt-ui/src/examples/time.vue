@@ -7,10 +7,6 @@ import { getFirstErrorMessage } from '@/utils/errors'
 
 const toast = useToast()
 
-/*
- * The form holds plain ISO strings, which is what the schema validates.
- * CalendarDate / Time only exist at the UI boundary (the bindings below).
- */
 const form = useForm({
   initialValues: {
     dateOfBirth: '2000-02-06',
@@ -105,7 +101,6 @@ const dateOfBirthCalendarDate = computed<DateValue | null | undefined>({
     <!--
       Time field: bound inline, no computed needed.
       ISO string -> Time for the UI (parseTime), Time -> ISO string back into the form (toString).
-      The date field can be bound the same way, with parseDate instead of parseTime.
     -->
     <Field
       v-slot="{ field }"

@@ -39,13 +39,12 @@ const form = useForm({
     >
       <UFormField
         label="Profile Photo"
-        description="JPG, JPEG, WebP or PNG. 2MB Max."
         :error="getFirstErrorMessage(field.errors)"
       >
         <UFileUpload
           v-model="field.model"
           accept="image/*"
-          class="w-min"
+          class="inline-min"
           :disabled="form.isSubmitting"
           @update:model-value="field.events.onChange"
         />
@@ -58,14 +57,13 @@ const form = useForm({
     >
       <UFormField
         label="Documents"
-        help="Maximum 3 PDF files. 2MB Max."
         :error="getFirstErrorMessage(field.errors)"
       >
         <UFileUpload
           v-model="field.model"
           accept="application/pdf"
           layout="list"
-          class="min-h-48"
+          class="min-block-48"
           multiple
           :disabled="form.isSubmitting"
           @update:model-value="field.events.onChange"
