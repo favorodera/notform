@@ -24,7 +24,7 @@ const form = useForm({
   schema: z.object({
     documents: z.array(
       z.file('Choose a document')
-        .max(10, 'Choose a document smaller than 2 MB.')
+        .max(2 * 1024 * 1024, 'Choose a document smaller than 2 MB.')
         .mime('application/pdf', 'Choose a PDF document.'),
       'Choose a document',
     )

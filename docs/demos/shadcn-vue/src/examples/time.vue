@@ -117,6 +117,7 @@ const form = useForm({
 
           <Input
             :id="field.path"
+            v-model="field.model"
             :disabled="form.isSubmitting"
             :aria-invalid="!field.isValid"
             v-bind="field.events"
