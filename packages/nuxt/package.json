@@ -54,6 +54,9 @@
     "typecheck": "vue-tsc --noEmit",
     "prepublishOnly": "pnpm run build"
   },
+  "peerDependencies": {
+    "nuxt": "^4.0.0"
+  },
   "dependencies": {
     "@nuxt/kit": "catalog:",
     "notform": "workspace:*"
