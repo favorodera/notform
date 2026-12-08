@@ -19,21 +19,33 @@ const emits = defineEmits<CalendarRootEmits>()
 
 const delegatedProps = reactiveOmit(props, "class", "layout", "placeholder")
 
+function getFirstDate(value: DateValue | DateValue[] | undefined | null) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+const initialPlaceholder = props.defaultPlaceholder
+  ?? getFirstDate(props.modelValue)
+  ?? getFirstDate(props.defaultValue)
+  ?? today(getLocalTimeZone())
+
 const placeholder = useVModel(props, "placeholder", emits, {
   passive: true,
-  defaultValue: props.defaultPlaceholder ?? today(getLocalTimeZone()),
+  defaultValue: initialPlaceholder,
 }) as Ref<DateValue>
 
 const locale = useLocale(toRef(() => props.locale))
 const formatter = useDateFormatter(locale.value)
+const dateFieldNames = computed(() => new Intl.DisplayNames(locale.value, { type: "dateTimeField" }))
+const monthLabel = computed(() => dateFieldNames.value.of("month") ?? "Month")
+const yearLabel = computed(() => dateFieldNames.value.of("year") ?? "Year")
 watch(locale, value => formatter.setLocale(value))
 
 const yearRange = computed(() => {
   return props.yearRange ?? createYearRange({
-    start: props?.minValue ?? (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone()))
+    start: props?.minValue ?? (toRaw(props.placeholder) ?? initialPlaceholder)
       .cycle("year", -100),
 
-    end: props?.maxValue ?? (toRaw(props.placeholder) ?? props.defaultPlaceholder ?? today(getLocalTimeZone()))
+    end: props?.maxValue ?? (toRaw(props.placeholder) ?? initialPlaceholder)
       .cycle("year", 10),
   })
 })
@@ -53,6 +65,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
         </div>
         <NativeSelect
           class="text-xs h-8 pr-6 pl-2 text-transparent relative"
+          :aria-label="monthLabel"
           :model-value="date.month"
           @change="(e: Event) => {
             placeholder = placeholder.set({
@@ -76,6 +89,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
         </div>
         <NativeSelect
           class="text-xs h-8 pr-6 pl-2 text-transparent relative"
+          :aria-label="yearLabel"
           :model-value="date.year"
           @change="(e: Event) => {
             placeholder = placeholder.set({

@@ -55,12 +55,11 @@ const form = useForm({
             :aria-invalid="!field.isValid"
             :disabled="form.isSubmitting"
             @update:model-value="field.events.onChange"
-            @blur="field.events.onBlur"
           >
             <NumberFieldContent>
               <NumberFieldDecrement />
 
-              <NumberFieldInput />
+              <NumberFieldInput @blur="field.events.onBlur" />
 
               <NumberFieldIncrement />
             </NumberFieldContent>

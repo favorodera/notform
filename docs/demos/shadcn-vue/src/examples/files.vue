@@ -101,6 +101,7 @@ watch(
               :disabled="form.isSubmitting"
               type="file"
               :aria-invalid="!field.isValid"
+              @blur="field.events.onBlur"
               @change="(event) => {
                 const file = (event.target as HTMLInputElement).files?.[0]
 

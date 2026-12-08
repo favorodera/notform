@@ -38,7 +38,7 @@ const appConfig = useAppConfig()
     </p>
 
     <p
-      v-if="props.description"
+      v-if="props.description || $slots.default"
       class="mbs-2 text-sm/relaxed font-light text-muted"
     >
       <slot mdc-unwrap="p">

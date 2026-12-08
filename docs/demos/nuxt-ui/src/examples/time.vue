@@ -20,7 +20,7 @@ const form = useForm({
   },
   schema: z.object({
     dateOfBirth: z.iso
-      .date('Date of birth must be a valid ISO date.')
+      .date('Pick a valid ISO date.')
       .refine(
         (dateOfBirth) => {
           // ISO dates sort lexicographically, so comparing strings is enough
@@ -29,8 +29,7 @@ const form = useForm({
         },
         'You must be at least 18 years old.',
       ),
-    // Time#toString() gives "HH:mm:ss", which z.iso.time() accepts
-    timeOfBirth: z.iso.time('Time of birth must be a valid ISO time.'),
+    timeOfBirth: z.iso.time('Pick a valid ISO time.'),
   }),
 })
 

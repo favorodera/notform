@@ -13,7 +13,7 @@ import {
   FieldGroup,
   FieldLabel,
 } from '@/components/ui/field'
-
+import { Input } from '@/components/ui/input'
 import {
   Popover,
   PopoverContent,
@@ -22,7 +22,10 @@ import {
 import { cn } from '@/lib/utils'
 
 const form = useForm({
-  initialValues: { dateOfBirth: '2000-02-06' },
+  initialValues: {
+    dateOfBirth: '2000-02-06',
+    timeOfBirth: '08:30:00',
+  },
   onSubmit(data) {
     toast('You submitted the following values:', {
       description: h('pre', JSON.stringify(data, undefined, 2)),
@@ -30,7 +33,7 @@ const form = useForm({
   },
   schema: z.object({
     dateOfBirth: z.iso
-      .date('Date of birth must be a valid ISO date.')
+      .date('Pick a valid ISO date.')
       .refine(
         (dateOfBirth) => {
           // ISO dates sort lexicographically, so comparing strings is enough
@@ -39,7 +42,7 @@ const form = useForm({
         },
         'You must be at least 18 years old.',
       ),
-
+    timeOfBirth: z.iso.time('Pick a valid ISO time.'),
   }),
 })
 </script>
@@ -51,10 +54,7 @@ const form = useForm({
     class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
     <FieldGroup>
-      <!--
-        Date field: bound inline.
-        ISO string -> Date for the UI (parseDate), Date -> ISO string back into the form (toString).
-      -->
+      <!-- ISO string -> Date for the UI (parseDate), Date -> ISO string back into the form (toString). -->
       <NotField
         v-slot="{ field }"
         :field="form.field('dateOfBirth')"
@@ -97,6 +97,38 @@ const form = useForm({
               />
             </PopoverContent>
           </Popover>
+
+          <FieldError
+            v-if="!field.isValid"
+            :errors="field.errors"
+          />
+        </Field>
+      </NotField>
+
+      <!-- Time field is a regular input with type of `time` -->
+      <NotField
+        v-slot="{ field }"
+        :field="form.field('timeOfBirth')"
+      >
+        <Field :data-invalid="!field.isValid">
+          <FieldLabel :for="field.path">
+            Time of Birth
+          </FieldLabel>
+
+          <Input
+            :id="field.path"
+            :disabled="form.isSubmitting"
+            :aria-invalid="!field.isValid"
+            v-bind="field.events"
+            type="time"
+            step="1"
+            class="
+              bg-background appearance-none
+
+              [&::-webkit-calendar-picker-indicator]:hidden
+              [&::-webkit-calendar-picker-indicator]:appearance-none
+            "
+          />
 
           <FieldError
             v-if="!field.isValid"

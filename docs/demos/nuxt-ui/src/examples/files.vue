@@ -24,7 +24,7 @@ const form = useForm({
   schema: z.object({
     documents: z.array(
       z.file('Choose a document')
-        .max(2 * 1024 * 1024, 'Choose a document smaller than 2 MB.')
+        .max(10, 'Choose a document smaller than 2 MB.')
         .mime('application/pdf', 'Choose a PDF document.'),
       'Choose a document',
     )
@@ -55,7 +55,6 @@ const form = useForm({
       >
         <UFileUpload
           v-model="field.model"
-          accept="image/*"
           class="inline-min"
           :disabled="form.isSubmitting"
           @update:model-value="field.events.onChange"
@@ -69,11 +68,10 @@ const form = useForm({
     >
       <UFormField
         label="Documents"
-        :error="getFirstErrorMessage(field.errors)"
+        :error="getFirstErrorMessage(form.errors.filter(error => error.path?.[0] === 'documents'))"
       >
         <UFileUpload
           v-model="field.model"
-          accept="application/pdf"
           layout="list"
           class="min-block-48"
           multiple
