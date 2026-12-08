@@ -4,9 +4,12 @@ import { h } from 'vue'
 import { z } from 'zod'
 import { getFirstErrorMessage } from '@/utils/errors'
 
-const tasks = [
-  { label: 'Push notifications', value: 'push' },
-  { label: 'Email notifications', value: 'email' },
+const languages = [
+  { label: 'Auto', value: 'auto' },
+  { type: 'separator' as const },
+  { label: 'English', value: 'en' },
+  { label: 'Spanish', value: 'es' },
+  { label: 'French', value: 'fr' },
 ]
 
 const plans = [
@@ -14,15 +17,15 @@ const plans = [
   { description: 'For advanced usage with more features.', label: 'Pro', value: 'pro' },
 ]
 
+const tasks = [
+  { label: 'Push notifications', value: 'push' },
+  { label: 'Email notifications', value: 'email' },
+]
+
 const toast = useToast()
 
 const form = useForm({
-  initialValues: {
-    plan: '',
-    responses: true,
-    tasks: [],
-    twoFactor: false,
-  },
+  initialValues: { language: '', plan: '', tasks: [] },
   onSubmit(data) {
     toast.add({
       description: h('pre', JSON.stringify(data, undefined, 2)),
@@ -30,12 +33,14 @@ const form = useForm({
     })
   },
   schema: z.object({
+    // The select includes "Auto", but validation rejects it.
+    language: z.string()
+      .min(1, 'Please select your spoken language.')
+      .refine((value) => {
+        return value !== 'auto'
+      }, 'Auto-detection is not allowed.'),
     plan: z.string().min(1, 'Choose a plan to continue.'),
-    responses: z.literal(true, 'Notifications are mandatory'),
     tasks: z.array(z.string()).min(1, 'Pick at least one notification type.'),
-    twoFactor: z.boolean().refine((value) => {
-      return value === true
-    }, 'We recommend turning on two-factor authentication.'),
   }),
 })
 </script>
@@ -46,36 +51,20 @@ const form = useForm({
     novalidate
     class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
   >
-    <!-- Bind a single checkbox to a boolean. -->
     <Field
       v-slot="{ field }"
-      :field="form.field('responses')"
+      :field="form.field('language')"
     >
       <UFormField
-        label="Responses"
+        label="Spoken language"
         :error="getFirstErrorMessage(field.errors)"
       >
-        <UCheckbox
+        <USelect
           v-model="field.model"
           :disabled="form.isSubmitting"
-          label="Push notifications"
-          @update:model-value="field.events.onChange"
-          @blur="field.events.onBlur"
-        />
-      </UFormField>
-    </Field>
-
-    <!-- Bind a checkbox group to an array of selected values. -->
-    <Field
-      v-slot="{ field }"
-      :field="form.field('tasks')"
-    >
-      <UFormField :error="getFirstErrorMessage(field.errors)">
-        <UCheckboxGroup
-          v-model="field.model"
-          :disabled="form.isSubmitting"
-          legend="Tasks"
-          :items="tasks"
+          class="inline-full"
+          :items="languages"
+          placeholder="Select"
           @update:model-value="field.events.onChange"
           @blur="field.events.onBlur"
         />
@@ -100,18 +89,17 @@ const form = useForm({
       </UFormField>
     </Field>
 
+    <!-- Bind a checkbox group to an array of selected values. -->
     <Field
       v-slot="{ field }"
-      :field="form.field('twoFactor')"
+      :field="form.field('tasks')"
     >
-      <UFormField
-        label="Two-factor authentication"
-        description="Add a second step when you sign in."
-        :error="getFirstErrorMessage(field.errors)"
-      >
-        <USwitch
+      <UFormField :error="getFirstErrorMessage(field.errors)">
+        <UCheckboxGroup
           v-model="field.model"
           :disabled="form.isSubmitting"
+          legend="Tasks"
+          :items="tasks"
           @update:model-value="field.events.onChange"
           @blur="field.events.onBlur"
         />

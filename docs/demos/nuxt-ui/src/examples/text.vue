@@ -4,18 +4,10 @@ import { h } from 'vue'
 import { z } from 'zod'
 import { getFirstErrorMessage } from '@/utils/errors'
 
-const languages = [
-  { label: 'Auto', value: 'auto' },
-  { type: 'separator' as const },
-  { label: 'English', value: 'en' },
-  { label: 'Spanish', value: 'es' },
-  { label: 'French', value: 'fr' },
-]
-
 const toast = useToast()
 
 const form = useForm({
-  initialValues: { description: '', language: '', title: '' },
+  initialValues: { description: '', title: '' },
   onSubmit(data) {
     toast.add({
       description: h('pre', JSON.stringify(data, undefined, 2)),
@@ -26,12 +18,6 @@ const form = useForm({
     description: z.string()
       .min(20, 'Description must be at least 20 characters.')
       .max(100),
-    // The select includes "Auto", but validation rejects it.
-    language: z.string()
-      .min(1, 'Please select your spoken language.')
-      .refine((value) => {
-        return value !== 'auto'
-      }, 'Auto-detection is not allowed.'),
     title: z.string()
       .min(5, 'Bug title must be at least 5 characters.')
       .max(32),
@@ -71,7 +57,6 @@ const form = useForm({
     >
       <UFormField
         label="Description"
-        help="Include steps to reproduce and what actually happened."
         :error="getFirstErrorMessage(field.errors)"
       >
         <UTextarea
@@ -87,26 +72,6 @@ const form = useForm({
         <p class="mbs-1 text-xs text-muted tabular-nums">
           {{ field.model?.length || 0 }}/100 characters
         </p>
-      </UFormField>
-    </Field>
-
-    <Field
-      v-slot="{ field }"
-      :field="form.field('language')"
-    >
-      <UFormField
-        label="Spoken language"
-        :error="getFirstErrorMessage(field.errors)"
-      >
-        <USelect
-          v-model="field.model"
-          :disabled="form.isSubmitting"
-          class="inline-full"
-          :items="languages"
-          placeholder="Select"
-          @update:model-value="field.events.onChange"
-          @blur="field.events.onBlur"
-        />
       </UFormField>
     </Field>
 

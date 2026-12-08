@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { ChevronDown, ChevronUp, X } from '@lucide/vue'
 import { ArrayField, Form, Field as NotField, useForm } from 'notform'
+import { h } from 'vue'
 import { toast } from 'vue-sonner'
 import { z } from 'zod'
 import { Button } from '@/components/ui/button'
 import {
   Field,
   FieldContent,
-  FieldDescription,
   FieldError,
   FieldGroup,
   FieldLegend,
@@ -23,7 +23,15 @@ import {
 const form = useForm({
   initialValues: { emails: [{ address: '' }, { address: '' }] },
   onSubmit(data) {
-    toast(`Saved ${data.emails.length} address(es).`)
+    const emails = [
+      ...(data.emails ?? []).map((email) => {
+        return email.address
+      }),
+    ]
+
+    toast('You submitted the following address(es):', {
+      description: h('pre', undefined, emails.join('\n')),
+    })
   },
   schema: z.object({
     emails: z
@@ -48,10 +56,6 @@ const form = useForm({
         <FieldLegend variant="label">
           Email addresses
         </FieldLegend>
-
-        <FieldDescription>
-          Add up to 5 addresses where we can contact you.
-        </FieldDescription>
 
         <FieldGroup class="gap-4">
           <!-- Stable IDs preserve item state when items move. -->

@@ -36,7 +36,7 @@ const form = useForm({
       return value === true
     }, 'You must accept the terms.'),
     avatar: z.file('Choose an image.'),
-    birthday: z.string().min(1, 'Pick a date.'),
+    birthday: z.iso.date('Pick a valid ISO date.'),
     country: z.string().min(1, 'Choose a country.'),
     interests: z.array(z.string()).min(1, 'Pick at least one.'),
     message: z.string().min(10, 'Write at least 10 characters.'),

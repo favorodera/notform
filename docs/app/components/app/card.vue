@@ -32,12 +32,15 @@ const appConfig = useAppConfig()
   >
     <p
       :id="titleId"
-      class="mbe-2 text-sm font-medium text-highlighted"
+      class="text-sm font-medium text-highlighted"
     >
       {{ props.title }}
     </p>
 
-    <p class="text-sm/relaxed font-light text-muted">
+    <p
+      v-if="props.description || $slots.default"
+      class="mbs-2 text-sm/relaxed font-light text-muted"
+    >
       <slot mdc-unwrap="p">
         {{ props.description }}
       </slot>
