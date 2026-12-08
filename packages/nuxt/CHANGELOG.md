@@ -1,5 +1,24 @@
 # Changelog
 
+## v4.1.2 [2026-12-08]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.1.1...v4.1.2)
+
+### Bug Fixes
+
+- **nuxt:** Allow Nuxt 4.0+ as peer dependency ([8fad99a](https://github.com/favorodera/notform/commit/8fad99a))
+
+  `@notform/nuxt` previously required Nuxt 4.7.0 or later, which
+  blocked projects on earlier Nuxt 4 releases from using the package.
+
+  - Lower Nuxt peer dependency range to `^4.0.0`
+  - Update Nuxt module compatibility metadata
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.1.1 [2026-12-08]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.1.0...v4.1.1)
