@@ -1,5 +1,93 @@
 # Changelog
 
+## v4.1.1 [2026-12-08]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.1.0...v4.1.1)
+
+### Features
+
+- **nuxt:** ⚠️  Bump minimum Nuxt version to 4.7.0 ([9f9f3ea](https://github.com/favorodera/notform/commit/9f9f3ea))
+
+  The module now requires Nuxt 4.7.0 or later to ensure full compatibility with current Nuxt features and runtime requirements.
+
+  - Require Nuxt 4.7.0 or higher in module meta
+  - Update minimum version requirement in docs
+
+  BREAKING CHANGE: Nuxt 4.7.0 or higher is now required. Users running older versions of Nuxt 4 must upgrade.
+
+
+### Bug Fixes
+
+- **nuxt:** Restrict nuxt compatibility to ^4.7.0 ([e735653](https://github.com/favorodera/notform/commit/e735653))
+
+  Cap the supported Nuxt version range to major version 4
+  to avoid implicit compatibility with future major releases.
+
+  - Restrict nuxt compatibility range to ^4.7.0
+  - Update lockfile dependencies
+
+
+### Documentation
+
+- **assets:** Update branding and favicon assets ([7db55fe](https://github.com/favorodera/notform/commit/7db55fe))
+
+  Switch site logos and favicons to light/dark mode aware
+  SVG assets and update site metadata for theme support.
+
+  - Use theme-aware SVG logos across documentation
+  - Add light and dark mode theme-color meta tags
+  - Update Nuxt favicon links and schema logo path
+  - Remove unused high-resolution PNG icons
+
+- Clarify nuxt types and reproduction links ([87d0976](https://github.com/favorodera/notform/commit/87d0976))
+
+  Help users import types correctly in Nuxt and provide
+  targeted starter templates for issue reproductions.
+
+  - Document explicit type imports for Nuxt
+  - Add Vue 3 and Nuxt 4 StackBlitz starters
+
+
+### Chores
+
+- **deps:** Update non-major dependencies ([ed4eb1b](https://github.com/favorodera/notform/commit/ed4eb1b))
+- **nuxt:** Remove nuxt peer dependency ([e863a0f](https://github.com/favorodera/notform/commit/e863a0f))
+
+  Remove the unused nuxt peer dependency declaration from the package
+  configuration.
+
+- **deps:** Update peer dependencies for nuxt and vue ([760cdad](https://github.com/favorodera/notform/commit/760cdad))
+
+  - Add nuxt ^4.0.0 peer dependency to nuxt package
+  - Require vue ^3.5.0 peer dependency in vue package
+  - Update installation docs to match requirements
+
+- **deps:** Update non-major dependencies ([42a05df](https://github.com/favorodera/notform/commit/42a05df))
+- **deps:** Pin @vitejs/plugin-vue to 6.0.11 ([0ead07b](https://github.com/favorodera/notform/commit/0ead07b))
+
+  Pin `@vitejs/plugin-vue` to exact version 6.0.11 to prevent automatic
+  upgrades to 6.1.1, which has unresolved issues.
+
+  - Pin `@vitejs/plugin-vue` to exact version 6.0.11
+  - Prevent auto-upgrades to version 6.1.1
+
+
+#### ⚠️ Breaking Changes
+
+- **nuxt:** ⚠️  Bump minimum Nuxt version to 4.7.0 ([9f9f3ea](https://github.com/favorodera/notform/commit/9f9f3ea))
+
+  The module now requires Nuxt 4.7.0 or later to ensure full compatibility with current Nuxt features and runtime requirements.
+
+  - Require Nuxt 4.7.0 or higher in module meta
+  - Update minimum version requirement in docs
+
+  BREAKING CHANGE: Nuxt 4.7.0 or higher is now required. Users running older versions of Nuxt 4 must upgrade.
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.1.0 [2026-11-28]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.0.2...v4.1.0)
