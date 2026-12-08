@@ -13,7 +13,7 @@ export type * from 'notform/types'
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    compatibility: { nuxt: '^4.7.0' },
+    compatibility: { nuxt: '^4.0.0' },
     configKey: 'notform',
     name: packageJson.name,
     version: packageJson.version,
