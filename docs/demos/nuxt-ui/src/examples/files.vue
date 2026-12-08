@@ -68,7 +68,7 @@ const form = useForm({
     >
       <UFormField
         label="Documents"
-        :error="getFirstErrorMessage(form.errors.filter(error => error.path?.[0] === 'documents'))"
+        :error="getFirstErrorMessage(field.errors)"
       >
         <UFileUpload
           v-model="field.model"
