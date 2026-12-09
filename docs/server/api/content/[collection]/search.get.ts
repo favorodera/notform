@@ -17,5 +17,5 @@ export default defineHandler(async (event) => {
     })
   }
 
-  return queryCollectionSearchSections(event, collection, { ignoredTags: ['style'] })
+  return queryCollectionSearchSections(event, collection, { ignoredTags: [ 'style' ] })
 })

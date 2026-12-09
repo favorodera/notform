@@ -43,7 +43,7 @@ export function createValidationRunRegistry() {
       scope: getValidationScope(path),
     }
 
-    for (const [activeRunId, activeRun] of activeRuns) {
+    for (const [ activeRunId, activeRun ] of activeRuns) {
       const isSparedSubmit = origin !== 'submit' && activeRun.origin === 'submit'
 
       if (isSparedSubmit || !doesScopeCover(newRun.scope, activeRun.scope)) {

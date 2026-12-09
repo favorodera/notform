@@ -10,9 +10,9 @@ export default defineConfig({
     minify: true,
     outDir: '../../public/demos/shadcn-vue',
   },
-  plugins: [vue(), tailwindcss()],
+  plugins: [ vue(), tailwindcss() ],
   resolve: {
     alias: { '@': fileURLToPath(new URL('src', import.meta.url)) },
-    dedupe: ['vue'],
+    dedupe: [ 'vue' ],
   },
 })

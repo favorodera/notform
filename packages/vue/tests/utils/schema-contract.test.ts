@@ -20,7 +20,7 @@ type Values = { email: string, name: string, people: Person[] }
 const initialValues: Values = {
   email: 'jane@example.com',
   name: 'Jane',
-  people: [{ name: 'Ada' }, { name: 'Bea' }, { name: 'Cal' }],
+  people: [ { name: 'Ada' }, { name: 'Bea' }, { name: 'Cal' } ],
 }
 
 function fail(reason: unknown): never {
@@ -28,9 +28,7 @@ function fail(reason: unknown): never {
 }
 
 function messages(issues: readonly { message: string }[]): string[] {
-  return issues.map((issue) => {
-    return issue.message
-  })
+  return issues.map((issue) => issue.message)
 }
 
 /**
@@ -41,48 +39,40 @@ function messages(issues: readonly { message: string }[]): string[] {
 function scriptedSchema(script: Script): StandardSchemaV1<Values> {
   return {
     '~standard': {
-      validate: (value) => {
-        return script(value as Values)
-      },
+      validate: (value) => script(value as Values),
       ...props,
     },
   }
 }
 
-const validResult = (): Result => {
-  return { value: initialValues }
-}
+const validResult = (): Result => ({ value: initialValues })
 
 describe('issue paths: wrapped segments and index flavours', () => {
   it('finds a field error when the issue path uses { key } wrappers', async () => {
     const form = createForm({
       initialValues,
-      schema: scriptedSchema(() => {
-        return { issues: [{ message: 'Bad name', path: [{ key: 'name' }] }] }
-      }),
+      schema: scriptedSchema(() => ({ issues: [ { message: 'Bad name', path: [ { key: 'name' } ] } ] })),
     })
     const field = form.field('name')
     const result = await field.validate()
 
-    expect(result.issues).toStrictEqual([{ message: 'Bad name', path: [{ key: 'name' }] }])
+    expect(result.issues).toStrictEqual([ { message: 'Bad name', path: [ { key: 'name' } ] } ])
     expect(field.errors).toHaveLength(1)
     expect(field.isValid).toBe(false)
     expect(form.field('email').errors).toHaveLength(0)
   })
 
-  const indexVariants: [string, StandardSchemaV1.Issue['path']][] = [
-    ['number', ['people', 1, 'name']],
-    ['numeric string', ['people', '1', 'name']],
-    ['wrapped keys', [{ key: 'people' }, { key: 1 }, { key: 'name' }]],
-    ['wrapped numeric string', ['people', { key: '1' }, 'name']],
+  const indexVariants: [ string, StandardSchemaV1.Issue['path'] ][] = [
+    [ 'number', [ 'people', 1, 'name' ] ],
+    [ 'numeric string', [ 'people', '1', 'name' ] ],
+    [ 'wrapped keys', [ { key: 'people' }, { key: 1 }, { key: 'name' } ] ],
+    [ 'wrapped numeric string', [ 'people', { key: '1' }, 'name' ] ],
   ]
 
-  it.for(indexVariants)('resolves a %s array index to the right item', async ([_label, path]) => {
+  it.for(indexVariants)('resolves a %s array index to the right item', async ([ _label, path ]) => {
     const form = createForm({
       initialValues,
-      schema: scriptedSchema(() => {
-        return { issues: [{ message: 'Bad item', path }] }
-      }),
+      schema: scriptedSchema(() => ({ issues: [ { message: 'Bad item', path } ] })),
     })
     const people = form.arrayField('people')
 
@@ -98,52 +88,48 @@ describe('issue paths: wrapped segments and index flavours', () => {
     const form = createForm({ initialValues, schema: scriptedSchema(validResult) })
     const people = form.arrayField('people')
 
-    form.setError({ message: 'wrapped', path: [{ key: 'people' }, { key: 0 }, { key: 'name' }] })
-    form.setError({ message: 'string', path: ['people', '2', 'name'] })
+    form.setError({ message: 'wrapped', path: [ { key: 'people' }, { key: 0 }, { key: 'name' } ] })
+    form.setError({ message: 'string', path: [ 'people', '2', 'name' ] })
 
     people.move(0, 2)
 
-    expect(messages(form.getFieldErrors('people.2.name'))).toStrictEqual(['wrapped'])
-    expect(messages(form.getFieldErrors('people.1.name'))).toStrictEqual(['string'])
+    expect(messages(form.getFieldErrors('people.2.name'))).toStrictEqual([ 'wrapped' ])
+    expect(messages(form.getFieldErrors('people.1.name'))).toStrictEqual([ 'string' ])
     expect(form.getFieldErrors('people.0.name')).toHaveLength(0)
   })
 })
 
 describe('issue scoping', () => {
   const issues: StandardSchemaV1.Issue[] = [
-    { message: 'name', path: ['name'] },
-    { message: 'email', path: ['email'] },
-    { message: 'nested', path: ['people', 0, 'name'] },
+    { message: 'name', path: [ 'name' ] },
+    { message: 'email', path: [ 'email' ] },
+    { message: 'nested', path: [ 'people', 0, 'name' ] },
     { message: 'form' },
   ]
 
   it('keeps only the issues at exactly the validated path', async () => {
     const form = createForm({
       initialValues,
-      schema: scriptedSchema(() => {
-        return { issues }
-      }),
+      schema: scriptedSchema(() => ({ issues })),
     })
 
     await form.validateField('name')
 
-    expect(form.errors).toStrictEqual([{ message: 'name', path: ['name'] }])
+    expect(form.errors).toStrictEqual([ { message: 'name', path: [ 'name' ] } ])
   })
 
   it('keeps a path-less issue as a form-level error that no field shows', async () => {
     const form = createForm({
       initialValues,
-      schema: scriptedSchema(() => {
-        return { issues }
-      }),
+      schema: scriptedSchema(() => ({ issues })),
     })
 
     await form.validate()
 
     expect(form.errors).toHaveLength(4)
     expect(form.isValid).toBe(false)
-    expect(messages(form.field('name').errors)).toStrictEqual(['name'])
-    expect(messages(form.field('email').errors)).toStrictEqual(['email'])
+    expect(messages(form.field('name').errors)).toStrictEqual([ 'name' ])
+    expect(messages(form.field('email').errors)).toStrictEqual([ 'email' ])
 
     // validating one field must not erase the form-level error
     await form.validateField('name')
@@ -154,15 +140,15 @@ describe('issue scoping', () => {
   it('setError replaces errors on the same path and appends path-less ones', () => {
     const form = createForm({ initialValues, schema: scriptedSchema(validResult) })
 
-    form.setError({ message: 'a', path: ['name'] })
-    form.setError({ message: 'b', path: ['name'] })
+    form.setError({ message: 'a', path: [ 'name' ] })
+    form.setError({ message: 'b', path: [ 'name' ] })
 
-    expect(messages(form.errors)).toStrictEqual(['b'])
+    expect(messages(form.errors)).toStrictEqual([ 'b' ])
 
     form.setError({ message: 'x' })
     form.setError({ message: 'y' })
 
-    expect(messages(form.errors)).toStrictEqual(['b', 'x', 'y'])
+    expect(messages(form.errors)).toStrictEqual([ 'b', 'x', 'y' ])
 
     form.clearErrors()
 
@@ -175,9 +161,7 @@ describe('results', () => {
   it('hands the transformed output to onSubmit and leaves form.values as typed', async () => {
     const schema: StandardSchemaV1<{ age: string }, { age: number }> = {
       '~standard': {
-        validate: (value) => {
-          return { value: { age: Number((value as { age: string }).age) } }
-        },
+        validate: (value) => ({ value: { age: Number((value as { age: string }).age) } }),
         ...props,
       },
     }
@@ -233,53 +217,45 @@ describe('results', () => {
 })
 
 describe('a schema that throws', () => {
-  const cases: [string, Script, string][] = [
+  const cases: [ string, Script, string ][] = [
     [
       'an Error',
-      () => {
-        return fail(new Error('boom'))
-      },
+      () => fail(new Error('boom')),
       'boom',
     ],
     [
       'a string',
-      () => {
-        return fail('plain')
-      },
+      () => fail('plain'),
       'plain',
     ],
     [
       'a value without text',
-      () => {
-        return fail({ code: 1 })
-      },
+      () => fail({ code: 1 }),
       'Validation failed',
     ],
     [
       'a rejected promise',
-      () => {
-        return Promise.reject(new Error('async boom'))
-      },
+      () => Promise.reject(new Error('async boom')),
       'async boom',
     ],
   ]
 
-  it.for(cases)('turns %s into a form-level issue on validate()', async ([_label, script, expected]) => {
+  it.for(cases)('turns %s into a form-level issue on validate()', async ([ _label, script, expected ]) => {
     const form = createForm({ initialValues, schema: scriptedSchema(script) })
     const result = await form.validate()
 
-    expect(result.issues).toStrictEqual([{ message: expected }])
-    expect(form.errors).toStrictEqual([{ message: expected }])
+    expect(result.issues).toStrictEqual([ { message: expected } ])
+    expect(form.errors).toStrictEqual([ { message: expected } ])
     expect(form.isValid).toBe(false)
   })
 
-  it.for(cases)('turns %s into an issue on the field on validateField()', async ([_label, script, expected]) => {
+  it.for(cases)('turns %s into an issue on the field on validateField()', async ([ _label, script, expected ]) => {
     const form = createForm({ initialValues, schema: scriptedSchema(script) })
     const field = form.field('name')
 
     await field.validate()
 
-    expect(messages(field.errors)).toStrictEqual([expected])
+    expect(messages(field.errors)).toStrictEqual([ expected ])
     expect(form.field('email').errors).toHaveLength(0)
   })
 
@@ -289,9 +265,7 @@ describe('a schema that throws', () => {
     const form = createForm({
       initialValues,
       onSubmit,
-      schema: scriptedSchema(() => {
-        return fail(new Error('boom'))
-      }),
+      schema: scriptedSchema(() => fail(new Error('boom'))),
     })
 
     await form.submit()
@@ -327,9 +301,7 @@ describe('reactive schema', () => {
 
     const form = createForm({
       initialValues: { name: 'J' },
-      schema: () => {
-        return useStrict ? strict : lenient
-      },
+      schema: () => (useStrict ? strict : lenient),
     })
 
     await form.validate()
@@ -351,7 +323,7 @@ describe('reactive schema', () => {
     vi.spyOn(slow['~standard'], 'validate').mockImplementation(async () => {
       await gate.promise
 
-      return { issues: [{ message: 'Stale error', path: ['name'] }] }
+      return { issues: [ { message: 'Stale error', path: [ 'name' ] } ] }
     })
 
     const current = shallowRef(slow)

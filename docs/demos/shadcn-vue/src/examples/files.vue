@@ -16,7 +16,7 @@ import {
 const form = useForm({
   initialValues: { photo: undefined },
   onSubmit(data) {
-    const fileNames = [...(data.photo ? [data.photo.name] : [])]
+    const fileNames = [ ...(data.photo ? [ data.photo.name ] : []) ]
 
     toast('You submitted the following files:', {
       description: h('pre', undefined, fileNames.join('\n')),
@@ -26,7 +26,7 @@ const form = useForm({
     photo: z.file('Choose a profile photo.')
       .max(2 * 1024 * 1024, 'Choose an image smaller than 2 MB.')
       .mime(
-        ['image/jpeg', 'image/png', 'image/webp'],
+        [ 'image/jpeg', 'image/png', 'image/webp' ],
         'Choose a JPEG, PNG, or WebP image.',
       ),
   }),
@@ -37,9 +37,7 @@ const photoInput = useTemplateRef('photoInput')
 const previewUrl = shallowRef<string>()
 
 watch(
-  () => {
-    return photoField.model
-  },
+  () => photoField.model,
   (file, _previous, onCleanup) => {
     if (!file) {
       previewUrl.value = undefined
@@ -49,9 +47,7 @@ watch(
     const url = URL.createObjectURL(file)
     previewUrl.value = url
 
-    onCleanup(() => {
-      return URL.revokeObjectURL(url)
-    })
+    onCleanup(() => URL.revokeObjectURL(url))
   },
 )
 </script>

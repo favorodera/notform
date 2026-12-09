@@ -33,7 +33,7 @@ export default defineNuxtConfig({
       },
     },
   },
-  css: ['~/assets/css/index.css'],
+  css: [ '~/assets/css/index.css' ],
   devtools: {
     enabled: false,
   },
@@ -46,7 +46,7 @@ export default defineNuxtConfig({
     asyncContext: true,
   },
   fonts: {
-    families: [{ global: true, name: 'Outfit', weights: [300, 400, 500, 600, 700] }],
+    families: [ { global: true, name: 'Outfit', weights: [ 300, 400, 500, 600, 700 ] } ],
   },
   icon: {
     componentName: 'NuxtIcon',
@@ -99,12 +99,10 @@ export default defineNuxtConfig({
     '/api/content/*/search': { cache: { maxAge: 60 * 60 } }, // One hour.
 
     // Preserve moved URLs; see shared/redirects.ts.
-    ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([from, to]) => {
-      return [
-        [from, { redirect: { statusCode: 301, to } }],
-        [`${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } }],
-      ]
-    })),
+    ...Object.fromEntries(Object.entries(legacyRedirects).flatMap(([ from, to ]) => [
+      [ from, { redirect: { statusCode: 301, to } } ],
+      [ `${from}.md`, { redirect: { statusCode: 301, to: `${to}.md` } } ],
+    ])),
   },
   schemaOrg: {
     identity: defineOrganization({
@@ -115,7 +113,7 @@ export default defineNuxtConfig({
       },
       logo: `${siteConfig.url}/apple-touch-icon.png`, // Expects a raster format (>=112x112px); reusing iOS touch icon (180x180).
       name: siteConfig.name,
-      sameAs: [siteConfig.github.url, siteConfig.npm.vue, siteConfig.npm.nuxt],
+      sameAs: [ siteConfig.github.url, siteConfig.npm.vue, siteConfig.npm.nuxt ],
       url: siteConfig.url,
     }),
   },
@@ -138,8 +136,8 @@ export default defineNuxtConfig({
   },
   vite: {
     optimizeDeps: {
-      include: ['@vueuse/core'],
+      include: [ '@vueuse/core' ],
     },
-    plugins: [tailwindcss()],
+    plugins: [ tailwindcss() ],
   },
 })

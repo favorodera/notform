@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { toast } from '@/utils/toast'
 
 const form = useForm({
-  initialValues: { contacts: [{ email: '' }] },
+  initialValues: { contacts: [ { email: '' } ] },
   async onSubmit(data) {
     await new Promise((resolve) => {
       setTimeout(resolve, 800)

@@ -14,7 +14,7 @@ export default defineConfig({
   },
 })
   .append({
-    files: ['package.json'],
+    files: [ 'package.json' ],
     rules: {
       'jsonc/array-bracket-newline': 'off',
     },

@@ -58,6 +58,6 @@ export type ValidationRun = {
  * - `{ type: 'form' }`: the whole form.
  * - `{ type: 'field', segments }`: one field, e.g. `'tags.0'` becomes `['tags', '0']`.
  */
-export type ValidationScope
-  = | { segments: PathSegments, type: 'field' }
-    | { type: 'form' }
+export type ValidationScope =
+  | { segments: PathSegments, type: 'field' }
+  | { type: 'form' }

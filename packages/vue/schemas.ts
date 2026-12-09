@@ -24,31 +24,29 @@ export function array<TItem extends StandardSchemaV1>(itemSchema: TItem, min?: n
 
       validate(value) {
         if (!Array.isArray(value)) {
-          return { issues: [{ message: 'Must be an array' }] }
+          return { issues: [ { message: 'Must be an array' } ] }
         }
 
         if (min !== undefined && value.length < min) {
-          return { issues: [{ message: `Must have at least ${min} item${min === 1 ? '' : 's'}` }] }
+          return { issues: [ { message: `Must have at least ${min} item${min === 1 ? '' : 's'}` } ] }
         }
 
         const issues: StandardSchemaV1.Issue[] = []
         const output: any[] = []
 
         // Validates each item.
-        for (const [index, element] of value.entries()) {
+        for (const [ index, element ] of value.entries()) {
           const result = itemSchema['~standard'].validate(element)
 
           if ('issues' in result && result.issues) {
           // Prefixes issues with the item index
-            const resultIssues = result.issues.map((issue) => {
-              return {
-                ...issue,
-                path: [
-                  index,
-                  ...(issue.path ?? []),
-                ],
-              }
-            })
+            const resultIssues = result.issues.map((issue) => ({
+              ...issue,
+              path: [
+                index,
+                ...(issue.path ?? []),
+              ],
+            }))
 
             issues.push(...resultIssues)
           } else if ('value' in result) {
@@ -73,11 +71,11 @@ export function number(min?: number): StandardSchemaV1<number> {
     '~standard': {
       validate(value) {
         if (typeof value !== 'number' || Number.isNaN(value)) {
-          return { issues: [{ message: 'Must be a number' }] }
+          return { issues: [ { message: 'Must be a number' } ] }
         }
 
         if (min !== undefined && value < min) {
-          return { issues: [{ message: `Must be at least ${min}` }] }
+          return { issues: [ { message: `Must be at least ${min}` } ] }
         }
 
         return { value }
@@ -104,7 +102,7 @@ export function object<TShape extends Record<string, StandardSchemaV1>>(shape: T
       ...props,
       validate(value) {
         if (typeof value !== 'object' || value === null) {
-          return { issues: [{ message: 'Must be an object' }] }
+          return { issues: [ { message: 'Must be an object' } ] }
         }
 
         const issues: StandardSchemaV1.Issue[] = []
@@ -117,12 +115,10 @@ export function object<TShape extends Record<string, StandardSchemaV1>>(shape: T
 
           if ('issues' in result && result.issues) {
             // Prefixes issues with its field key.
-            const resultIssues = result.issues.map((issue) => {
-              return {
-                ...issue,
-                path: [key, ...(issue.path ?? [])],
-              }
-            })
+            const resultIssues = result.issues.map((issue) => ({
+              ...issue,
+              path: [ key, ...(issue.path ?? []) ],
+            }))
 
             issues.push(...resultIssues)
           } else if ('value' in result) {
@@ -146,11 +142,11 @@ export function string(min?: number): StandardSchemaV1<string> {
     '~standard': {
       validate(value) {
         if (typeof value !== 'string') {
-          return { issues: [{ message: 'Must be a string' }] }
+          return { issues: [ { message: 'Must be a string' } ] }
         }
 
         if (min && value.length < min) {
-          return { issues: [{ message: `Must be at least ${min} characters` }] }
+          return { issues: [ { message: `Must be at least ${min} characters` } ] }
         }
 
         return { value }

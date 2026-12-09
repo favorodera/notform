@@ -15,7 +15,7 @@ export default defineConfig({
   },
   includeDepsCommits: true,
   monorepo: {
-    packages: ['packages/*'],
+    packages: [ 'packages/*' ],
     versionMode: 'unified',
   },
   projectName: 'notform',

@@ -48,7 +48,7 @@ const twinTemplate = `
 `
 
 function useMountedForm(...args: Partial<Parameters<typeof mountForm>>) {
-  const [userConfig = {}, template = bareTemplate] = args
+  const [ userConfig = {}, template = bareTemplate ] = args
 
   const config = {
     schema,
@@ -66,7 +66,7 @@ function valueOf(element: Element): string {
 describe('rendering', () => {
   it('renders no markup of its own', () => {
     const { wrapper } = useMountedForm()
-    const children = [...wrapper.element.children]
+    const children = [ ...wrapper.element.children ]
 
     expect(children).toHaveLength(1)
     expect(children.at(0)?.tagName).toBe('INPUT')

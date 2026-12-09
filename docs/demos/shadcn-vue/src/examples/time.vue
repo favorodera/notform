@@ -35,11 +35,8 @@ const form = useForm({
     dateOfBirth: z.iso
       .date('Pick a valid ISO date.')
       .refine(
-        (dateOfBirth) => {
-          // ISO dates sort lexicographically, so comparing strings is enough
-          return dateOfBirth <= today(getLocalTimeZone()).subtract({ years: 18 })
-            .toString()
-        },
+        // eslint-disable-next-line stylistic/newline-per-chained-call
+        (dateOfBirth) => dateOfBirth <= today(getLocalTimeZone()).subtract({ years: 18 }).toString(),
         'You must be at least 18 years old.',
       ),
     timeOfBirth: z.iso.time('Pick a valid ISO time.'),

@@ -5,9 +5,7 @@ const props = defineProps<{
   category: keyof typeof siteConfig.templates
 }>()
 
-const resolvedTemplates = computed(() => {
-  return siteConfig.templates[props.category]
-})
+const resolvedTemplates = computed(() => siteConfig.templates[props.category])
 </script>
 
 <template>

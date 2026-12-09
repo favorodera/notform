@@ -53,9 +53,7 @@ const form = useForm({
     // The select includes "Auto", but validation rejects it.
     language: z.string()
       .min(1, 'Please select your spoken language.')
-      .refine((value) => {
-        return value !== 'auto'
-      }, 'Auto-detection is not allowed.'),
+      .refine((value) => value !== 'auto', 'Auto-detection is not allowed.'),
     plan: z.string().min(1, 'Choose a plan to continue.'),
     tasks: z.array(z.string()).min(1, 'Pick at least one notification type.'),
   }),

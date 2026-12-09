@@ -19,9 +19,7 @@ const collection = computed<ContentCollectionName | undefined>(() => {
 const navigation = useCollectionNavigation(collection)
 
 const githubStars = useFetch('/api/github/stars', {
-  default: () => {
-    return '20' // shown while pending or on error
-  },
+  default: () => '20', // shown while pending or on error
   key: 'github:stars',
   lazy: true, // don't block navigation
   transform: (stars: number) => {
@@ -56,39 +54,33 @@ function isLinkActive(link: SiteLink) {
  * @remarks
  * Recomputed on route changes to update active states.
  */
-const navigationItems = computed<NavigationMenuItem[]>(() => {
-  return siteConfig.navigation.map((link) => {
-    return {
-      active: isLinkActive(link),
-      external: link.external,
-      label: link.label,
-      target: link.external ? '_blank' : undefined,
-      to: link.to,
-    }
-  })
-})
+const navigationItems = computed<NavigationMenuItem[]>(() => siteConfig.navigation.map((link) => ({
+  active: isLinkActive(link),
+  external: link.external,
+  label: link.label,
+  target: link.external ? '_blank' : undefined,
+  to: link.to,
+})))
 
 /**
  * Adds the GitHub link and star count to the mobile menu.
  * @remarks
  * The desktop header hides its GitHub button on small screens.
  */
-const mobileNavigationItems = computed<NavigationMenuItem[]>(() => {
-  return [
-    ...navigationItems.value,
-    {
-      badge: {
-        label: githubStars.data.value,
-        size: 'sm',
-        variant: 'subtle',
-      },
-      external: true,
-      label: siteConfig.links.github.label,
-      target: '_blank',
-      to: siteConfig.links.github.to,
+const mobileNavigationItems = computed<NavigationMenuItem[]>(() => [
+  ...navigationItems.value,
+  {
+    badge: {
+      label: githubStars.data.value,
+      size: 'sm',
+      variant: 'subtle',
     },
-  ]
-})
+    external: true,
+    label: siteConfig.links.github.label,
+    target: '_blank',
+    to: siteConfig.links.github.to,
+  },
+])
 </script>
 
 <template>

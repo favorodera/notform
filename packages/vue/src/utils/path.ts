@@ -68,9 +68,7 @@ export function isPathInside(segments: PathSegments, parentSegments: PathSegment
     return false
   }
 
-  return parentSegments.every((parentSegment, index) => {
-    return isSameSegment(segments[index] as PathSegment, parentSegment)
-  })
+  return parentSegments.every((parentSegment, index) => isSameSegment(segments[index] as PathSegment, parentSegment))
 }
 
 /**
@@ -88,9 +86,7 @@ export function isSamePath(firstSegments: PathSegments | undefined, secondSegmen
     return false
   }
 
-  return firstSegments.every((segment, index) => {
-    return isSameSegment(segment, secondSegments[index] as PathSegment)
-  })
+  return firstSegments.every((segment, index) => isSameSegment(segment, secondSegments[index] as PathSegment))
 }
 
 /**

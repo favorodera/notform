@@ -28,7 +28,7 @@ const config = defineConfig({
 
 export default withNuxt(config)
   .append({
-    files: ['demos/**/*'],
+    files: [ 'demos/**/*' ],
     rules: {
       'tailwind/no-unknown-classes': 'off',
       'unicorn/max-nested-calls': 'off',

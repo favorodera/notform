@@ -7,47 +7,41 @@ const toast = useToast()
 const clipboard = useClipboard({ legacy: true })
 const appConfig = useAppConfig()
 
-const routePath = computed(() => {
-  return route.path.replace(/\/$/, '') || '/'
-})
+const routePath = computed(() => route.path.replace(/\/$/, '') || '/')
 
-const mdPath = computed(() => {
-  return `${siteConfig.url}${routePath.value === '/' ? '/index' : routePath.value}.md`
-})
+const mdPath = computed(() => `${siteConfig.url}${routePath.value === '/' ? '/index' : routePath.value}.md`)
 
-const items = computed(() => {
-  return [
-    {
-      icon: 'tabler:link',
-      label: 'Copy Markdown link',
-      onSelect() {
-        clipboard.copy(mdPath.value)
-        toast.add({
-          icon: appConfig.ui.icons.check,
-          title: 'Copied to clipboard',
-        })
-      },
+const items = computed(() => [
+  {
+    icon: 'tabler:link',
+    label: 'Copy Markdown link',
+    onSelect() {
+      clipboard.copy(mdPath.value)
+      toast.add({
+        icon: appConfig.ui.icons.check,
+        title: 'Copied to clipboard',
+      })
     },
-    {
-      icon: 'simple-icons:markdown',
-      label: 'View as Markdown',
-      target: '_blank',
-      to: `${routePath.value}.md`,
-    },
-    {
-      icon: 'simple-icons:openai',
-      label: 'Open in ChatGPT',
-      target: '_blank',
-      to: `https://chatgpt.com/?hints=search&q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`,
-    },
-    {
-      icon: 'simple-icons:claude',
-      label: 'Open in Claude',
-      target: '_blank',
-      to: `https://claude.ai/new?q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`,
-    },
-  ]
-})
+  },
+  {
+    icon: 'simple-icons:markdown',
+    label: 'View as Markdown',
+    target: '_blank',
+    to: `${routePath.value}.md`,
+  },
+  {
+    icon: 'simple-icons:openai',
+    label: 'Open in ChatGPT',
+    target: '_blank',
+    to: `https://chatgpt.com/?hints=search&q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`,
+  },
+  {
+    icon: 'simple-icons:claude',
+    label: 'Open in Claude',
+    target: '_blank',
+    to: `https://claude.ai/new?q=${encodeURIComponent(`Read ${mdPath.value} so I can ask questions about it.`)}`,
+  },
+])
 
 async function copyPage() {
   const pageMarkdown = await $fetch<string>(`${routePath.value}.md`)

@@ -24,12 +24,8 @@ const form = useForm({
     })
   },
   schema: z.object({
-    responses: z.boolean().refine((value) => {
-      return value === true
-    }, 'Notifications are mandatory'),
-    twoFactor: z.boolean().refine((value) => {
-      return value === true
-    }, 'We recommend turning on two-factor authentication.'),
+    responses: z.boolean().refine((value) => value === true, 'Notifications are mandatory'),
+    twoFactor: z.boolean().refine((value) => value === true, 'We recommend turning on two-factor authentication.'),
   }),
 })
 </script>

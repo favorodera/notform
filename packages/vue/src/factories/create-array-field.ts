@@ -240,9 +240,7 @@ export function createArrayField<TItem>(host: FieldHost, options: ArrayFieldOpti
       return lastIndex
     })
 
-    const getItemPath = (): string => {
-      return joinPath(arrayPath.value, index.value)
-    }
+    const getItemPath = (): string => joinPath(arrayPath.value, index.value)
 
     const scope = options.createScope(getItemPath)
     const state = createFieldState<TItem>(host, { config: options.config, getPath: getItemPath, id })
@@ -279,13 +277,7 @@ export function createArrayField<TItem>(host: FieldHost, options: ArrayFieldOpti
     return node.instance
   }
 
-  const items = computed(() => {
-    return base.isDisposed()
-      ? []
-      : syncIds().map((id) => {
-          return getItem(id)
-        })
-  })
+  const items = computed(() => (base.isDisposed() ? [] : syncIds().map((id) => getItem(id))))
 
   function dispose(): void {
     for (const node of itemNodes.values()) {

@@ -16,7 +16,7 @@ Register the module in `nuxt.config.ts`:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ['@notform/nuxt'],
+  modules: [ '@notform/nuxt' ],
 })
 ```
 
@@ -34,7 +34,7 @@ Use `notform.aliases` to change selected names:
 
 ```ts
 export default defineNuxtConfig({
-  modules: ['@notform/nuxt'],
+  modules: [ '@notform/nuxt' ],
   notform: {
     aliases: {
       Form: 'AppForm',

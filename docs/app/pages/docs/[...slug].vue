@@ -28,43 +28,27 @@ if (!data.value) {
   })
 }
 
-const page = computed(() => {
-  return data.value?.page
-})
+const page = computed(() => data.value?.page)
 
-const surround = computed(() => {
-  return data.value?.surround ?? []
-})
+const surround = computed(() => data.value?.surround ?? [])
 
-const seo = computed(() => {
-  return {
-    description: page.value?.description ?? siteConfig.description,
-    title: page.value?.title ?? siteConfig.name,
-  }
-})
+const seo = computed(() => ({
+  description: page.value?.description ?? siteConfig.description,
+  title: page.value?.title ?? siteConfig.name,
+}))
 
 useSeoMeta({
-  description: () => {
-    return seo.value.description
-  },
-  ogUrl: () => {
-    return `${siteConfig.url}${route.fullPath}`
-  },
-  title: () => {
-    return seo.value.title
-  },
+  description: () => seo.value.description,
+  ogUrl: () => `${siteConfig.url}${route.fullPath}`,
+  title: () => seo.value.title,
 })
 
 defineOgImage(
   'Image.takumi',
   {
-    description: () => {
-      return seo.value.description
-    },
+    description: () => seo.value.description,
     label: 'DOCUMENTATION',
-    title: () => {
-      return seo.value.title
-    },
+    title: () => seo.value.title,
   },
   siteConfig.ogImageVariants,
 )

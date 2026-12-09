@@ -48,8 +48,8 @@ const form = useForm({
       if (response.status === 422) {
         const { errors } = await response.json()
 
-        for (const [name, message] of Object.entries<string>(errors)) {
-          form.setError({ message, path: [name] })
+        for (const [ name, message ] of Object.entries<string>(errors)) {
+          form.setError({ message, path: [ name ] })
         }
 
         return
@@ -72,11 +72,7 @@ const form = useForm({
 })
 
 // Issues without a path are form-level errors.
-const formErrors = computed(() => {
-  return form.errors.filter((issue) => {
-    return !issue.path?.length
-  })
-})
+const formErrors = computed(() => form.errors.filter((issue) => !issue.path?.length))
 </script>
 
 <template>

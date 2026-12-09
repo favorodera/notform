@@ -48,7 +48,7 @@ const completeTemplate = `
 `
 
 function useMountedForm(...args: Partial<Parameters<typeof mountForm>>) {
-  const [userConfig = {}, template = defaultTemplate] = args
+  const [ userConfig = {}, template = defaultTemplate ] = args
 
   const config = {
     schema,
@@ -139,9 +139,7 @@ describe('submit', () => {
 
   it('ignores a second native submit while the first is still in flight', async () => {
     const { promise: submitPromise, resolve: resolveSubmit } = Promise.withResolvers<void>()
-    const pendingOnSubmit = vi.fn(() => {
-      return submitPromise
-    })
+    const pendingOnSubmit = vi.fn(() => submitPromise)
 
     const { form, wrapper } = useMountedForm({ onSubmit: pendingOnSubmit }, multiTemplate)
 
@@ -206,7 +204,7 @@ describe('submit and reset through the DOM', () => {
     await wrapper.get('form').trigger('submit')
     await flushPromises()
 
-    expect(submitted).toStrictEqual([{ email: 'jane@example.com', name: 'Jane' }])
+    expect(submitted).toStrictEqual([ { email: 'jane@example.com', name: 'Jane' } ])
     expect(wrapper.findAll('span')).toHaveLength(0)
   })
 })

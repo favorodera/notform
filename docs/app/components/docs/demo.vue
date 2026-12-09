@@ -11,7 +11,7 @@ const props = withDefaults(defineProps<{
   /** Demo folder under `docs/demos`. */
   library: string
 
-  /** Minimum iframe height in pixels, for popups. */
+  /** Minimum iframe height in pixels, for pop-ups. */
   minHeight?: number | string
 
   /** Example filename without its extension. */
@@ -22,9 +22,7 @@ const props = withDefaults(defineProps<{
 
 const colorMode = useColorMode()
 
-const theme = computed(() => {
-  return colorMode.value === 'dark' ? 'dark' : 'light'
-})
+const theme = computed(() => (colorMode.value === 'dark' ? 'dark' : 'light'))
 
 // Load source only for demos rendered on this page.
 const sources = import.meta.glob<string>('../../../demos/*/src/examples/*.vue', {
@@ -32,13 +30,9 @@ const sources = import.meta.glob<string>('../../../demos/*/src/examples/*.vue', 
   query: '?raw',
 })
 
-const sourcePath = computed(() => {
-  return `../../../demos/${props.library}/src/examples/${props.name}.vue`
-})
+const sourcePath = computed(() => `../../../demos/${props.library}/src/examples/${props.name}.vue`)
 
-const key = computed(() => {
-  return `demo-source:${props.library}:${props.name}`
-})
+const key = computed(() => `demo-source:${props.library}:${props.name}`)
 
 const { data: markdown } = await useAsyncData(key, async () => {
   const loadSource = sources[sourcePath.value]
@@ -58,9 +52,7 @@ const frame = useTemplateRef('frameRef')
 const src = ref<string>()
 const reportedHeight = ref(0)
 
-const height = computed(() => {
-  return Math.max(Number(props.minHeight) || 0, reportedHeight.value || 320)
-})
+const height = computed(() => Math.max(Number(props.minHeight) || 0, reportedHeight.value || 320))
 
 onMounted(() => {
   src.value = `/demos/${props.library}/index.html?theme=${theme.value}#${props.name}`
