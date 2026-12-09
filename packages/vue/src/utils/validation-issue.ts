@@ -57,7 +57,7 @@ export function remapIssueIndex(issue: ValidationIssue, arraySegments: PathSegme
 
   return {
     ...issue,
-    path: [...path.slice(0, arraySegments.length), newIndex, ...path.slice(arraySegments.length + 1)],
+    path: [ ...path.slice(0, arraySegments.length), newIndex, ...path.slice(arraySegments.length + 1) ],
   }
 }
 

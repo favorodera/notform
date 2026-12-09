@@ -39,9 +39,7 @@ export async function mountDemo(options: MountDemoOptions): Promise<void> {
   }
 
   const name = decodeURIComponent(location.hash.slice(1))
-  const entry = Object.entries(options.examples).find(([path]) => {
-    return path.endsWith(`/${name}.vue`)
-  })
+  const entry = Object.entries(options.examples).find(([ path ]) => path.endsWith(`/${name}.vue`))
 
   applyTheme(new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light', options)
 

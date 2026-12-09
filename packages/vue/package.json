@@ -30,9 +30,7 @@
     "./types": "./dist/types.js",
     "./package.json": "./package.json"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "engines": {
     "node": ">=24.0.0 <27.0.0"
   },

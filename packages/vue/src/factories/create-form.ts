@@ -59,21 +59,13 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
   // Derived state
 
-  const isSubmitted = computed(() => {
-    return submitCount.value > 0
-  })
+  const isSubmitted = computed(() => submitCount.value > 0)
 
-  const isTouched = computed(() => {
-    return isSubmitted.value || touchedFields.size > 0
-  })
+  const isTouched = computed(() => isSubmitted.value || touchedFields.size > 0)
 
-  const isDirty = computed(() => {
-    return !dequal(values, initialValues.value)
-  })
+  const isDirty = computed(() => !dequal(values, initialValues.value))
 
-  const isValid = computed(() => {
-    return errors.length === 0
-  })
+  const isValid = computed(() => errors.length === 0)
 
   // Touched state and delayed tasks (by field id)
 
@@ -128,9 +120,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    */
   let latestSubmitAttemptId = 0
 
-  const isValidating = computed(() => {
-    return validationRuns.activeRuns.size > 0
-  })
+  const isValidating = computed(() => validationRuns.activeRuns.size > 0)
 
   /**
    * Validates a snapshot of the current values against the schema.
@@ -161,7 +151,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
       try {
         result = await validateAgainstSchema()
       } catch (error) {
-        result = { issues: [createValidationIssueFromError(error, path)] }
+        result = { issues: [ createValidationIssueFromError(error, path) ] }
       }
 
       return { isStale: run.isStale, result }
@@ -172,9 +162,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
   // any change to the data or the schema makes every running validation outdated
   watch(
-    () => {
-      return toValue(config.schema)
-    },
+    () => toValue(config.schema),
     () => {
       validationRuns.markAllRunsStale()
     },
@@ -210,9 +198,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   function getFieldErrors(path: string): ValidationIssue[] {
     const targetPath = splitPath(path)
 
-    return errors.filter((error) => {
-      return isSamePath(error.path, targetPath)
-    })
+    return errors.filter((error) => isSamePath(error.path, targetPath))
   }
 
   /**
@@ -221,21 +207,19 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    * @param nextIssues The new errors for that path.
    */
   function replaceErrorsAt(segments: PathSegments, nextIssues: ValidationIssue[]): void {
-    const keptErrors = errors.filter((error) => {
-      return !isSamePath(error.path, segments)
-    })
+    const keptErrors = errors.filter((error) => !isSamePath(error.path, segments))
 
     // nothing to remove and nothing to add: don't wake up everything that watches `errors`
     if (keptErrors.length === errors.length && nextIssues.length === 0) {
       return
     }
 
-    replaceErrors([...keptErrors, ...nextIssues])
+    replaceErrors([ ...keptErrors, ...nextIssues ])
   }
 
   function setError(error: ValidationIssue): void {
     if (error.path) {
-      replaceErrorsAt(error.path, [error])
+      replaceErrorsAt(error.path, [ error ])
     } else {
       errors.push(error)
     }
@@ -293,9 +277,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const { isStale, result } = await runValidation('field', path)
     const fieldSegments = splitPath(path)
 
-    const fieldIssues = (result.issues ?? []).filter((issue) => {
-      return isSamePath(issue.path, fieldSegments)
-    })
+    const fieldIssues = (result.issues ?? []).filter((issue) => isSamePath(issue.path, fieldSegments))
 
     if (!isStale) {
       replaceErrorsAt(fieldSegments, fieldIssues)
@@ -314,7 +296,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const { isStale, result } = await runValidation('form')
 
     if (!isStale) {
-      replaceErrors(result.issues ? [...result.issues] : [])
+      replaceErrors(result.issues ? [ ...result.issues ] : [])
     }
 
     return result
@@ -358,7 +340,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
         }
 
         if (result.issues) {
-          replaceErrors([...result.issues])
+          replaceErrors([ ...result.issues ])
           return
         }
 
@@ -412,12 +394,8 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   const host: FieldHost = {
     cancelFieldTask,
     getFieldErrors,
-    getInitialValue: (path) => {
-      return getValueAtPath(initialValues.value, path)
-    },
-    getResetCount: () => {
-      return resetCount.value
-    },
+    getInitialValue: (path) => getValueAtPath(initialValues.value, path),
+    getResetCount: () => resetCount.value,
     getValue,
     isFieldTouched,
     isFieldValidating,
@@ -430,9 +408,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   }
 
   /** The root scope: `form.field(path)` and `form.arrayField(path)` live here. */
-  const rootScope = createFieldScope(host, () => {
-    return ''
-  })
+  const rootScope = createFieldScope(host, () => '')
 
   if (getCurrentScope()) {
     onScopeDispose(() => {

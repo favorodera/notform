@@ -4,7 +4,7 @@ import { computed, ref } from 'vue'
 import { z } from 'zod'
 import { toast } from '@/utils/toast'
 
-const plans = ['free', 'pro'] as const
+const plans = [ 'free', 'pro' ] as const
 
 // Step 1 collects personal information.
 const profileSchema = z.object({
@@ -17,22 +17,16 @@ const planSchema = profileSchema.extend({
   plan: z.enum(plans, 'Choose a plan.'),
 })
 
-const stepSchemas = [profileSchema, planSchema] as const
+const stepSchemas = [ profileSchema, planSchema ] as const
 
 const stepIndex = ref(0)
 
-const isFirstStep = computed(() => {
-  return stepIndex.value === 0
-})
+const isFirstStep = computed(() => stepIndex.value === 0)
 
-const isLastStep = computed(() => {
-  return stepIndex.value === stepSchemas.length - 1
-})
+const isLastStep = computed(() => stepIndex.value === stepSchemas.length - 1)
 
 // Validate only the active step.
-const activeSchema = computed(() => {
-  return stepSchemas[stepIndex.value]
-})
+const activeSchema = computed(() => stepSchemas[stepIndex.value])
 
 const form = useForm({
   // `plan` has no default until step 2.

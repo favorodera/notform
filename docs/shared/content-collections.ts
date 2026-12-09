@@ -5,7 +5,7 @@ import type { Collections } from '@nuxt/content'
  * @remarks
  * Search and navigation use this shared list.
  */
-export const contentCollectionNames: (keyof Collections)[] = ['docs']
+export const contentCollectionNames: (keyof Collections)[] = [ 'docs' ]
 
 /** Content collection name declared in the documentation application. */
 export type ContentCollectionName = typeof contentCollectionNames[number]

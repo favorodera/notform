@@ -7,9 +7,7 @@ useSeoMeta({
     { content: '#000000', media: '(prefers-color-scheme: dark)' },
     { content: '#FFFFFF', media: '(prefers-color-scheme: light)' },
   ],
-  titleTemplate: (titleChunk) => {
-    return titleChunk ? `${titleChunk} | ${siteConfig.name}` : siteConfig.title
-  },
+  titleTemplate: (titleChunk) => (titleChunk ? `${titleChunk} | ${siteConfig.name}` : siteConfig.title),
   twitterCard: 'summary_large_image',
   twitterCreator: siteConfig.author.twitter,
   twitterSite: siteConfig.author.twitter,

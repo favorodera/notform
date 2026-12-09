@@ -10,10 +10,8 @@ const form = useForm({
   initialValues: { documents: undefined, photo: undefined },
   onSubmit(data) {
     const fileNames = [
-      ...(data.documents ?? []).map((file) => {
-        return file.name
-      }),
-      ...(data.photo ? [data.photo.name] : []),
+      ...(data.documents ?? []).map((file) => file.name),
+      ...(data.photo ? [ data.photo.name ] : []),
     ]
 
     toast.add({
@@ -32,7 +30,7 @@ const form = useForm({
     photo: z.file('Choose a profile photo.')
       .max(2 * 1024 * 1024, 'Choose an image smaller than 2 MB.')
       .mime(
-        ['image/jpeg', 'image/png', 'image/webp'],
+        [ 'image/jpeg', 'image/png', 'image/webp' ],
         'Choose a JPEG, PNG, or WebP image.',
       ),
   }),

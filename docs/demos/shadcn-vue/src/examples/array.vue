@@ -21,12 +21,10 @@ import {
 } from '@/components/ui/input-group'
 
 const form = useForm({
-  initialValues: { emails: [{ address: '' }, { address: '' }] },
+  initialValues: { emails: [ { address: '' }, { address: '' } ] },
   onSubmit(data) {
     const emails = [
-      ...(data.emails ?? []).map((email) => {
-        return email.address
-      }),
+      ...(data.emails ?? []).map((email) => email.address),
     ]
 
     toast('You submitted the following address(es):', {

@@ -23,9 +23,7 @@ function mountUseForm<TSchema extends FormSchema>(config: FormConfig<TSchema>) {
       holder.form = useForm(config)
 
       // eslint-disable-next-line unicorn/consistent-function-scoping
-      return () => {
-        return h('div')
-      }
+      return () => h('div')
     },
   }))
 
@@ -38,9 +36,7 @@ function mountUseForm<TSchema extends FormSchema>(config: FormConfig<TSchema>) {
 
 describe('useForm', () => {
   it('works outside a component, where there is no scope to clean up', () => {
-    expect(() => {
-      return useForm({ schema })
-    }).not.toThrow()
+    expect(() => useForm({ schema })).not.toThrow()
   })
 
   it('creates independent forms', () => {
@@ -89,7 +85,7 @@ describe('unmounting the component that called useForm', () => {
     vi.spyOn(slow['~standard'], 'validate').mockImplementation(async () => {
       await gate.promise
 
-      return { issues: [{ message: 'Late', path: ['name'] }] }
+      return { issues: [ { message: 'Late', path: [ 'name' ] } ] }
     })
 
     const { form, wrapper } = mountUseForm({ initialValues: { name: 'Jane' }, schema: slow })

@@ -21,9 +21,7 @@ export function clampIndex(index: number, max: number): number {
  * @returns The mapper.
  */
 export function createDiscardMapper(at: number): IndexMapper {
-  return (index) => {
-    return index === at ? undefined : index
-  }
+  return (index) => (index === at ? undefined : index)
 }
 
 /**
@@ -32,9 +30,7 @@ export function createDiscardMapper(at: number): IndexMapper {
  * @returns The mapper.
  */
 export function createInsertMapper(at: number): IndexMapper {
-  return (index) => {
-    return index >= at ? index + 1 : index
-  }
+  return (index) => (index >= at ? index + 1 : index)
 }
 
 /**
@@ -109,7 +105,7 @@ export function isIndexInRange(index: number, length: number): boolean {
  * @param to Index the item should end up at.
  */
 export function moveListItem<TItem>(list: TItem[], from: number, to: number): void {
-  const [item] = list.splice(from, 1)
+  const [ item ] = list.splice(from, 1)
 
   list.splice(to, 0, item as TItem)
 }

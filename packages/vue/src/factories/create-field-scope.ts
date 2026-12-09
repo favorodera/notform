@@ -29,9 +29,7 @@ export function createFieldScope(host: FieldHost, getBasePath: () => string): Fi
     if (!node) {
       node = createField<unknown>(host, {
         config,
-        getPath: () => {
-          return joinPath(getBasePath(), path)
-        },
+        getPath: () => joinPath(getBasePath(), path),
       })
       nodes.set(key, node)
 
@@ -51,12 +49,8 @@ export function createFieldScope(host: FieldHost, getBasePath: () => string): Fi
     if (!node) {
       node = createArrayField<unknown>(host, {
         config,
-        createScope: (getItemPath) => {
-          return createFieldScope(host, getItemPath)
-        },
-        getPath: () => {
-          return joinPath(getBasePath(), path)
-        },
+        createScope: (getItemPath) => createFieldScope(host, getItemPath),
+        getPath: () => joinPath(getBasePath(), path),
       })
       nodes.set(key, node)
 

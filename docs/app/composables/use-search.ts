@@ -21,16 +21,12 @@ export function useSearch() {
   const contentSearch = useContentSearch()
 
   // Keep each collection's navigation for combined search results.
-  const collectionsNavigations = contentCollectionNames.map((collection) => {
-    return useCollectionNavigation(collection, false)
-  })
+  const collectionsNavigations = contentCollectionNames.map((collection) => useCollectionNavigation(collection, false))
 
   const sections = useLazyAsyncData<ContentSearchFile[]>(
     'content-search-sections',
     async () => {
-      const results = await Promise.all(contentCollectionNames.map((collection) => {
-        return $fetch<ContentSearchFile[]>(`/api/content/${collection}/search`)
-      }))
+      const results = await Promise.all(contentCollectionNames.map((collection) => $fetch<ContentSearchFile[]>(`/api/content/${collection}/search`)))
 
       return results.flat()
     },
@@ -43,23 +39,17 @@ export function useSearch() {
     },
   )
 
-  const collectionNavigation = computed(() => {
-    return collectionsNavigations.flatMap((navigation) => {
-      return navigation.data.value
-    })
-  })
+  const collectionNavigation = computed(() => collectionsNavigations.flatMap((navigation) => navigation.data.value))
 
   const links = computed<ContentSearchLink[]>(() => {
     const { releases } = siteConfig.links
 
     // Collection navigation provides each top-level section.
-    const sectionLinks = collectionNavigation.value.map((section) => {
-      return {
-        description: siteConfig.docs.sectionDescriptions[section.path],
-        label: section.title,
-        to: getFirstPagePath(section),
-      }
-    })
+    const sectionLinks = collectionNavigation.value.map((section) => ({
+      description: siteConfig.docs.sectionDescriptions[section.path],
+      label: section.title,
+      to: getFirstPagePath(section),
+    }))
 
     return [
       {
@@ -113,7 +103,7 @@ export function useSearch() {
  * ```
  */
 function getFirstPagePath(item: ContentNavigationItem): string {
-  const [firstChild] = item.children ?? []
+  const [ firstChild ] = item.children ?? []
 
   return firstChild ? getFirstPagePath(firstChild) : item.path
 }

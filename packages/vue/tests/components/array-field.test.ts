@@ -7,7 +7,7 @@ import { mountForm } from '../helpers/mount-form'
 const itemSchema = object({ name: string(2) })
 const schema = object({ people: array(itemSchema, 1) })
 
-const initialValues = { people: [{ name: 'Ada' }, { name: 'Bea' }, { name: 'Cal' }] }
+const initialValues = { people: [ { name: 'Ada' }, { name: 'Bea' }, { name: 'Cal' } ] }
 
 const template = `
   <Form :form>
@@ -31,15 +31,11 @@ const template = `
 type Mounted = ReturnType<typeof mountForm>['wrapper']
 
 function inputIds(wrapper: Mounted): (string | undefined)[] {
-  return wrapper.findAll('.row input').map((input) => {
-    return input.attributes('id')
-  })
+  return wrapper.findAll('.row input').map((input) => input.attributes('id'))
 }
 
 function inputValues(wrapper: Mounted): string[] {
-  return wrapper.findAll('.row input').map((input) => {
-    return (input.element as HTMLInputElement).value
-  })
+  return wrapper.findAll('.row input').map((input) => (input.element as HTMLInputElement).value)
 }
 
 function mountPeople() {
@@ -47,19 +43,15 @@ function mountPeople() {
 }
 
 function rowErrors(wrapper: Mounted): string[][] {
-  return wrapper.findAll('.row').map((row) => {
-    return row.findAll('span').map((span) => {
-      return span.text()
-    })
-  })
+  return wrapper.findAll('.row').map((row) => row.findAll('span').map((span) => span.text()))
 }
 
 describe('rendering', () => {
   it('renders one row per item, addressed by path', () => {
     const { wrapper } = mountPeople()
 
-    expect(inputValues(wrapper)).toStrictEqual(['Ada', 'Bea', 'Cal'])
-    expect(inputIds(wrapper)).toStrictEqual(['people.0.name', 'people.1.name', 'people.2.name'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Ada', 'Bea', 'Cal' ])
+    expect(inputIds(wrapper)).toStrictEqual([ 'people.0.name', 'people.1.name', 'people.2.name' ])
   })
 
   it('adds a row on append', async () => {
@@ -69,30 +61,32 @@ describe('rendering', () => {
     await flushPromises()
 
     expect(form.values.people).toHaveLength(4)
-    expect(inputValues(wrapper)).toStrictEqual(['Ada', 'Bea', 'Cal', 'New'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Ada', 'Bea', 'Cal', 'New' ])
     expect(inputIds(wrapper).at(3)).toBe('people.3.name')
   })
 
   it('removes the row that was clicked and renumbers the rest', async () => {
     const { wrapper } = mountPeople()
 
-    await wrapper.findAll('.remove').at(1)
+    await wrapper
+      .findAll('.remove')
+      .at(1)
       ?.trigger('click')
     await flushPromises()
 
-    expect(inputValues(wrapper)).toStrictEqual(['Ada', 'Cal'])
-    expect(inputIds(wrapper)).toStrictEqual(['people.0.name', 'people.1.name'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Ada', 'Cal' ])
+    expect(inputIds(wrapper)).toStrictEqual([ 'people.0.name', 'people.1.name' ])
   })
 
   it('writes typing into the right item only', async () => {
     const { form, wrapper } = mountPeople()
 
-    await wrapper.findAll('.row input').at(1)
+    await wrapper
+      .findAll('.row input')
+      .at(1)
       ?.setValue('Bob')
 
-    expect(form.values.people.map((person) => {
-      return person.name
-    })).toStrictEqual(['Ada', 'Bob', 'Cal'])
+    expect(form.values.people.map((person) => person.name)).toStrictEqual([ 'Ada', 'Bob', 'Cal' ])
   })
 })
 
@@ -105,38 +99,38 @@ describe('identity', () => {
     await nextTick()
 
     expect(wrapper.findAll('.row').at(2)?.element).toBe(firstRowElement)
-    expect(inputValues(wrapper)).toStrictEqual(['Bea', 'Cal', 'Ada'])
-    expect(inputIds(wrapper)).toStrictEqual(['people.0.name', 'people.1.name', 'people.2.name'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Bea', 'Cal', 'Ada' ])
+    expect(inputIds(wrapper)).toStrictEqual([ 'people.0.name', 'people.1.name', 'people.2.name' ])
   })
 
   it('keeps touched state with the item when it moves', async () => {
     const { form, wrapper } = mountPeople()
     const people = form.arrayField('people')
 
-    await wrapper.findAll('.row input').at(0)
+    await wrapper
+      .findAll('.row input')
+      .at(0)
       ?.trigger('blur')
     await flushPromises()
 
     people.move(0, 2)
     await nextTick()
 
-    expect(people.items.map((item) => {
-      return item.field('name').isTouched
-    })).toStrictEqual([false, false, true])
+    expect(people.items.map((item) => item.field('name').isTouched)).toStrictEqual([ false, false, true ])
   })
 
   it('keeps errors with the item when it moves, and shows them next to it', async () => {
     const { form, wrapper } = mountPeople()
 
-    form.setError({ message: 'Bad Ada', path: ['people', 0, 'name'] })
+    form.setError({ message: 'Bad Ada', path: [ 'people', 0, 'name' ] })
     await nextTick()
 
-    expect(rowErrors(wrapper)).toStrictEqual([['Bad Ada'], [], []])
+    expect(rowErrors(wrapper)).toStrictEqual([ [ 'Bad Ada' ], [], [] ])
 
     form.arrayField('people').move(0, 2)
     await nextTick()
 
-    expect(rowErrors(wrapper)).toStrictEqual([[], [], ['Bad Ada']])
+    expect(rowErrors(wrapper)).toStrictEqual([ [], [], [ 'Bad Ada' ] ])
   })
 
   it('shows the rows of the initial values again after a reset', async () => {
@@ -145,12 +139,12 @@ describe('identity', () => {
     form.arrayField('people').remove(0)
     await nextTick()
 
-    expect(inputValues(wrapper)).toStrictEqual(['Bea', 'Cal'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Bea', 'Cal' ])
 
     form.reset()
     await nextTick()
 
-    expect(inputValues(wrapper)).toStrictEqual(['Ada', 'Bea', 'Cal'])
+    expect(inputValues(wrapper)).toStrictEqual([ 'Ada', 'Bea', 'Cal' ])
   })
 })
 

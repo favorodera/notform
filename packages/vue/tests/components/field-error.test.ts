@@ -71,7 +71,7 @@ const attrsTemplate = `
 const emptyListTemplate = '<FieldError :errors="[]" />'
 
 function useMountedForm(...args: Partial<Parameters<typeof mountForm>>) {
-  const [userConfig = {}, template = defaultTemplate] = args
+  const [ userConfig = {}, template = defaultTemplate ] = args
 
   const config = {
     schema,
@@ -168,8 +168,8 @@ describe('states', () => {
     const { form, wrapper } = mountForm({ schema }, attrsTemplate)
 
     form.replaceErrors([
-      { message: 'First', path: ['name'] },
-      { message: 'Second', path: ['name'] },
+      { message: 'First', path: [ 'name' ] },
+      { message: 'Second', path: [ 'name' ] },
     ])
     await nextTick()
 
@@ -179,7 +179,7 @@ describe('states', () => {
   it('forwards attributes to the rendered element', async () => {
     const { form, wrapper } = mountForm({ schema }, attrsTemplate)
 
-    form.setError({ message: 'Bad', path: ['name'] })
+    form.setError({ message: 'Bad', path: [ 'name' ] })
     await nextTick()
 
     const error = wrapper.get('#name-error')

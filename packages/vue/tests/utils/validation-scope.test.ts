@@ -11,7 +11,7 @@ describe('getValidationScope', () => {
     const scope = getValidationScope('tags.0')
 
     expect(scope.type).toBe('field')
-    expect(scope.type === 'field' && isSamePath(scope.segments, ['tags', 0])).toBe(true)
+    expect(scope.type === 'field' && isSamePath(scope.segments, [ 'tags', 0 ])).toBe(true)
   })
 })
 
@@ -42,13 +42,13 @@ describe('isFieldAffectedByScope', () => {
   })
 
   it.for([
-    ['tags.0.name', true],
-    ['tags.0', true],
-    ['tags', true],
-    ['tags.1', false],
-    ['tags.0.name.first', false],
-    ['email', false],
-  ] as const)('a run on tags.0.name affects the field "%s": %s', ([fieldPath, expected]) => {
+    [ 'tags.0.name', true ],
+    [ 'tags.0', true ],
+    [ 'tags', true ],
+    [ 'tags.1', false ],
+    [ 'tags.0.name.first', false ],
+    [ 'email', false ],
+  ] as const)('a run on tags.0.name affects the field "%s": %s', ([ fieldPath, expected ]) => {
     const run = getValidationScope('tags.0.name')
 
     expect(isFieldAffectedByScope(run, splitPath(fieldPath))).toBe(expected)

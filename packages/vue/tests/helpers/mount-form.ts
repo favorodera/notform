@@ -13,9 +13,7 @@ export function mountForm<TSchema extends FormSchema>(config: Partial<FormConfig
 
   const wrapper = mount({
     components: { ArrayField, Field, FieldError, Form },
-    setup: () => {
-      return { form }
-    },
+    setup: () => ({ form }),
     template,
   })
 

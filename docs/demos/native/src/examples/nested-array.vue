@@ -17,19 +17,14 @@ const schema = z.object({
 
 const form = useForm({
   initialValues: {
-    groups: [{ members: [{ email: '' }], name: '' }],
+    groups: [ { members: [ { email: '' } ], name: '' } ],
   },
   async onSubmit(data) {
     await new Promise((resolve) => {
       setTimeout(resolve, 800)
     })
 
-    const members = data.groups.reduce(
-      (total, group) => {
-        return total + group.members.length
-      },
-      0,
-    )
+    const members = data.groups.reduce((total, group) => total + group.members.length, 0)
 
     toast(`Saved ${data.groups.length} group(s) with ${members} member(s).`)
   },

@@ -53,9 +53,7 @@ export function createFieldState<TValue>(host: FieldHost, options: FieldOptions)
 
   /** Two-way link to the form's value at `path`. */
   const model = computed<TValue>({
-    get: () => {
-      return host.getValue(path.value) as TValue
-    },
+    get: () => host.getValue(path.value) as TValue,
     set: (value) => {
       if (!isDisposed) {
         host.setValue(path.value, value)
@@ -63,25 +61,15 @@ export function createFieldState<TValue>(host: FieldHost, options: FieldOptions)
     },
   })
 
-  const isDirty = computed(() => {
-    return !dequal(model.value, host.getInitialValue(path.value))
-  })
+  const isDirty = computed(() => !dequal(model.value, host.getInitialValue(path.value)))
 
-  const isTouched = computed(() => {
-    return host.isFieldTouched(id)
-  })
+  const isTouched = computed(() => host.isFieldTouched(id))
 
-  const errors = computed(() => {
-    return host.getFieldErrors(path.value)
-  })
+  const errors = computed(() => host.getFieldErrors(path.value))
 
-  const isValid = computed(() => {
-    return errors.value.length === 0
-  })
+  const isValid = computed(() => errors.value.length === 0)
 
-  const isValidating = computed(() => {
-    return host.isFieldValidating(path.value)
-  })
+  const isValidating = computed(() => host.isFieldValidating(path.value))
 
   function validate(): Promise<ValidationResult<unknown>> {
     if (isDisposed) {
@@ -158,9 +146,7 @@ export function createFieldState<TValue>(host: FieldHost, options: FieldOptions)
 
   return {
     dispose,
-    isDisposed: (): boolean => {
-      return isDisposed
-    },
+    isDisposed: (): boolean => isDisposed,
     parts: {
       errors,
       events,

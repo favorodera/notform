@@ -11,15 +11,13 @@ const personSchema = object({
 const schema = object({ people: array(personSchema) })
 
 const initialPeople = [
-  { name: 'Ada', tags: ['red'] },
-  { name: 'Bea', tags: ['green'] },
-  { name: 'Cal', tags: ['blue'] },
+  { name: 'Ada', tags: [ 'red' ] },
+  { name: 'Bea', tags: [ 'green' ] },
+  { name: 'Cal', tags: [ 'blue' ] },
 ]
 
 function names(form: UseFormInstance<typeof schema>): string[] {
-  return form.values.people.map((person) => {
-    return person.name
-  })
+  return form.values.people.map((person) => person.name)
 }
 
 describe('form.arrayField', () => {
@@ -27,67 +25,55 @@ describe('form.arrayField', () => {
     const form = createForm({ initialValues: { people: initialPeople }, schema })
     const people = form.arrayField('people')
     const secondId = people.items[1]?.id
-    const inserted = { name: 'Dee', tags: ['yellow'] }
+    const inserted = { name: 'Dee', tags: [ 'yellow' ] }
 
-    form.setError({ message: 'First error', path: ['people', 0, 'name'] })
-    form.setError({ message: 'Second error', path: ['people', 1, 'name'] })
+    form.setError({ message: 'First error', path: [ 'people', 0, 'name' ] })
+    form.setError({ message: 'Second error', path: [ 'people', 1, 'name' ] })
     people.insert(1, inserted)
 
-    expect(form.values.people.map((person) => {
-      return person.name
-    })).toStrictEqual(['Ada', 'Dee', 'Bea', 'Cal'])
+    expect(form.values.people.map((person) => person.name)).toStrictEqual([ 'Ada', 'Dee', 'Bea', 'Cal' ])
     expect(form.values.people[1]).not.toBe(inserted)
     expect(people.items[2]?.id).toBe(secondId)
-    expect(form.getFieldErrors('people.2.name')).toStrictEqual([{ message: 'Second error', path: ['people', 2, 'name'] }])
+    expect(form.getFieldErrors('people.2.name')).toStrictEqual([ { message: 'Second error', path: [ 'people', 2, 'name' ] } ])
 
     inserted.name = 'Changed outside the form'
     inserted.tags.push('external')
 
     expect(form.values.people[1]?.name).toBe('Dee')
-    expect(form.values.people[1]?.tags).toStrictEqual(['yellow'])
+    expect(form.values.people[1]?.tags).toStrictEqual([ 'yellow' ])
 
     people.remove(0)
 
-    expect(form.values.people.map((person) => {
-      return person.name
-    })).toStrictEqual(['Dee', 'Bea', 'Cal'])
+    expect(form.values.people.map((person) => person.name)).toStrictEqual([ 'Dee', 'Bea', 'Cal' ])
     expect(form.getFieldErrors('people.0.name')).toHaveLength(0)
-    expect(form.getFieldErrors('people.1.name')).toStrictEqual([{ message: 'Second error', path: ['people', 1, 'name'] }])
+    expect(form.getFieldErrors('people.1.name')).toStrictEqual([ { message: 'Second error', path: [ 'people', 1, 'name' ] } ])
 
     people.prepend({ name: 'Eve', tags: [] })
     people.append({ name: 'Fox', tags: [] })
 
-    expect(form.values.people.map((person) => {
-      return person.name
-    })).toStrictEqual(['Eve', 'Dee', 'Bea', 'Cal', 'Fox'])
+    expect(form.values.people.map((person) => person.name)).toStrictEqual([ 'Eve', 'Dee', 'Bea', 'Cal', 'Fox' ])
   })
 
   it('keeps item identities and errors with their items during move and swap', () => {
     const form = createForm({ initialValues: { people: initialPeople }, schema })
     const people = form.arrayField('people')
-    const initialIds = people.items.map((item) => {
-      return item.id
-    })
+    const initialIds = people.items.map((item) => item.id)
 
-    form.setError({ message: 'Ada error', path: ['people', 0, 'name'] })
-    form.setError({ message: 'Cal error', path: ['people', 2, 'name'] })
+    form.setError({ message: 'Ada error', path: [ 'people', 0, 'name' ] })
+    form.setError({ message: 'Cal error', path: [ 'people', 2, 'name' ] })
 
     people.move(0, 2)
 
-    expect(people.items.map((item) => {
-      return item.id
-    })).toStrictEqual([initialIds[1], initialIds[2], initialIds[0]])
+    expect(people.items.map((item) => item.id)).toStrictEqual([ initialIds[1], initialIds[2], initialIds[0] ])
     expect(people.items[2]?.path).toBe('people.2')
-    expect(form.getFieldErrors('people.2.name')).toStrictEqual([{ message: 'Ada error', path: ['people', 2, 'name'] }])
-    expect(form.getFieldErrors('people.1.name')).toStrictEqual([{ message: 'Cal error', path: ['people', 1, 'name'] }])
+    expect(form.getFieldErrors('people.2.name')).toStrictEqual([ { message: 'Ada error', path: [ 'people', 2, 'name' ] } ])
+    expect(form.getFieldErrors('people.1.name')).toStrictEqual([ { message: 'Cal error', path: [ 'people', 1, 'name' ] } ])
 
     people.swap(0, 2)
 
-    expect(people.items.map((item) => {
-      return item.id
-    })).toStrictEqual([initialIds[0], initialIds[2], initialIds[1]])
-    expect(form.getFieldErrors('people.0.name')).toStrictEqual([{ message: 'Ada error', path: ['people', 0, 'name'] }])
-    expect(form.getFieldErrors('people.1.name')).toStrictEqual([{ message: 'Cal error', path: ['people', 1, 'name'] }])
+    expect(people.items.map((item) => item.id)).toStrictEqual([ initialIds[0], initialIds[2], initialIds[1] ])
+    expect(form.getFieldErrors('people.0.name')).toStrictEqual([ { message: 'Ada error', path: [ 'people', 0, 'name' ] } ])
+    expect(form.getFieldErrors('people.1.name')).toStrictEqual([ { message: 'Cal error', path: [ 'people', 1, 'name' ] } ])
   })
 
   it('keeps an updated item identity and drops its old errors', () => {
@@ -95,10 +81,10 @@ describe('form.arrayField', () => {
     const people = form.arrayField('people', { validateOn: { blur: false } })
     const firstItemId = people.items[0]?.id
     const firstItem = people.items[0]
-    const replacement = { name: 'Dee', tags: ['yellow'] }
+    const replacement = { name: 'Dee', tags: [ 'yellow' ] }
 
     firstItem?.events.onBlur()
-    form.setError({ message: 'Old item error', path: ['people', 0, 'name'] })
+    form.setError({ message: 'Old item error', path: [ 'people', 0, 'name' ] })
     people.update(0, replacement)
 
     expect(people.items[0]?.id).toBe(firstItemId)
@@ -106,7 +92,7 @@ describe('form.arrayField', () => {
     expect(form.values.people[0]).not.toBe(replacement)
     expect(form.getFieldErrors('people.0.name')).toHaveLength(0)
 
-    people.update(-1, { name: 'Ada', tags: ['red'] })
+    people.update(-1, { name: 'Ada', tags: [ 'red' ] })
 
     expect(form.values.people[0]?.name).toBe('Dee')
   })
@@ -118,10 +104,10 @@ describe('form.arrayField', () => {
     const invalidResult = await people.validate()
 
     expect(invalidResult.issues).toHaveLength(1)
-    expect(people.errors).toStrictEqual([{ message: 'Must have at least 1 item', path: ['people'] }])
+    expect(people.errors).toStrictEqual([ { message: 'Must have at least 1 item', path: [ 'people' ] } ])
     expect(people.isValid).toBe(false)
 
-    people.append({ name: 'Ada', tags: ['red'] })
+    people.append({ name: 'Ada', tags: [ 'red' ] })
     const validResult = await people.validate()
 
     expect(validResult.issues).toBeUndefined()
@@ -132,9 +118,7 @@ describe('form.arrayField', () => {
   it('renews item identities on reset and makes removed item handles inert', () => {
     const form = createForm({ initialValues: { people: initialPeople }, schema })
     const people = form.arrayField('people')
-    const initialIds = people.items.map((item) => {
-      return item.id
-    })
+    const initialIds = people.items.map((item) => item.id)
     const removedItem = people.items[0]
 
     expect(removedItem).toBeDefined()
@@ -142,18 +126,12 @@ describe('form.arrayField', () => {
     people.remove(0)
     removedItem.model = { name: 'Stale write', tags: [] }
 
-    expect(form.values.people.map((person) => {
-      return person.name
-    })).toStrictEqual(['Bea', 'Cal'])
+    expect(form.values.people.map((person) => person.name)).toStrictEqual([ 'Bea', 'Cal' ])
 
     form.reset()
 
-    expect(people.items.map((item) => {
-      return item.id
-    })).toHaveLength(initialIds.length)
-    expect(people.items.every((item) => {
-      return !initialIds.includes(item.id)
-    })).toBe(true)
+    expect(people.items.map((item) => item.id)).toHaveLength(initialIds.length)
+    expect(people.items.every((item) => !initialIds.includes(item.id))).toBe(true)
   })
 
   it('keeps nested fields attached to their item after a move', () => {
@@ -191,7 +169,7 @@ describe('form.arrayField', () => {
     people.swap(0, 7)
     people.update(3, extra)
 
-    expect(names(form)).toStrictEqual(['Ada', 'Bea', 'Cal'])
+    expect(names(form)).toStrictEqual([ 'Ada', 'Bea', 'Cal' ])
   })
 
   it('clamps the insert index into the array', () => {
@@ -202,7 +180,7 @@ describe('form.arrayField', () => {
     people.insert(99, { name: 'Last', tags: [] })
     people.insert(NaN, { name: 'Nan', tags: [] })
 
-    expect(names(form)).toStrictEqual(['Nan', 'First', 'Ada', 'Bea', 'Cal', 'Last'])
+    expect(names(form)).toStrictEqual([ 'Nan', 'First', 'Ada', 'Bea', 'Cal', 'Last' ])
   })
 
   it('creates the array when the value is missing', () => {
@@ -213,30 +191,24 @@ describe('form.arrayField', () => {
 
     people.append({ name: 'Ada', tags: [] })
 
-    expect(names(form)).toStrictEqual(['Ada'])
+    expect(names(form)).toStrictEqual([ 'Ada' ])
     expect(people.items).toHaveLength(1)
   })
 
   it('reconciles item ids when the array is changed behind its back', () => {
     const form = createForm({ initialValues: { people: initialPeople }, schema })
     const people = form.arrayField('people')
-    const initialIds = people.items.map((item) => {
-      return item.id
-    })
+    const initialIds = people.items.map((item) => item.id)
 
     form.values.people.push({ name: 'Dee', tags: [] })
 
     expect(people.items).toHaveLength(4)
-    expect(people.items.slice(0, 3).map((item) => {
-      return item.id
-    })).toStrictEqual(initialIds)
+    expect(people.items.slice(0, 3).map((item) => item.id)).toStrictEqual(initialIds)
 
     form.values.people.pop()
     form.values.people.pop()
 
-    expect(people.items.map((item) => {
-      return item.id
-    })).toStrictEqual(initialIds.slice(0, 2))
+    expect(people.items.map((item) => item.id)).toStrictEqual(initialIds.slice(0, 2))
   })
 
   it('creates nested array fields that follow their item', () => {
@@ -248,7 +220,7 @@ describe('form.arrayField', () => {
 
     tags?.append('blue')
 
-    expect(form.values.people[0]?.tags).toStrictEqual(['red', 'blue'])
+    expect(form.values.people[0]?.tags).toStrictEqual([ 'red', 'blue' ])
 
     people.move(0, 2)
 
@@ -256,7 +228,7 @@ describe('form.arrayField', () => {
 
     tags?.append('green')
 
-    expect(form.values.people[2]?.tags).toStrictEqual(['red', 'blue', 'green'])
+    expect(form.values.people[2]?.tags).toStrictEqual([ 'red', 'blue', 'green' ])
   })
 
   it('returns the same array field for the same path', () => {

@@ -29,7 +29,7 @@ export default defineHandler(async (event) => {
     })
   }
 
-  const surround = await queryCollectionItemSurroundings(event, collection, path, { fields: ['description'] })
+  const surround = await queryCollectionItemSurroundings(event, collection, path, { fields: [ 'description' ] })
 
   return { page, surround }
 })

@@ -17,8 +17,6 @@ export default defineCachedEventHandler(async () => {
 
   return stars
 }, {
-  getKey: () => {
-    return 'github-stars'
-  },
+  getKey: () => 'github-stars',
   maxAge: 60 * 60 * 24, // One day
 })

@@ -12,8 +12,8 @@ describe('createForm', () => {
   it('replaces only errors at the validated field path', async () => {
     const form = createForm({
       initialErrors: [
-        { message: 'Old name error', path: ['name'] },
-        { message: 'Email error', path: ['email'] },
+        { message: 'Old name error', path: [ 'name' ] },
+        { message: 'Email error', path: [ 'email' ] },
       ],
       initialValues: { email: 'jane@example.com', name: 'Jane' },
       schema,
@@ -22,22 +22,22 @@ describe('createForm', () => {
     const validResult = await form.validateField('name')
 
     expect(validResult).toStrictEqual({ value: 'Jane' })
-    expect(form.errors).toStrictEqual([{ message: 'Email error', path: ['email'] }])
+    expect(form.errors).toStrictEqual([ { message: 'Email error', path: [ 'email' ] } ])
 
     form.setValue('name', 'J')
     const invalidResult = await form.validateField('name')
 
-    expect(invalidResult.issues).toStrictEqual([{ message: 'Must be at least 2 characters', path: ['name'] }])
+    expect(invalidResult.issues).toStrictEqual([ { message: 'Must be at least 2 characters', path: [ 'name' ] } ])
     expect(form.errors).toStrictEqual([
-      { message: 'Email error', path: ['email'] },
-      { message: 'Must be at least 2 characters', path: ['name'] },
+      { message: 'Email error', path: [ 'email' ] },
+      { message: 'Must be at least 2 characters', path: [ 'name' ] },
     ])
   })
 
   it('does not apply an older same-field validation after a newer run starts', async () => {
     const firstGate = Promise.withResolvers<void>()
     const secondGate = Promise.withResolvers<void>()
-    const gates = [firstGate, secondGate]
+    const gates = [ firstGate, secondGate ]
     let callCount = 0
     const raceSchema = object({ name: string(2) })
 
@@ -52,7 +52,7 @@ describe('createForm', () => {
       await gate.promise
 
       return call === 0
-        ? { issues: [{ message: 'Stale error', path: ['name'] }] }
+        ? { issues: [ { message: 'Stale error', path: [ 'name' ] } ] }
         : { value: value as { name: string } }
     })
 
@@ -89,7 +89,7 @@ describe('createForm', () => {
     vi.spyOn(raceSchema['~standard'], 'validate').mockImplementation(async (value) => {
       if (callCount++ === 0) {
         await firstGate.promise
-        return { issues: [{ message: 'Stale error', path: ['name'] }] }
+        return { issues: [ { message: 'Stale error', path: [ 'name' ] } ] }
       }
 
       return { value: value as { name: string } }
@@ -133,10 +133,10 @@ describe('createForm', () => {
   })
 
   it('resets to the latest baseline and clears transient state', async () => {
-    const initialError = { message: 'Server error', path: ['name'] }
-    const nextError = { message: 'Updated server error', path: ['name'] }
+    const initialError = { message: 'Server error', path: [ 'name' ] }
+    const nextError = { message: 'Updated server error', path: [ 'name' ] }
     const form = createForm({
-      initialErrors: [initialError],
+      initialErrors: [ initialError ],
       initialValues: { email: 'jane@example.com', name: 'Jane' },
       schema,
     })
@@ -145,10 +145,10 @@ describe('createForm', () => {
     await flushPromises()
     await form.submit()
     form.setValue('name', 'Changed')
-    form.reset({ email: 'new@example.com', name: 'New name' }, [nextError])
+    form.reset({ email: 'new@example.com', name: 'New name' }, [ nextError ])
 
     expect(form.values).toStrictEqual({ email: 'new@example.com', name: 'New name' })
-    expect(form.errors).toStrictEqual([nextError])
+    expect(form.errors).toStrictEqual([ nextError ])
     expect(form.isTouched).toBe(false)
     expect(form.isSubmitted).toBe(false)
 
@@ -156,7 +156,7 @@ describe('createForm', () => {
     form.reset()
 
     expect(form.values).toStrictEqual({ email: 'new@example.com', name: 'New name' })
-    expect(form.errors).toStrictEqual([nextError])
+    expect(form.errors).toStrictEqual([ nextError ])
     expect(form.isDirty).toBe(false)
   })
 
@@ -166,7 +166,7 @@ describe('createForm', () => {
 
     vi.spyOn(resetSchema['~standard'], 'validate').mockImplementation(async () => {
       await gate.promise
-      return { issues: [{ message: 'Stale error', path: ['name'] }] }
+      return { issues: [ { message: 'Stale error', path: [ 'name' ] } ] }
     })
 
     const form = createForm({ initialValues: { name: 'Jane' }, schema: resetSchema })

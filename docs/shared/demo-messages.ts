@@ -13,9 +13,9 @@ export type DemoToDocsMessage = DemoToDocsMessagePayload & {
 }
 
 /** Events a demo iframe sends to the docs site. */
-export type DemoToDocsMessagePayload
-  = | { height: number, type: 'height' }
-    | { type: 'ready' }
+export type DemoToDocsMessagePayload =
+  | { height: number, type: 'height' }
+  | { type: 'ready' }
 
 /** Theme update sent from the docs site to a demo iframe. */
 export type DocsToDemoMessage = {

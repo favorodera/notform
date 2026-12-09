@@ -17,9 +17,7 @@ import type { ContentCollectionName } from '#shared/content-collections'
  */
 export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentCollectionName | undefined>, requiresImmediate = true) {
   return useAsyncData<ContentNavigationItem[]>(
-    () => {
-      return `${toValue(collection) ?? 'none'}-navigation`
-    },
+    () => `${toValue(collection) ?? 'none'}-navigation`,
     async () => {
       const resolvedCollection = toValue(collection)
 
@@ -35,9 +33,7 @@ export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentColl
       },
       immediate: requiresImmediate,
       watch: [
-        () => {
-          return toValue(collection)
-        },
+        () => toValue(collection),
       ],
     },
   )

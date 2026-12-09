@@ -9,8 +9,8 @@ const countries = [
   { code: 'ke', name: 'Kenya' },
 ]
 
-const interests = ['design', 'code', 'writing']
-const plans = ['free', 'pro']
+const interests = [ 'design', 'code', 'writing' ]
+const plans = [ 'free', 'pro' ]
 
 const form = useForm({
   initialValues: {
@@ -32,16 +32,14 @@ const form = useForm({
     toast(JSON.stringify({ ...data, avatar: data.avatar.name }, undefined, 2), 6000)
   },
   schema: z.object({
-    acceptTerms: z.boolean().refine((value) => {
-      return value === true
-    }, 'You must accept the terms.'),
+    acceptTerms: z.boolean().refine((value) => value === true, 'You must accept the terms.'),
     avatar: z.file('Choose an image.'),
     birthday: z.iso.date('Pick a valid ISO date.'),
     country: z.string().min(1, 'Choose a country.'),
     interests: z.array(z.string()).min(1, 'Pick at least one.'),
     message: z.string().min(10, 'Write at least 10 characters.'),
     name: z.string().min(1, 'Enter your name.'),
-    plan: z.enum(['free', 'pro'], 'Choose a plan.'),
+    plan: z.enum([ 'free', 'pro' ], 'Choose a plan.'),
     quantity: z.number('Enter a number.').min(1, 'Order at least one.'),
   }),
 })
