@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineOrganization } from 'nuxt-schema-org/schema'
-import { inlineDemos } from './scripts/inline-demos'
+import { inlineDemos, logInlineDemosSummary } from './scripts/inline-demos'
 import { legacyRedirects } from './shared/redirects'
 import { siteConfig } from './shared/site'
 
@@ -56,6 +56,7 @@ export default defineNuxtConfig({
       // eslint-disable-next-line require-atomic-updates
       context.markdown = inlinedDemos
     },
+    'close': logInlineDemosSummary,
   },
   icon: {
     componentName: 'NuxtIcon',

@@ -15,7 +15,6 @@
     "@nuxt/ui": "catalog:",
     "notform": "workspace:*",
     "vue": "catalog:",
-    "vue-router": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

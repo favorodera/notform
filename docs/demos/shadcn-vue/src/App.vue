@@ -57,7 +57,6 @@ import {
 import { Toaster } from '@/components/ui/sonner'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
-import { cn } from '@/lib/utils'
 
 /*
  * Locale handed to reka-ui's ConfigProvider. It drives the calendar's week start and any date
@@ -109,7 +108,7 @@ const form = useForm({
     emails: [ { address: '' }, { address: '' } ],
     fullName: '',
     language: '',
-    notificationChannels: [] as string[],
+    notificationChannels: [],
     photo: undefined,
     plan: '',
     twoFactor: false,
@@ -514,9 +513,8 @@ watch(
                     variant="outline"
                     :disabled="form.isSubmitting"
                     :aria-invalid="!field.isValid"
-                    :class="cn(`
-                      justify-start text-start font-normal inline-full
-                    `, !field.model && `text-muted-foreground`)"
+                    class="justify-start text-start font-normal inline-full"
+                    :class="{'text-muted-foreground': !field.model}"
                     @blur="field.events.onBlur"
                   >
                     <CalendarIcon class="me-2 block-4 inline-4" />

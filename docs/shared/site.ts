@@ -108,8 +108,7 @@ const navigation: readonly SiteLink[] = [
 /**
  * Descriptions for top-level docs sections, keyed by route path.
  * @remarks
- * Titles and first pages come from content navigation; sections without a
- * description omit it.
+ * Titles and first pages come from content navigation; sections without a description omit it.
  */
 const docsSectionDescriptions: Readonly<Record<string, string>> = {
   '/docs/ai': 'Give AI coding assistants accurate NotForm knowledge with llms.txt and an agent skill.',
