@@ -10,14 +10,13 @@
     "baseUrl": ".",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "paths": { "@/*": ["./src/*"] },
     "types": ["vite/client"],
     "strict": true,
     "skipLibCheck": true
   },
   "include": [
-    "src/**/*.ts",
-    "src/**/*.vue",
+    "src/main.ts",
+    "src/App.vue",
     "auto-imports.d.ts", 
     "components.d.ts"
   ]

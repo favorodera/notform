@@ -48,7 +48,7 @@ Sections are `getting-started`, `guides`, `recipes`, `integrations`, `api`, `mig
 
 For a task that touches several rows, read each row's pages. For example, "a registration form with a repeatable phone list and API errors" needs the quickstart, array fields, and server errors.
 
-Every library page under `integrations` has the same outline: Setup, Bindings, Showing errors, three examples (text, textarea and select; checkbox, radio group and switch; array field), Notes. Each control is assigned one of three patterns defined in `integrations/overview`: native events, value events, or manual. Use that pattern, not a guess.
+Every library page under `integrations` has setup guidance, error-display guidance, and one comprehensive demo combining common input types. Each control is assigned one of three patterns defined in `integrations/overview`: native events, value events, or manual. Use that pattern, not a guess.
 
 ## Rules that are easy to break
 

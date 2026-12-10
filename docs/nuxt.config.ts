@@ -1,12 +1,13 @@
 import tailwindcss from '@tailwindcss/vite'
 import { defineOrganization } from 'nuxt-schema-org/schema'
+import { inlineDemos, logInlineDemosSummary } from './scripts/inline-demos'
 import { legacyRedirects } from './shared/redirects'
 import { siteConfig } from './shared/site'
 
 export default defineNuxtConfig({
   aiReady: {
     agentSkills: {
-      dir: '.agents/skills',
+      dir: '../.agents/skills',
     },
   },
   app: {
@@ -47,6 +48,15 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [ { global: true, name: 'Outfit', weights: [ 300, 400, 500, 600, 700 ] } ],
+  },
+  hooks: {
+    'ai-ready:page:markdown': async (context) => {
+      const inlinedDemos = await inlineDemos(context.markdown, context.route)
+
+      // eslint-disable-next-line require-atomic-updates
+      context.markdown = inlinedDemos
+    },
+    'close': logInlineDemosSummary,
   },
   icon: {
     componentName: 'NuxtIcon',
@@ -116,6 +126,11 @@ export default defineNuxtConfig({
       sameAs: [ siteConfig.github.url, siteConfig.npm.vue, siteConfig.npm.nuxt ],
       url: siteConfig.url,
     }),
+  },
+  typescript: {
+    nodeTsConfig: {
+      include: [ './scripts' ],
+    },
   },
   // Nuxt Site Config options; values come from `siteConfig`.
   site: {

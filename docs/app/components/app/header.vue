@@ -23,7 +23,7 @@ const githubStars = useFetch('/api/github/stars', {
   key: 'github:stars',
   lazy: true, // don't block navigation
   transform: (stars: number) => {
-    const numberFormatter = new Intl.NumberFormat('en', {
+    const numberFormatter = new Intl.NumberFormat(siteConfig.locale, {
       maximumFractionDigits: 1,
       notation: 'compact',
     })

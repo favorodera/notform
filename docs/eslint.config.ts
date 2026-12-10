@@ -27,10 +27,18 @@ const config = defineConfig({
 })
 
 export default withNuxt(config)
-  .append({
-    files: [ 'demos/**/*' ],
-    rules: {
-      'tailwind/no-unknown-classes': 'off',
-      'unicorn/max-nested-calls': 'off',
+  .append(
+    {
+      files: [ 'demos/**/*' ],
+      rules: {
+        'tailwind/no-unknown-classes': 'off',
+        'unicorn/max-nested-calls': 'off',
+      },
     },
-  })
+    {
+      files: [ 'scripts/*' ],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+  )
