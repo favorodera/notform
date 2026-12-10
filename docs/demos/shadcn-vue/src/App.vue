@@ -514,7 +514,7 @@ watch(
                     :disabled="form.isSubmitting"
                     :aria-invalid="!field.isValid"
                     class="justify-start text-start font-normal inline-full"
-                    :class="{'text-muted-foreground': !field.model}"
+                    :class="{ 'text-muted-foreground': !field.model }"
                     @blur="field.events.onBlur"
                   >
                     <CalendarIcon class="me-2 block-4 inline-4" />
