@@ -58,16 +58,8 @@ import { Toaster } from '@/components/ui/sonner'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 
-/*
- * Locale handed to reka-ui's ConfigProvider. It drives the calendar's week start and any date
- * formatting. 'en-GB' gives DD/MM/YYYY and Monday-first weeks.
- */
 const dateLocale = 'en-GB'
 
-/*
- * Local "right now", used for the initial values and to block past dates.
- * Using the browser's time zone (not UTC) keeps "today" correct late at night.
- */
 const timeZone = getLocalTimeZone()
 const currentDate = today(timeZone)
 const currentDateTime = now(timeZone)

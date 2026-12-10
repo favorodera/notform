@@ -19,10 +19,6 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
   return errors?.[0]?.message
 }
 
-/*
- * Local "right now", used for the initial values and to block past dates.
- * Using the browser's time zone (not UTC) keeps "today" correct late at night.
- */
 const timeZone = getLocalTimeZone()
 const currentDate = today(timeZone)
 const currentDateTime = now(timeZone)
