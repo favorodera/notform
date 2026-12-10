@@ -14,10 +14,11 @@ const props = withDefaults(defineProps<{
   /** Minimum iframe height in pixels, for pop-ups. */
   minHeight?: number | string
 
-  /** Example filename without its extension. */
-  name: string
+  /** Optional example filename without its extension. Omit for a single-entry demo. */
+  name?: string
 }>(), {
   minHeight: 0,
+  name: undefined,
 })
 
 const colorMode = useColorMode()
@@ -25,14 +26,22 @@ const colorMode = useColorMode()
 const theme = computed(() => (colorMode.value === 'dark' ? 'dark' : 'light'))
 
 // Load source only for demos rendered on this page.
-const sources = import.meta.glob<string>('../../../demos/*/src/examples/*.vue', {
-  import: 'default',
-  query: '?raw',
-})
+const sources = {
+  ...import.meta.glob<string>('../../../demos/*/src/App.vue', {
+    import: 'default',
+    query: '?raw',
+  }),
+  ...import.meta.glob<string>('../../../demos/*/src/examples/*.vue', {
+    import: 'default',
+    query: '?raw',
+  }),
+}
 
-const sourcePath = computed(() => `../../../demos/${props.library}/src/examples/${props.name}.vue`)
+const sourcePath = computed(() => (props.name
+  ? `../../../demos/${props.library}/src/examples/${props.name}.vue`
+  : `../../../demos/${props.library}/src/App.vue`))
 
-const key = computed(() => `demo-source:${props.library}:${props.name}`)
+const key = computed(() => `demo-source:${props.library}:${props.name ?? 'entry'}`)
 
 const { data: markdown } = await useAsyncData(key, async () => {
   const loadSource = sources[sourcePath.value]
@@ -55,7 +64,7 @@ const reportedHeight = ref(0)
 const height = computed(() => Math.max(Number(props.minHeight) || 0, reportedHeight.value || 320))
 
 onMounted(() => {
-  src.value = `/demos/${props.library}/index.html?theme=${theme.value}#${props.name}`
+  src.value = `/demos/${props.library}/index.html?theme=${theme.value}${props.name ? `#${props.name}` : ''}`
 })
 
 /** Syncs the iframe theme with the docs site. */
@@ -109,7 +118,7 @@ useEventListener('message', (event: MessageEvent) => {
       v-if="src"
       ref="frameRef"
       :src="src"
-      :title="`Live demo: ${name}`"
+      :title="`Live demo: ${name ?? library}`"
       class="block border-0 bg-default inline-full"
       loading="lazy"
       :style="{ height: `${height}px` }"
@@ -136,7 +145,7 @@ useEventListener('message', (event: MessageEvent) => {
     v-else
     icon="tabler:file-x"
     title="Demo not found"
-    :description="`docs/demos/${library}/src/examples/${name}.vue`"
+    :description="sourcePath.replace('../../../', 'docs/')"
     variant="outline"
     class="inline-full"
     size="sm"

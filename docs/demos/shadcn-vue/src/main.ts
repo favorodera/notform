@@ -5,5 +5,4 @@ import 'vue-sonner/style.css'
 
 void mountDemo({
   App,
-  examples: import.meta.glob('./examples/*.vue'),
 })

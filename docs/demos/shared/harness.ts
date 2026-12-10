@@ -14,11 +14,11 @@ import './base.css'
  */
 
 export type MountDemoOptions = {
-  /** Root component that renders the example inside library providers. */
+  /** Root component that renders an example or the demo itself. */
   App: Component
 
-  /** Example modules from `import.meta.glob('./examples/*.vue')`. */
-  examples: Record<string, () => Promise<unknown>>
+  /** Optional named examples from `import.meta.glob('./examples/*.vue')`. */
+  examples?: Record<string, () => Promise<unknown>>
 
   /** Installs the library's plugins. */
   install?: (app: App) => void
@@ -28,8 +28,8 @@ export type MountDemoOptions = {
 }
 
 /**
- * Mounts the example named in the URL hash.
- * @param options Root component, examples, and optional hooks.
+ * Mounts the example named in the URL hash, or App directly without examples.
+ * @param options Root component, optional examples, and optional hooks.
  */
 export async function mountDemo(options: MountDemoOptions): Promise<void> {
   const root = document.querySelector<HTMLElement>('#app')
@@ -39,24 +39,29 @@ export async function mountDemo(options: MountDemoOptions): Promise<void> {
   }
 
   const name = decodeURIComponent(location.hash.slice(1))
-  const entry = Object.entries(options.examples).find(([ path ]) => path.endsWith(`/${name}.vue`))
-
   applyTheme(new URLSearchParams(location.search).get('theme') === 'dark' ? 'dark' : 'light', options)
 
-  if (!entry) {
-    root.textContent = `No example named "${name}".`
-    return
-  }
+  let app: App
+  if (options.examples) {
+    const entry = Object.entries(options.examples).find(([ path ]) => path.endsWith(`/${name}.vue`))
 
-  let module: { default: Component }
-  try {
-    module = await entry[1]() as { default: Component }
-  } catch {
-    root.textContent = `Failed to load example "${name}".`
-    return
-  }
+    if (!entry) {
+      root.textContent = `No example named "${name}".`
+      return
+    }
 
-  const app = createApp(options.App, { example: module.default })
+    let module: { default: Component }
+    try {
+      module = await entry[1]() as { default: Component }
+    } catch {
+      root.textContent = `Failed to load example "${name}".`
+      return
+    }
+
+    app = createApp(options.App, { example: module.default })
+  } else {
+    app = createApp(options.App)
+  }
 
   options.install?.(app)
   app.mount(root)

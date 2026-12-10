@@ -9,7 +9,6 @@ const router = createRouter({ history: createMemoryHistory(), routes: [] })
 
 void mountDemo({
   App,
-  examples: import.meta.glob('./examples/*.vue'),
   install(app) {
     app.use(router)
     app.use(ui)

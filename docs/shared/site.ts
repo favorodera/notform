@@ -179,7 +179,7 @@ export const siteConfig = {
   links,
 
   /** Language of the site, used for `<html lang>` and the default locale. */
-  locale: 'en',
+  locale: 'en-GB',
 
   /** Product name. */
   name,

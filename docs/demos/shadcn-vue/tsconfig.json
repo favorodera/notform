@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
     "target": "ESNext",
-    "ignoreDeprecations": "6.0",
     "lib": [
       "ESNext",
       "DOM",
       "DOM.Iterable"
     ],
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "module": "ESNext",
     "moduleResolution": "Bundler",
