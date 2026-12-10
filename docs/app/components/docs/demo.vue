@@ -4,7 +4,8 @@ import {
   DOCS_MESSAGE_SOURCE,
   type DocsToDemoMessage,
   isDemoToDocsMessage,
-} from '../../../shared/demo-messages'
+} from '#shared/demo-messages'
+import { getDemoSourcePath } from '#shared/demo-source'
 
 /** Renders a demo iframe beside its source. */
 const props = withDefaults(defineProps<{
@@ -37,9 +38,7 @@ const sources = {
   }),
 }
 
-const sourcePath = computed(() => (props.name
-  ? `../../../demos/${props.library}/src/examples/${props.name}.vue`
-  : `../../../demos/${props.library}/src/App.vue`))
+const sourcePath = computed(() => `../../../demos/${getDemoSourcePath(props.library, props.name)}`)
 
 const key = computed(() => `demo-source:${props.library}:${props.name ?? 'entry'}`)
 

@@ -206,12 +206,16 @@ watch(
               <Attachment
                 orientation="vertical"
                 :state="field.isValid ? 'done' : 'error'"
-                class="w-min! hover:border-primary border-dashed"
+                class="
+                  border-dashed inline-min!
+
+                  hover:border-primary
+                "
                 @click="photoInputRef?.click()"
               >
                 <AttachmentMedia
                   :variant="photoPreviewUrl ? 'image' : undefined"
-                  class="w-16! h-16!"
+                  class="block-16! inline-16!"
                 >
                   <img
                     v-if="photoPreviewUrl"
@@ -462,7 +466,7 @@ watch(
                 <SelectTrigger
                   :id="field.path"
                   :aria-invalid="!field.isValid"
-                  class="w-full"
+                  class="inline-full"
                   :disabled="form.isSubmitting"
                   @blur="field.events.onBlur"
                 >
@@ -510,7 +514,9 @@ watch(
                     variant="outline"
                     :disabled="form.isSubmitting"
                     :aria-invalid="!field.isValid"
-                    :class="cn('justify-start text-start font-normal inline-full', !field.model && 'text-muted-foreground')"
+                    :class="cn(`
+                      justify-start text-start font-normal inline-full
+                    `, !field.model && `text-muted-foreground`)"
                     @blur="field.events.onBlur"
                   >
                     <CalendarIcon class="me-2 block-4 inline-4" />
@@ -739,7 +745,11 @@ watch(
 
           <Field
             orientation="horizontal"
-            class="justify-between *:flex-1"
+            class="
+              justify-between
+
+              *:flex-1
+            "
           >
             <Button
               type="reset"

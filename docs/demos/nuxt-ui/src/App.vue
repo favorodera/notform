@@ -181,9 +181,9 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
                 :error="getFirstErrorMessage(field.errors)"
               >
                 <UInput
-                :id="field.path"
-                :name="field.path"
+                  :id="field.path"
                   v-model="field.model"
+                  :name="field.path"
                   autocomplete="email"
                   class="inline-full"
                   :placeholder="item.index === 0 ? 'you@example.com' : 'backup@example.com'"
