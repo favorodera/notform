@@ -11,7 +11,7 @@ import { getDemoSourcePath } from '../shared/demo-source'
  * Read-only: it only reads files inside `demos/`.
  */
 
-const LOG_PREFIX = '[docs:inline-demos]'
+const LOG_PREFIX = '[scripts:inline-demos]'
 
 // <root>/scripts/inline-demos.ts -> <root>/demos
 const demosDir = fileURLToPath(new URL('../demos', import.meta.url))
