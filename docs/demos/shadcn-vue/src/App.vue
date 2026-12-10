@@ -229,6 +229,7 @@ watch(
               <input
                 :id="field.path"
                 ref="photoInputRef"
+                :key="form.resetCount"
                 :aria-invalid="!field.isValid"
                 :disabled="form.isSubmitting"
                 type="file"
