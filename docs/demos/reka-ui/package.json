@@ -1,0 +1,27 @@
+{
+  "name": "@demo/reka-ui",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0 <27.0.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "catalog:",
+    "@internationalized/date": "catalog:",
+    "notform": "workspace:*",
+    "reka-ui": "catalog:",
+    "vue": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

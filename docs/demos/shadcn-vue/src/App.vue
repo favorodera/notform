@@ -176,7 +176,7 @@ watch(
       <Form
         :form="form"
         novalidate
-        class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
+        class="mx-auto p-4 inline-full max-inline-md"
       >
         <FieldGroup>
           <NotField
