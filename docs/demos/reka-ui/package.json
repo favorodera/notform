@@ -7,11 +7,12 @@
   },
   "scripts": {
     "build": "vite build",
-    "dev": "vite build --watch"
+    "dev": "vite"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "catalog:",
     "@internationalized/date": "catalog:",
+    "@lucide/vue": "catalog:",
     "notform": "workspace:*",
     "reka-ui": "catalog:",
     "vue": "catalog:",

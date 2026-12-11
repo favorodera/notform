@@ -228,8 +228,8 @@ watch(
                 class="sr-only"
                 @blur="field.events.onBlur"
                 @change="(event) => {
-                  photoField.model = (event.target as HTMLInputElement).files?.[0] as File
-                  photoField.events.onChange()
+                  field.model = (event.target as HTMLInputElement).files?.[0] as File
+                  field.events.onChange()
                 }"
               >
 
