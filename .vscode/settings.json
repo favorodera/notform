@@ -23,12 +23,23 @@
   "tailwindCSS.validate": true,
   "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
   "tailwindCSS.lint.cssConflict": "ignore",
-  "tailwindCSS.experimental.configFile": "apps/docs/app/assets/css/index.css",
+  "tailwindCSS.experimental.configFile": {
+    "docs/app/assets/css/index.css": "docs/app/**",
+    "docs/demos/native/src/style.css": "docs/demos/native/src/**",
+    "docs/demos/nuxt-ui/src/style.css": "docs/demos/nuxt-ui/src/**",
+    "docs/demos/shadcn-vue/src/style.css": "docs/demos/shadcn-vue/src/**",
+    "docs/demos/reka-ui/src/style.css": "docs/demos/reka-ui/src/**"
+  },
   "tailwindCSS.classAttributes": [
     "class",
     "ui"
   ],
-  "tailwindCSS.classFunctions": ["defineAppConfig"],
+  "tailwindCSS.classFunctions": [
+    "defineAppConfig",
+    "tv",
+    "clsx",
+    "cn"
+  ],
 
   // Vue language support
   "vue.format.script.initialIndent": true,
