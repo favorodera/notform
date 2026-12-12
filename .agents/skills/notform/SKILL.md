@@ -68,7 +68,7 @@ The pages explain each of these. Check them before you finish.
 - A group of focusable parts (checkbox group, radio group, segmented date field) reports blur once, on `focusout`, after focus has left the group. `@blur` on the group's root never fires.
 - A file input uses the manual pattern, and a native one is keyed by `form.resetCount` so a reset clears it.
 - Libraries that export `Field` or `FieldError` collide with NotForm's. Rename on import, or use `notform.aliases` in Nuxt.
-- Controls without a visible label, such as array items, need an `aria-label`. Buttons inside `Form` need `type="button"`.
+- Controls without a visible label, such as array items, need an `aria-label`. Buttons inside `Form` submit by default so give non-submit/reset buttons `type="button"` so they don't submit the form. Give submit buttons `type="submit"` and reset buttons `type="reset"`
 - Import only from the public package exports for the current stack. Do not use internal modules.
 - In Nuxt, import types from `@notform/nuxt`; the module re-exports the public `notform` types.
 
