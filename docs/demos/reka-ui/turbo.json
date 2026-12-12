@@ -8,7 +8,7 @@
         "../../demos/shared/**",
         "../../shared/demo-messages.ts"
       ],
-      "outputs": ["../../public/demos/shadcn-vue/**"]
+      "outputs": ["../../public/demos/reka-ui/**"]
     }
   }
 }
