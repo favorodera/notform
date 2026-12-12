@@ -58,6 +58,24 @@ import { Toaster } from '@/components/ui/sonner'
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 
+/*
+ * `focusout` bubbles, `blur` doesn't. RadioGroup and a set of checkboxes are
+ * several focusable parts, so they report blur once, when focus has left the
+ * whole group.
+ */
+function onGroupBlur(event: FocusEvent, onBlur: () => void) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+    onBlur()
+  }
+}
+
+// Rebuilds the array when one checkbox in the set is toggled.
+function toggleValue(value: string, isChecked: boolean, values: string[] = []) {
+  return isChecked
+    ? [ ...values, value ]
+    : values.filter((item) => item !== value)
+}
+
 const dateLocale = 'en-GB'
 
 const timeZone = getLocalTimeZone()
@@ -81,14 +99,34 @@ const languages = [
 ]
 
 const plans = [
-  { description: 'Free for personal projects and light usage.', label: 'Starter', value: 'starter' },
-  { description: 'Higher limits, priority support and team sharing.', label: 'Pro', value: 'pro' },
+  {
+    description: 'Free for personal projects and light usage.',
+    label: 'Starter',
+    value: 'starter',
+  },
+  {
+    description: 'Higher limits, priority support and team sharing.',
+    label: 'Pro',
+    value: 'pro',
+  },
 ]
 
 const notificationChannels = [
-  { description: 'Weekly summaries and account alerts.', label: 'Email', value: 'email' },
-  { description: 'Instant updates on your phone or browser.', label: 'Push notifications', value: 'push' },
-  { description: 'Security alerts and urgent notices only.', label: 'SMS', value: 'sms' },
+  {
+    description: 'Weekly summaries and account alerts.',
+    label: 'Email',
+    value: 'email',
+  },
+  {
+    description: 'Instant updates on your phone or browser.',
+    label: 'Push notifications',
+    value: 'push',
+  },
+  {
+    description: 'Security alerts and urgent notices only.',
+    label: 'SMS',
+    value: 'sms',
+  },
 ]
 
 const form = useForm({
@@ -194,6 +232,10 @@ watch(
                 </FieldDescription>
               </FieldContent>
 
+              <!--
+                Mouse users click the preview. Keyboard users tab to the
+                visually hidden input right after it, which lights the preview up.
+              -->
               <Attachment
                 orientation="vertical"
                 :state="field.isValid ? 'done' : 'error'"
@@ -201,6 +243,9 @@ watch(
                   border-dashed inline-min!
 
                   hover:border-primary
+
+                  has-[+input:focus-visible]:border-ring has-[+input:focus-visible]:ring-3
+                  has-[+input:focus-visible]:ring-ring/50
                 "
                 @click="photoInputRef?.click()"
               >
@@ -218,10 +263,12 @@ watch(
                 </AttachmentMedia>
               </Attachment>
 
+              <!-- `accept` narrows the picker. The schema still decides what is valid. -->
               <input
                 :id="field.path"
                 ref="photoInputRef"
                 :key="form.resetCount"
+                accept="image/jpeg,image/png,image/webp"
                 :aria-invalid="!field.isValid"
                 :disabled="form.isSubmitting"
                 type="file"
@@ -233,10 +280,7 @@ watch(
                 }"
               >
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -259,10 +303,7 @@ watch(
                 placeholder="Alex Morgan"
               />
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -345,17 +386,11 @@ watch(
                       </InputGroupAddon>
                     </InputGroup>
 
-                    <FieldError
-                      v-if="!field.isValid"
-                      :errors="field.errors"
-                    />
+                    <FieldError :errors="field.errors" />
                   </Field>
                 </NotField>
 
-                <FieldError
-                  v-if="!arrayField.isValid"
-                  :errors="arrayField.errors"
-                />
+                <FieldError :errors="arrayField.errors" />
 
                 <Button
                   class="inline-full"
@@ -396,10 +431,7 @@ watch(
                 :rows="4"
               />
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -415,23 +447,23 @@ watch(
               <NumberField
                 :id="field.path"
                 v-model="field.model"
-                :aria-invalid="!field.isValid"
                 :disabled="form.isSubmitting"
                 @update:model-value="field.events.onChange"
               >
                 <NumberFieldContent>
                   <NumberFieldDecrement />
 
-                  <NumberFieldInput @blur="field.events.onBlur" />
+                  <!-- aria-invalid goes on the focusable input, not on the root div. -->
+                  <NumberFieldInput
+                    :aria-invalid="!field.isValid"
+                    @blur="field.events.onBlur"
+                  />
 
                   <NumberFieldIncrement />
                 </NumberFieldContent>
               </NumberField>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -476,10 +508,7 @@ watch(
                 </SelectContent>
               </Select>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -529,10 +558,7 @@ watch(
                 </PopoverContent>
               </Popover>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -560,10 +586,7 @@ watch(
                 type="time"
               />
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </Field>
           </NotField>
 
@@ -576,7 +599,10 @@ watch(
                 How should we notify you?
               </FieldLegend>
 
-              <FieldGroup class="gap-3">
+              <FieldGroup
+                class="gap-3"
+                @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
+              >
                 <Field
                   v-for="channel in notificationChannels"
                   :key="channel.value"
@@ -584,15 +610,11 @@ watch(
                 >
                   <Checkbox
                     :id="`${field.path}-${channel.value}`"
-                    :model-value="field.model.includes(channel.value)"
+                    :model-value="field.model?.includes(channel.value)"
                     :aria-invalid="!field.isValid"
                     :disabled="form.isSubmitting"
-                    @blur="field.events.onBlur"
                     @update:model-value="(checked) => {
-                      field.model = checked === true
-                        ? [...(field.model ?? []), channel.value]
-                        : (field.model ?? []).filter((value) => value !== channel.value)
-
+                      field.model = toggleValue(channel.value, checked === true, field.model)
                       field.events.onChange()
                     }"
                   />
@@ -609,10 +631,7 @@ watch(
                 </Field>
               </FieldGroup>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </FieldSet>
           </NotField>
 
@@ -629,8 +648,8 @@ watch(
                 v-model="field.model"
                 :aria-invalid="!field.isValid"
                 :disabled="form.isSubmitting"
-                @blur="field.events.onBlur"
                 @update:model-value="field.events.onChange"
+                @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
               >
                 <FieldLabel
                   v-for="plan in plans"
@@ -656,10 +675,7 @@ watch(
                 </FieldLabel>
               </RadioGroup>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </FieldSet>
           </NotField>
 
@@ -681,10 +697,7 @@ watch(
                   Adds a second step to protect your account.
                 </FieldDescription>
 
-                <FieldError
-                  v-if="!field.isValid"
-                  :errors="field.errors"
-                />
+                <FieldError :errors="field.errors" />
               </FieldContent>
 
               <Switch
@@ -727,10 +740,7 @@ watch(
                 </Field>
               </FieldGroup>
 
-              <FieldError
-                v-if="!field.isValid"
-                :errors="field.errors"
-              />
+              <FieldError :errors="field.errors" />
             </FieldSet>
           </NotField>
 
@@ -743,6 +753,7 @@ watch(
             "
           >
             <Button
+
               type="reset"
               variant="outline"
               :disabled="form.isSubmitting"

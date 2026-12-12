@@ -1,20 +1,101 @@
 <script setup lang="ts">
 import {
-  DateFormatter,
   getLocalTimeZone,
   now,
   parseDate,
+  parseTime,
   Time,
   today,
 } from '@internationalized/date'
-import { Form, useForm } from 'notform'
 import {
-  Toast,
-  ConfigProvider
-} from 'reka-ui/namespaced'
+  CalendarIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  MinusIcon,
+  PlusIcon,
+  UploadIcon,
+  XIcon,
+} from '@lucide/vue'
+import { ArrayField, Field, Form, useForm, type ValidationIssue } from 'notform'
+import {
+  AvatarFallback,
+  AvatarImage,
+  AvatarRoot,
+  CheckboxGroupRoot,
+  CheckboxIndicator,
+  CheckboxRoot,
+  ConfigProvider,
+  DatePickerCalendar,
+  DatePickerCell,
+  DatePickerCellTrigger,
+  DatePickerContent,
+  DatePickerField,
+  DatePickerGrid,
+  DatePickerGridBody,
+  DatePickerGridHead,
+  DatePickerGridRow,
+  DatePickerHeadCell,
+  DatePickerHeader,
+  DatePickerHeading,
+  DatePickerInput,
+  DatePickerNext,
+  DatePickerPrev,
+  DatePickerRoot,
+  DatePickerTrigger,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  FieldRoot,
+  NumberFieldDecrement,
+  NumberFieldIncrement,
+  NumberFieldInput,
+  NumberFieldRoot,
+  RadioGroupIndicator,
+  RadioGroupItem,
+  RadioGroupRoot,
+  SelectContent,
+  SelectIcon,
+  SelectItem,
+  SelectItemIndicator,
+  SelectItemText,
+  SelectPortal,
+  SelectRoot,
+  SelectTrigger,
+  SelectValue,
+  SelectViewport,
+  SwitchRoot,
+  SwitchThumb,
+  TimeFieldInput,
+  TimeFieldRoot,
+  ToastClose,
+  ToastDescription,
+  ToastProvider,
+  ToastRoot,
+  ToastTitle,
+  ToastViewport,
+} from 'reka-ui'
 
 import { ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { z } from 'zod'
+
+function getFirstErrorMessage(errors?: ValidationIssue[]) {
+  return errors?.[0]?.message
+}
+
+/*
+ * `focusout` bubbles, `blur` doesn't. A control made of several focusable
+ * parts (date segments plus a trigger, a group of checkboxes) reports blur
+ * once, when focus has left the whole group.
+ */
+function onGroupBlur(event: FocusEvent, onBlur: () => void) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+    onBlur()
+  }
+}
 
 const toastOpenModel = ref(false)
 
@@ -25,16 +106,6 @@ const dateLocale = 'en-GB'
 const timeZone = getLocalTimeZone()
 const currentDate = today(timeZone)
 const currentDateTime = now(timeZone)
-
-const dateFormatter = new DateFormatter(dateLocale, {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-})
-
-function formatDate(value: string) {
-  return dateFormatter.format(parseDate(value).toDate(timeZone))
-}
 
 const languages = [
   { label: 'English', value: 'en' },
@@ -134,13 +205,721 @@ watch(
 
 <template>
   <ConfigProvider :locale="dateLocale">
-    <Toast.Provider>
+    <ToastProvider>
       <div class="block-full inline-full">
         <Form
           :form="form"
           novalidate
-          class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
+          class="stack"
         >
+          <Field
+            v-slot="{ field }"
+            :field="photoField"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel>
+                Profile photo
+              </FieldLabel>
+
+              <FieldDescription class="description">
+                Shown on your public profile. JPEG, PNG or WebP, up to 2 MB.
+              </FieldDescription>
+
+              <!--
+                Mouse users click the preview. Keyboard users tab to the
+                visually hidden input right after it, which lights the preview up.
+              -->
+              <AvatarRoot
+                class="avatar"
+                @click="photoInputRef?.$el.click()"
+              >
+                <AvatarImage
+                  :src="photoPreviewUrl ?? ''"
+                  alt="Preview of the selected profile photo"
+                  class="avatar-image"
+                />
+
+                <AvatarFallback>
+                  <UploadIcon />
+                </AvatarFallback>
+              </AvatarRoot>
+
+              <FieldControl
+                ref="photoInputRef"
+                :key="form.resetCount"
+                type="file"
+                class="sr-only"
+                :disabled="form.isSubmitting"
+                @blur="field.events.onBlur"
+                @change="(event: Event) => {
+                  field.model = (event.target as HTMLInputElement).files?.[0] as File
+                  field.events.onChange()
+                }"
+              />
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('fullName')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel>
+                Full name
+              </FieldLabel>
+
+              <FieldControl
+                v-model="field.model"
+                class="control"
+                autocomplete="name"
+                placeholder="Alex Morgan"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onInput"
+                @blur="field.events.onBlur"
+              />
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <ArrayField
+            v-slot="{ arrayField }"
+            :array-field="form.arrayField('emails')"
+          >
+            <fieldset class="field">
+              <legend>
+                Email addresses
+              </legend>
+
+              <p class="description">
+                The first address is your primary email. Add a backup for account recovery.
+              </p>
+
+              <div class="group">
+                <Field
+                  v-for="item in arrayField.items"
+                  :key="item.id"
+                  v-slot="{ field }"
+                  :field="item.field('address')"
+                >
+                  <FieldRoot
+                    class="field"
+                    :name="field.path"
+                    :invalid="!field.isValid"
+                    :dirty="field.isDirty"
+                    :touched="field.isTouched"
+                  >
+                    <FieldLabel class="sr-only">
+                      Email address {{ item.index + 1 }}
+                    </FieldLabel>
+
+                    <div class="control control-flush">
+                      <FieldControl
+                        v-model="field.model"
+                        class="control-input"
+                        autocomplete="email"
+                        type="email"
+                        :placeholder="item.index === 0 ? 'you@example.com' : 'backup@example.com'"
+                        :disabled="form.isSubmitting"
+                        @update:model-value="field.events.onInput"
+                        @blur="field.events.onBlur"
+                      />
+
+                      <template v-if="arrayField.items.length > 1">
+                        <button
+                          type="button"
+                          class="icon-button"
+                          aria-label="Move up"
+                          :disabled="item.index === 0 || form.isSubmitting"
+                          @click="arrayField.move(item.index, item.index - 1)"
+                        >
+                          <ChevronUpIcon />
+                        </button>
+
+                        <button
+                          type="button"
+                          class="icon-button"
+                          aria-label="Move down"
+                          :disabled="item.index === arrayField.items.length - 1 || form.isSubmitting"
+                          @click="arrayField.move(item.index, item.index + 1)"
+                        >
+                          <ChevronDownIcon />
+                        </button>
+
+                        <button
+                          type="button"
+                          class="icon-button"
+                          aria-label="Remove"
+                          :disabled="form.isSubmitting"
+                          @click="arrayField.remove(item.index)"
+                        >
+                          <XIcon />
+                        </button>
+                      </template>
+                    </div>
+
+                    <FieldError class="error">
+                      {{ getFirstErrorMessage(field.errors) }}
+                    </FieldError>
+                  </FieldRoot>
+                </Field>
+
+                <p
+                  v-if="!arrayField.isValid"
+                  class="error"
+                >
+                  {{ getFirstErrorMessage(arrayField.errors) }}
+                </p>
+
+                <button
+                  type="button"
+                  class="button"
+                  :disabled="arrayField.items.length >= 5 || form.isSubmitting"
+                  @click="arrayField.append({ address: '' })"
+                >
+                  Add another email
+                </button>
+              </div>
+            </fieldset>
+          </ArrayField>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('bio')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <div class="field-header">
+                <FieldLabel>
+                  Bio
+                </FieldLabel>
+
+                <span class="description">
+                  {{ field.model?.length ?? 0 }}/160
+                </span>
+              </div>
+
+              <FieldControl
+                v-model="field.model"
+                as="textarea"
+                class="control control-textarea"
+                placeholder="Frontend engineer who loves building fast, accessible web apps. Open to freelance and contract work."
+                :rows="4"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onInput"
+                @blur="field.events.onBlur"
+              />
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('yearsOfExperience')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel :for="field.path">
+                Years of experience
+              </FieldLabel>
+
+              <NumberFieldRoot
+                :id="field.path"
+                v-model="field.model"
+                class="control control-flush"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onChange"
+              >
+                <NumberFieldDecrement class="icon-button">
+                  <MinusIcon />
+                </NumberFieldDecrement>
+
+                <NumberFieldInput
+                  class="control-input control-input-centered"
+                  :aria-invalid="!field.isValid"
+                  @blur="field.events.onBlur"
+                />
+
+                <NumberFieldIncrement class="icon-button">
+                  <PlusIcon />
+                </NumberFieldIncrement>
+              </NumberFieldRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('language')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel
+                as="div"
+                :native-label="false"
+              >
+                Preferred language
+              </FieldLabel>
+
+              <FieldDescription class="description">
+                Used for the app, emails and support.
+              </FieldDescription>
+
+              <SelectRoot
+                v-model="field.model"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onChange"
+              >
+                <SelectTrigger
+                  class="control trigger"
+                  @blur="field.events.onBlur"
+                >
+                  <SelectValue placeholder="Select a language" />
+
+                  <SelectIcon>
+                    <ChevronDownIcon />
+                  </SelectIcon>
+                </SelectTrigger>
+
+                <SelectPortal>
+                  <SelectContent
+                    class="popover"
+                    position="popper"
+                    :side-offset="4"
+                  >
+                    <SelectViewport class="viewport">
+                      <SelectItem
+                        v-for="language in languages"
+                        :key="language.value"
+                        :value="language.value"
+                        class="option"
+                      >
+                        <SelectItemText>
+                          {{ language.label }}
+                        </SelectItemText>
+
+                        <SelectItemIndicator>
+                          <CheckIcon />
+                        </SelectItemIndicator>
+                      </SelectItem>
+                    </SelectViewport>
+                  </SelectContent>
+                </SelectPortal>
+              </SelectRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('availableFrom')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel
+                as="div"
+                :native-label="false"
+              >
+                Available from
+              </FieldLabel>
+
+              <FieldDescription class="description">
+                The earliest date you can start a new project.
+              </FieldDescription>
+
+              <DatePickerRoot
+                close-on-select
+                :model-value="field.model ? parseDate(field.model) : undefined"
+                :min-value="currentDate"
+                :disabled="form.isSubmitting"
+                @update:model-value="(date) => {
+                  field.model = date?.toString() ?? ''
+                  field.events.onChange()
+                }"
+              >
+                <DatePickerField
+                  v-slot="{ segments }"
+                  class="control"
+                  @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
+                >
+                  <template
+                    v-for="item in segments"
+                    :key="item.part"
+                  >
+                    <DatePickerInput
+                      :part="item.part"
+                      class="segment"
+                    >
+                      {{ item.value }}
+                    </DatePickerInput>
+                  </template>
+
+                  <DatePickerTrigger
+                    class="icon-button ms-auto"
+                    aria-label="Pick a start date"
+                  >
+                    <CalendarIcon />
+                  </DatePickerTrigger>
+                </DatePickerField>
+
+                <DatePickerContent
+                  class="popover calendar"
+                  :side-offset="4"
+                >
+                  <DatePickerCalendar v-slot="{ weekDays, grid }">
+                    <DatePickerHeader class="calendar-header">
+                      <DatePickerPrev class="icon-button">
+                        <ChevronLeftIcon />
+                      </DatePickerPrev>
+
+                      <DatePickerHeading class="calendar-heading" />
+
+                      <DatePickerNext class="icon-button">
+                        <ChevronRightIcon />
+                      </DatePickerNext>
+                    </DatePickerHeader>
+
+                    <DatePickerGrid
+                      v-for="month in grid"
+                      :key="month.value.toString()"
+                      class="calendar-grid"
+                    >
+                      <DatePickerGridHead>
+                        <DatePickerGridRow>
+                          <DatePickerHeadCell
+                            v-for="day in weekDays"
+                            :key="day"
+                            class="calendar-head-cell"
+                          >
+                            {{ day }}
+                          </DatePickerHeadCell>
+                        </DatePickerGridRow>
+                      </DatePickerGridHead>
+
+                      <DatePickerGridBody>
+                        <DatePickerGridRow
+                          v-for="(weekDates, index) in month.rows"
+                          :key="`week-${index}`"
+                        >
+                          <DatePickerCell
+                            v-for="weekDate in weekDates"
+                            :key="weekDate.toString()"
+                            :date="weekDate"
+                          >
+                            <DatePickerCellTrigger
+                              :day="weekDate"
+                              :month="month.value"
+                              class="calendar-day"
+                            />
+                          </DatePickerCell>
+                        </DatePickerGridRow>
+                      </DatePickerGridBody>
+                    </DatePickerGrid>
+                  </DatePickerCalendar>
+                </DatePickerContent>
+              </DatePickerRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('digestTime')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <FieldLabel
+                as="div"
+                :native-label="false"
+              >
+                Daily digest time
+              </FieldLabel>
+
+              <FieldDescription class="description">
+                We’ll send your daily activity summary at this time.
+              </FieldDescription>
+
+              <TimeFieldRoot
+                v-slot="{ segments }"
+                class="control"
+                aria-label="Daily digest time"
+                granularity="minute"
+                :model-value="field.model ? parseTime(field.model) : undefined"
+                :disabled="form.isSubmitting"
+                @update:model-value="(time) => {
+                  field.model = time?.toString() ?? ''
+                  field.events.onChange()
+                }"
+                @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
+              >
+                <template
+                  v-for="item in segments"
+                  :key="item.part"
+                >
+                  <TimeFieldInput
+                    :part="item.part"
+                    class="segment"
+                  >
+                    {{ item.value }}
+                  </TimeFieldInput>
+                </template>
+              </TimeFieldRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('notificationChannels')"
+          >
+            <FieldRoot
+              as="fieldset"
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <legend>
+                How should we notify you?
+              </legend>
+
+              <CheckboxGroupRoot
+                v-model="field.model"
+                class="group"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onChange"
+                @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
+              >
+                <div
+                  v-for="channel in notificationChannels"
+                  :key="channel.value"
+                  class="choice"
+                >
+                  <CheckboxRoot
+                    :id="`${field.path}-${channel.value}`"
+                    :value="channel.value"
+                    class="checkbox"
+                  >
+                    <CheckboxIndicator class="checkbox-indicator">
+                      <CheckIcon />
+                    </CheckboxIndicator>
+                  </CheckboxRoot>
+
+                  <div class="choice-content">
+                    <label :for="`${field.path}-${channel.value}`">
+                      {{ channel.label }}
+                    </label>
+
+                    <p class="description">
+                      {{ channel.description }}
+                    </p>
+                  </div>
+                </div>
+              </CheckboxGroupRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('plan')"
+          >
+            <FieldRoot
+              as="fieldset"
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <legend>
+                Choose your plan
+              </legend>
+
+              <RadioGroupRoot
+                v-model="field.model"
+                class="group"
+                :disabled="form.isSubmitting"
+                @update:model-value="field.events.onChange"
+              >
+                <label
+                  v-for="plan in plans"
+                  :key="plan.value"
+                  class="card"
+                  :for="`${field.path}-${plan.value}`"
+                >
+                  <span class="choice-content">
+                    <span class="card-title">
+                      {{ plan.label }}
+                    </span>
+
+                    <span class="description">
+                      {{ plan.description }}
+                    </span>
+                  </span>
+
+                  <RadioGroupItem
+                    :id="`${field.path}-${plan.value}`"
+                    :value="plan.value"
+                    class="radio"
+                    @blur="field.events.onBlur"
+                  >
+                    <RadioGroupIndicator class="radio-indicator" />
+                  </RadioGroupItem>
+                </label>
+              </RadioGroupRoot>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('twoFactor')"
+          >
+            <FieldRoot
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <div class="field-header">
+                <div class="choice-content">
+                  <FieldLabel :for="field.path">
+                    Two-factor authentication
+                  </FieldLabel>
+
+                  <FieldDescription class="description">
+                    Require a verification code when signing in.
+                    Adds a second step to protect your account.
+                  </FieldDescription>
+                </div>
+
+                <SwitchRoot
+                  :id="field.path"
+                  v-model="field.model"
+                  class="switch"
+                  :aria-invalid="!field.isValid"
+                  :disabled="form.isSubmitting"
+                  @update:model-value="field.events.onChange"
+                  @blur="field.events.onBlur"
+                >
+                  <SwitchThumb class="switch-thumb" />
+                </SwitchRoot>
+              </div>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
+          <Field
+            v-slot="{ field }"
+            :field="form.field('acceptedTerms')"
+          >
+            <FieldRoot
+              as="fieldset"
+              class="field"
+              :name="field.path"
+              :invalid="!field.isValid"
+              :dirty="field.isDirty"
+              :touched="field.isTouched"
+            >
+              <legend>
+                Terms and privacy
+              </legend>
+
+              <div class="choice">
+                <!-- Checkbox joins the Field by itself: id, label and error are wired for you. -->
+                <CheckboxRoot
+                  v-model="field.model"
+                  class="checkbox"
+                  :disabled="form.isSubmitting"
+                  @update:model-value="field.events.onChange"
+                  @blur="field.events.onBlur"
+                >
+                  <CheckboxIndicator class="checkbox-indicator">
+                    <CheckIcon />
+                  </CheckboxIndicator>
+                </CheckboxRoot>
+
+                <FieldLabel class="choice-label">
+                  I agree to the Terms of Service and Privacy Policy
+                </FieldLabel>
+              </div>
+
+              <FieldError class="error">
+                {{ getFirstErrorMessage(field.errors) }}
+              </FieldError>
+            </FieldRoot>
+          </Field>
+
           <div class="actions">
             <button
               type="reset"
@@ -160,20 +939,28 @@ watch(
           </div>
         </Form>
 
-        <Toast.Root
+        <ToastRoot
           v-model:open="toastOpenModel"
+          class="toast"
         >
-          <Toast.Title>
+          <ToastTitle class="toast-title">
             Profile created
-          </Toast.Title>
+          </ToastTitle>
 
-          <Toast.Description>
-            <pre>
-          {{ JSON.stringify(submittedDataHolder, undefined, 2) }}
-        </pre>
-          </Toast.Description>
-        </Toast.Root>
+          <ToastDescription>
+            <pre>{{ JSON.stringify(submittedDataHolder, undefined, 2) }}</pre>
+          </ToastDescription>
+
+          <ToastClose
+            class="icon-button toast-close"
+            aria-label="Dismiss"
+          >
+            <XIcon />
+          </ToastClose>
+        </ToastRoot>
+
+        <ToastViewport class="toast-viewport" />
       </div>
-    </Toast.Provider>
+    </ToastProvider>
   </ConfigProvider>
 </template>

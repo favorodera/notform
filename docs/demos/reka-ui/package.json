@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite build --watch"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "catalog:",

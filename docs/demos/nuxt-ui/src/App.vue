@@ -19,6 +19,17 @@ function getFirstErrorMessage(errors?: ValidationIssue[]) {
   return errors?.[0]?.message
 }
 
+/*
+ * `focusout` bubbles, `blur` doesn't. UCheckboxGroup and URadioGroup emit no
+ * `blur` of their own, so they report it once, when focus has left the whole
+ * group. UInputDate and UInputTime already do this internally.
+ */
+function onGroupBlur(event: FocusEvent, onBlur: () => void) {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+    onBlur()
+  }
+}
+
 const timeZone = getLocalTimeZone()
 const currentDate = today(timeZone)
 const currentDateTime = now(timeZone)
@@ -30,14 +41,34 @@ const languages = [
 ]
 
 const plans = [
-  { description: 'Free for personal projects and light usage.', label: 'Starter', value: 'starter' },
-  { description: 'Higher limits, priority support and team sharing.', label: 'Pro', value: 'pro' },
+  {
+    description: 'Free for personal projects and light usage.',
+    label: 'Starter',
+    value: 'starter',
+  },
+  {
+    description: 'Higher limits, priority support and team sharing.',
+    label: 'Pro',
+    value: 'pro',
+  },
 ]
 
 const notificationChannels = [
-  { description: 'Weekly summaries and account alerts.', label: 'Email', value: 'email' },
-  { description: 'Instant updates on your phone or browser.', label: 'Push notifications', value: 'push' },
-  { description: 'Security alerts and urgent notices only.', label: 'SMS', value: 'sms' },
+  {
+    description: 'Weekly summaries and account alerts.',
+    label: 'Email',
+    value: 'email',
+  },
+  {
+    description: 'Instant updates on your phone or browser.',
+    label: 'Push notifications',
+    value: 'push',
+  },
+  {
+    description: 'Security alerts and urgent notices only.',
+    label: 'SMS',
+    value: 'sms',
+  },
 ]
 
 const form = useForm({
@@ -128,8 +159,10 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
           description="Shown on your public profile. JPEG, PNG or WebP, up to 2 MB."
           :error="getFirstErrorMessage(field.errors)"
         >
+          <!-- `accept` narrows the picker. The schema still decides what is valid. -->
           <UFileUpload
             v-model="field.model"
+            accept="image/jpeg,image/png,image/webp"
             class="inline-min"
             :disabled="form.isSubmitting"
             @update:model-value="field.events.onChange"
@@ -176,10 +209,10 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
               <UFormField
                 :error="getFirstErrorMessage(field.errors)"
               >
+                <!-- No visible label here, so the input is named with aria-label. -->
                 <UInput
-                  :id="field.path"
                   v-model="field.model"
-                  :name="field.path"
+                  :aria-label="`Email address ${item.index + 1}`"
                   autocomplete="email"
                   class="inline-full"
                   :placeholder="item.index === 0 ? 'you@example.com' : 'backup@example.com'"
@@ -378,7 +411,7 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
             legend="How should we notify you?"
             :items="notificationChannels"
             @update:model-value="field.events.onChange"
-            @blur="field.events.onBlur"
+            @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
           />
         </UFormField>
       </Field>
@@ -396,7 +429,7 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
             :disabled="form.isSubmitting"
             variant="card"
             @update:model-value="field.events.onChange"
-            @blur="field.events.onBlur"
+            @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
           />
         </UFormField>
       </Field>
