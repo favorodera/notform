@@ -4,8 +4,9 @@ import withNuxt from './.nuxt/eslint.config.mjs'
 const config = defineConfig({
   codeInMarkdown: {
     overrides: {
-      'vue/no-mutating-props': 'off',
+      'css/no-invalid-properties': 'off',
       'vue/no-unused-properties': 'off',
+      'vue/no-unused-refs': 'off',
     },
   },
   // Built demo output, and the component sources the shadcn-vue CLI generates.
@@ -31,6 +32,7 @@ export default withNuxt(config)
     {
       files: [ 'demos/**/*' ],
       rules: {
+        'css/no-invalid-at-rules': 'off',
         'tailwind/no-unknown-classes': 'off',
         'unicorn/max-nested-calls': 'off',
       },

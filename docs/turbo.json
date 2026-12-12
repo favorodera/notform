@@ -5,7 +5,8 @@
       "with": [
         "@demo/native#dev",
         "@demo/nuxt-ui#dev",
-        "@demo/shadcn-vue#dev"
+        "@demo/shadcn-vue#dev",
+        "@demo/reka-ui#dev"
       ] 
     },
     "build": {
@@ -13,7 +14,8 @@
         "$TURBO_EXTENDS$",
         "@demo/native#build",
         "@demo/nuxt-ui#build",
-        "@demo/shadcn-vue#build"
+        "@demo/shadcn-vue#build",
+        "@demo/reka-ui#build"
       ] 
     } 
   } 

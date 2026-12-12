@@ -1,0 +1,535 @@
+@import '@fontsource-variable/outfit';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+}
+
+html.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.269 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+}
+
+@theme {
+  --radius-*: initial;
+  --font-sans: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-destructive: var(--destructive);
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    @apply ring-ring/50 ring-3 outline-hidden;
+  }
+}
+
+/*
+ * Reka UI ships no CSS. Every part below is styled through the class it is
+ * given in App.vue, or through the data attributes Reka UI renders on it:
+ * [data-state], [data-placeholder], [data-highlighted], [data-selected] ...
+ * Field parts also carry [data-invalid], [data-dirty] and [data-touched].
+ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground bg-transparent antialiased;
+  }
+
+  label,
+  legend {
+    @apply text-sm leading-none font-medium select-none;
+  }
+
+  legend {
+    @apply mbe-2 p-0;
+  }
+
+  fieldset {
+    @apply m-0 flex flex-col gap-2 border-0 p-0 min-inline-0;
+  }
+
+  svg {
+    @apply shrink-0;
+  }
+}
+
+@layer components {
+  /* Layout */
+
+  .stack {
+    @apply mx-auto grid grid-cols-1 gap-4 p-4 inline-full max-inline-md;
+  }
+
+  .field {
+    @apply flex flex-col gap-2;
+  }
+
+  .field-header {
+    @apply flex items-start justify-between gap-4;
+  }
+
+  .group {
+    @apply flex flex-col gap-3;
+  }
+
+  .actions {
+    @apply
+      flex justify-between gap-2
+
+      *:flex-1
+    ;
+  }
+
+  .description {
+    @apply text-muted-foreground text-sm/snug;
+  }
+
+  .error {
+    @apply text-destructive text-sm;
+  }
+
+  /*
+   * Field state. Field.Root renders [data-invalid] while NotForm reports an
+   * error, so one rule styles every control inside it.
+   */
+
+  .field[data-invalid] {
+    .control {
+      @apply border-destructive;
+
+      &:is(:focus-visible, :has(:focus-visible)) {
+        @apply ring-destructive/30;
+      }
+    }
+
+    .checkbox,
+    .radio,
+    .switch,
+    .avatar {
+      @apply border-destructive;
+    }
+  }
+
+  /* Bordered controls: text input, textarea, select trigger, date and time fields, number field */
+
+  .control {
+    @apply
+      border-input flex items-center border bg-transparent px-3 text-base
+      text-inherit transition-[color,box-shadow] block-9 inline-full
+    ;
+    @apply
+      placeholder:text-muted-foreground
+
+      selection:text-primary-foreground selection:bg-primary
+    ;
+    @apply
+      focus-ring
+
+      dark:bg-input/30
+
+      focus-visible:border-ring
+
+      has-focus-visible:border-ring has-focus-visible:ring-ring/50
+      has-focus-visible:ring-3
+    ;
+    @apply
+      disabled:cursor-not-allowed disabled:opacity-50
+
+      data-disabled:cursor-not-allowed data-disabled:opacity-50
+
+      md:text-sm
+
+      has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50
+    ;
+  }
+
+  .control-textarea {
+    @apply py-2 min-block-16;
+    block-size: auto;
+  }
+
+  /* Edge buttons and a borderless input live inside a flush control */
+
+  .control-flush {
+    @apply gap-0 p-0;
+
+    .icon-button {
+      @apply block-full inline-9;
+    }
+  }
+
+  .control-input {
+    @apply
+      flex-1 bg-transparent px-3 text-inherit outline-hidden block-full
+      min-inline-0
+
+      placeholder:text-muted-foreground
+    ;
+  }
+
+  .control-input-centered {
+    @apply text-center tabular-nums;
+  }
+
+  .trigger {
+    @apply
+      cursor-pointer justify-between gap-2 text-start
+
+      data-placeholder:text-muted-foreground
+    ;
+
+    svg {
+      @apply text-muted-foreground block-4 inline-4;
+    }
+  }
+
+  .segment {
+    @apply px-0.5 tabular-nums outline-hidden;
+
+    &[data-placeholder] {
+      @apply text-muted-foreground;
+    }
+
+    &:focus {
+      @apply text-primary-foreground bg-primary;
+    }
+
+    &[data-reka-date-field-segment='literal'] {
+      @apply text-muted-foreground px-0;
+    }
+  }
+
+  /* Buttons */
+
+  .button {
+    @apply
+      border-input inline-flex shrink-0 cursor-pointer items-center
+      justify-center gap-2 border bg-transparent px-4 text-sm font-medium
+      whitespace-nowrap text-inherit transition-colors block-9
+    ;
+    @apply
+      focus-ring
+
+      hover:bg-muted
+
+      disabled:pointer-events-none disabled:opacity-50
+    ;
+  }
+
+  .button-primary {
+    @apply
+      text-primary-foreground border-primary bg-primary
+
+      hover:bg-primary/90
+    ;
+  }
+
+  .icon-button {
+    @apply
+      text-muted-foreground inline-flex shrink-0 cursor-pointer items-center
+      justify-center bg-transparent transition-colors block-8 inline-8
+    ;
+    @apply
+      focus-ring
+
+      hover:text-foreground hover:bg-muted
+
+      disabled:pointer-events-none disabled:opacity-50
+
+      data-disabled:pointer-events-none data-disabled:opacity-50
+    ;
+
+    svg {
+      @apply block-4 inline-4;
+    }
+  }
+
+  /* Photo picker */
+
+  .avatar {
+    @apply
+      border-input inline-grid shrink-0 cursor-pointer place-items-center
+      overflow-hidden border border-dashed transition-colors block-16 inline-16
+
+      hover:border-primary
+    ;
+
+    &:has(+ input:focus-visible) {
+      @apply border-ring ring-ring/50 ring-3;
+    }
+
+    svg {
+      @apply text-muted-foreground block-5 inline-5;
+    }
+  }
+
+  .avatar-image {
+    @apply object-cover block-full inline-full;
+  }
+
+  /* Checkbox, radio and switch */
+
+  .choice {
+    @apply flex items-start gap-3;
+
+    label {
+      @apply leading-4;
+    }
+  }
+
+  .choice-content {
+    @apply flex flex-1 flex-col gap-1.5 min-inline-0;
+  }
+
+  .checkbox {
+    @apply
+      border-input text-primary-foreground flex shrink-0 cursor-pointer
+      items-center justify-center border bg-transparent transition-colors
+      block-4 inline-4
+    ;
+    @apply
+      focus-ring
+
+      dark:bg-input/30
+
+      disabled:cursor-not-allowed disabled:opacity-50
+
+      data-[state=checked]:border-primary data-[state=checked]:bg-primary
+
+      data-[state=indeterminate]:border-primary
+      data-[state=indeterminate]:bg-primary
+    ;
+
+    svg {
+      @apply block-3 inline-3;
+    }
+  }
+
+  .checkbox-indicator {
+    @apply grid place-items-center;
+  }
+
+  .card {
+    @apply
+      border-input flex cursor-pointer items-start justify-between gap-3 border
+      p-3 leading-normal font-normal select-none
+    ;
+    @apply
+      has-disabled:cursor-not-allowed has-disabled:opacity-50
+
+      has-data-[state=checked]:border-primary
+      has-data-[state=checked]:bg-muted/50
+    ;
+  }
+
+  .card-title {
+    @apply text-sm leading-none font-medium;
+  }
+
+  .radio {
+    @apply
+      border-input flex shrink-0 cursor-pointer items-center justify-center
+      rounded-full border bg-transparent transition-colors block-4 inline-4
+    ;
+    @apply
+      focus-ring
+
+      dark:bg-input/30
+
+      disabled:cursor-not-allowed
+
+      data-[state=checked]:border-primary
+    ;
+  }
+
+  .radio-indicator {
+    @apply block rounded-full bg-primary block-2 inline-2;
+  }
+
+  .switch {
+    @apply
+      bg-input border-input flex shrink-0 cursor-pointer items-center border
+      p-px transition-colors block-5 inline-9
+    ;
+    @apply
+      focus-ring
+
+      disabled:cursor-not-allowed disabled:opacity-50
+
+      data-[state=checked]:border-primary data-[state=checked]:bg-primary
+    ;
+  }
+
+  .switch-thumb {
+    @apply
+      bg-background pointer-events-none block translate-x-0.5 block-3.5
+      inline-3.5
+    ;
+
+    &[data-state='checked'] {
+      @apply translate-x-4.5;
+    }
+  }
+
+  .choice-label {
+    @apply leading-4;
+  }
+
+  /* Floating panels: select list and date picker calendar */
+
+  .popover {
+    @apply
+      bg-popover text-popover-foreground z-50 overflow-hidden border shadow-md
+      outline-hidden
+    ;
+
+    /* eslint-disable css/no-invalid-properties */
+    &[role='listbox'] {
+      min-inline-size: var(--reka-select-trigger-width);
+      max-block-size: var(--reka-select-content-available-height);
+      /* eslint-enable css/no-invalid-properties */
+    }
+  }
+
+
+  .viewport {
+    @apply p-1;
+  }
+
+  .option {
+    @apply
+      relative flex cursor-default items-center justify-between gap-2 px-2
+      py-1.5 text-sm outline-hidden select-none
+    ;
+    @apply
+      data-highlighted:bg-accent data-highlighted:text-accent-foreground
+
+      data-disabled:pointer-events-none data-disabled:opacity-50
+    ;
+
+    svg {
+      @apply block-4 inline-4;
+    }
+  }
+
+  /* Calendar */
+
+  .calendar {
+    @apply p-3;
+  }
+
+  .calendar-header {
+    @apply mbe-2 flex items-center justify-between;
+  }
+
+  .calendar-heading {
+    @apply text-sm font-medium;
+  }
+
+  .calendar-grid {
+    @apply border-collapse select-none;
+  }
+
+  .calendar-head-cell {
+    @apply text-muted-foreground text-xs font-normal block-9 inline-9;
+  }
+
+  .calendar-day {
+    @apply
+      inline-flex cursor-pointer items-center justify-center text-sm
+      outline-hidden transition-colors block-9 inline-9
+    ;
+    @apply
+      data-outside-view:text-muted-foreground
+
+      data-selected:text-primary-foreground data-selected:bg-primary
+
+      data-selected:hover:bg-primary
+
+      data-today:border-border data-today:border
+
+      focus-visible:ring-ring/50 focus-visible:ring-3
+
+      hover:bg-muted
+
+      data-disabled:pointer-events-none data-disabled:opacity-40
+
+      data-unavailable:pointer-events-none data-unavailable:line-through
+      data-unavailable:opacity-40
+    ;
+  }
+
+  /* Toast */
+
+  .toast-viewport {
+    @apply
+      fixed inset-auto inset-s-1/2 inset-be-0 z-50 m-0 flex -translate-x-1/2
+      list-none flex-col gap-2 p-4 outline-hidden inline-full max-inline-md
+    ;
+  }
+
+  .toast {
+    @apply
+      bg-background text-foreground relative grid gap-2 border p-3 pe-10 text-sm
+      shadow-md
+    ;
+
+    pre {
+      @apply overflow-x-auto text-xs whitespace-pre-wrap;
+    }
+  }
+
+  .toast-title {
+    @apply font-medium;
+  }
+
+  .toast-close {
+    @apply absolute inset-e-1 inset-bs-1;
+  }
+}

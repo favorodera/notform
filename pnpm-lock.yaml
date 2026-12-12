@@ -453,6 +453,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
       nuxtseo-devtools-host:
         specifier: 'catalog:'
         version: 1.0.3(1aa9d54edba0e20501c3196ab79c08d2)
@@ -524,6 +527,46 @@ importers:
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(terser@5.51.4)(yaml@2.9.1)
+
+  docs/demos/reka-ui:
+    dependencies:
+      '@fontsource-variable/outfit':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@internationalized/date':
+        specifier: 'catalog:'
+        version: 3.12.4
+      '@lucide/vue':
+        specifier: 'catalog:'
+        version: 1.88.0(vue@3.5.47(typescript@6.0.3))
+      notform:
+        specifier: workspace:*
+        version: link:../../../packages/vue
+      reka-ui:
+        specifier: 'catalog:'
+        version: 2.12.0(vue@3.5.47(typescript@6.0.3))
+      vue:
+        specifier: 'catalog:'
+        version: 3.5.47(typescript@6.0.3)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: 'catalog:'
+        version: 4.3.5(vite@8.4.1)
+      '@vitejs/plugin-vue':
+        specifier: 'catalog:'
+        version: 6.0.11(vite@8.4.1)(vue@3.5.47(typescript@6.0.3))
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.8.3)(esbuild@0.28.2)(jiti@2.7.0)(stylus@0.57.0(supports-color@10.2.2))(terser@5.51.4)(yaml@2.9.1)
@@ -4972,6 +5015,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:

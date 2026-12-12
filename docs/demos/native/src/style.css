@@ -129,7 +129,7 @@ html.dark {
 
 @layer components {
   .stack {
-    @apply mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md;
+    @apply mx-auto grid grid-cols-1 gap-4 p-4 inline-full max-inline-md;
   }
 
   .field {
@@ -149,7 +149,11 @@ html.dark {
   }
 
   .actions {
-    @apply flex justify-end gap-2;
+    @apply
+      flex justify-between gap-2
+
+      *:flex-1
+    ;
   }
 
   .button {
