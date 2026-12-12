@@ -82,6 +82,28 @@ import {
 import { ref, shallowRef, useTemplateRef, watch } from 'vue'
 import { z } from 'zod'
 
+/*
+ * `NumberFieldRoot`, `SwitchRoot`, `TimeFieldRoot` and `RadioGroupRoot` don't
+ * join the surrounding `FieldRoot`, so they never see the ids of its
+ * `FieldDescription` and `FieldError`. Give those two an explicit id
+ * (`<path>-description`, `<path>-error`) and list them here. The error id is
+ * only listed while the error is on screen, because `FieldError` unmounts
+ * when the field is valid.
+ */
+function getDescribedBy(path: string, { hasDescription = false, isInvalid = false } = {}) {
+  const ids: string[] = []
+
+  if (hasDescription) {
+    ids.push(`${path}-description`)
+  }
+
+  if (isInvalid) {
+    ids.push(`${path}-error`)
+  }
+
+  return ids.length > 0 ? ids.join(' ') : undefined
+}
+
 function getFirstErrorMessage(errors?: ValidationIssue[]) {
   return errors?.[0]?.message
 }
@@ -304,12 +326,19 @@ watch(
             v-slot="{ arrayField }"
             :array-field="form.arrayField('emails')"
           >
-            <fieldset class="field">
+            <!-- An array has no FieldRoot, so the fieldset is linked to its description and error by hand. -->
+            <fieldset
+              class="field"
+              :aria-describedby="getDescribedBy(arrayField.path, { hasDescription: true, isInvalid: !arrayField.isValid })"
+            >
               <legend>
                 Email addresses
               </legend>
 
-              <p class="description">
+              <p
+                id="emails-description"
+                class="description"
+              >
                 The first address is your primary email. Add a backup for account recovery.
               </p>
 
@@ -384,6 +413,7 @@ watch(
 
                 <p
                   v-if="!arrayField.isValid"
+                  :id="`${arrayField.path}-error`"
                   class="error"
                 >
                   {{ getFirstErrorMessage(arrayField.errors) }}
@@ -468,6 +498,7 @@ watch(
                 <NumberFieldInput
                   class="control-input control-input-centered"
                   :aria-invalid="!field.isValid"
+                  :aria-describedby="getDescribedBy(field.path, { isInvalid: !field.isValid })"
                   @blur="field.events.onBlur"
                 />
 
@@ -476,7 +507,10 @@ watch(
                 </NumberFieldIncrement>
               </NumberFieldRoot>
 
-              <FieldError class="error">
+              <FieldError
+                :id="`${field.path}-error`"
+                class="error"
+              >
                 {{ getFirstErrorMessage(field.errors) }}
               </FieldError>
             </FieldRoot>
@@ -690,7 +724,10 @@ watch(
                 Daily digest time
               </FieldLabel>
 
-              <FieldDescription class="description">
+              <FieldDescription
+                :id="`${field.path}-description`"
+                class="description"
+              >
                 We’ll send your daily activity summary at this time.
               </FieldDescription>
 
@@ -699,6 +736,7 @@ watch(
                 class="control"
                 aria-label="Daily digest time"
                 granularity="minute"
+                :aria-describedby="getDescribedBy(field.path, { hasDescription: true, isInvalid: !field.isValid })"
                 :model-value="field.model ? parseTime(field.model) : undefined"
                 :disabled="form.isSubmitting"
                 @update:model-value="(time) => {
@@ -720,7 +758,10 @@ watch(
                 </template>
               </TimeFieldRoot>
 
-              <FieldError class="error">
+              <FieldError
+                :id="`${field.path}-error`"
+                class="error"
+              >
                 {{ getFirstErrorMessage(field.errors) }}
               </FieldError>
             </FieldRoot>
@@ -742,6 +783,10 @@ watch(
                 How should we notify you?
               </legend>
 
+              <!--
+                Each checkbox already gets the Field's error id and aria-invalid.
+                Its own hint text is added to that list by hand.
+              -->
               <CheckboxGroupRoot
                 v-model="field.model"
                 class="group"
@@ -757,6 +802,7 @@ watch(
                   <CheckboxRoot
                     :id="`${field.path}-${channel.value}`"
                     :value="channel.value"
+                    :aria-describedby="`${field.path}-${channel.value}-description`"
                     class="checkbox"
                   >
                     <CheckboxIndicator class="checkbox-indicator">
@@ -769,7 +815,10 @@ watch(
                       {{ channel.label }}
                     </label>
 
-                    <p class="description">
+                    <p
+                      :id="`${field.path}-${channel.value}-description`"
+                      class="description"
+                    >
                       {{ channel.description }}
                     </p>
                   </div>
@@ -801,6 +850,8 @@ watch(
               <RadioGroupRoot
                 v-model="field.model"
                 class="group"
+                :aria-describedby="getDescribedBy(field.path, { isInvalid: !field.isValid })"
+                :aria-invalid="!field.isValid"
                 :disabled="form.isSubmitting"
                 @update:model-value="field.events.onChange"
                 @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
@@ -831,7 +882,10 @@ watch(
                 </label>
               </RadioGroupRoot>
 
-              <FieldError class="error">
+              <FieldError
+                :id="`${field.path}-error`"
+                class="error"
+              >
                 {{ getFirstErrorMessage(field.errors) }}
               </FieldError>
             </FieldRoot>
@@ -854,7 +908,10 @@ watch(
                     Two-factor authentication
                   </FieldLabel>
 
-                  <FieldDescription class="description">
+                  <FieldDescription
+                    :id="`${field.path}-description`"
+                    class="description"
+                  >
                     Require a verification code when signing in.
                     Adds a second step to protect your account.
                   </FieldDescription>
@@ -864,6 +921,7 @@ watch(
                   :id="field.path"
                   v-model="field.model"
                   class="switch"
+                  :aria-describedby="getDescribedBy(field.path, { hasDescription: true, isInvalid: !field.isValid })"
                   :aria-invalid="!field.isValid"
                   :disabled="form.isSubmitting"
                   @update:model-value="field.events.onChange"
@@ -873,7 +931,10 @@ watch(
                 </SwitchRoot>
               </div>
 
-              <FieldError class="error">
+              <FieldError
+                :id="`${field.path}-error`"
+                class="error"
+              >
                 {{ getFirstErrorMessage(field.errors) }}
               </FieldError>
             </FieldRoot>
