@@ -148,7 +148,7 @@ const availableFromCalendarDate = computed<DateValue | null | undefined>({
     <Form
       :form="form"
       novalidate
-      class="mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md"
+      class="mx-auto grid grid-cols-1 gap-4 p-4 inline-full max-inline-md"
     >
       <Field
         v-slot="{ field }"

@@ -103,7 +103,7 @@ html.dark {
   /* Layout */
 
   .stack {
-    @apply mx-auto flex flex-col gap-4 p-4 inline-full max-inline-md;
+    @apply mx-auto grid grid-cols-1 gap-4 p-4 inline-full max-inline-md;
   }
 
   .field {
