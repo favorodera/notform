@@ -803,6 +803,7 @@ watch(
                 class="group"
                 :disabled="form.isSubmitting"
                 @update:model-value="field.events.onChange"
+                @focusout="(event: FocusEvent) => onGroupBlur(event, field.events.onBlur)"
               >
                 <label
                   v-for="plan in plans"
@@ -824,7 +825,6 @@ watch(
                     :id="`${field.path}-${plan.value}`"
                     :value="plan.value"
                     class="radio"
-                    @blur="field.events.onBlur"
                   >
                     <RadioGroupIndicator class="radio-indicator" />
                   </RadioGroupItem>
