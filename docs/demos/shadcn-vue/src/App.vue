@@ -244,8 +244,9 @@ watch(
 
                   hover:border-primary
 
-                  has-[+input:focus-visible]:border-ring has-[+input:focus-visible]:ring-3
+                  has-[+input:focus-visible]:border-ring
                   has-[+input:focus-visible]:ring-ring/50
+                  has-[+input:focus-visible]:ring-3
                 "
                 @click="photoInputRef?.click()"
               >

@@ -610,7 +610,7 @@ watch(
                 </DatePickerField>
 
                 <DatePickerContent
-                  class="popover calendar"
+                  class="calendar popover"
                   :side-offset="4"
                 >
                   <DatePickerCalendar v-slot="{ weekDays, grid }">

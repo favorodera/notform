@@ -91,7 +91,7 @@ html.dark {
   }
 
   fieldset {
-    @apply m-0 flex min-inline-0 flex-col gap-2 border-0 p-0;
+    @apply m-0 flex flex-col gap-2 border-0 p-0 min-inline-0;
   }
 
   svg {
@@ -119,11 +119,15 @@ html.dark {
   }
 
   .actions {
-    @apply flex justify-between *:flex-1 gap-2;
+    @apply
+      flex justify-between gap-2
+
+      *:flex-1
+    ;
   }
 
   .description {
-    @apply text-muted-foreground text-sm leading-snug;
+    @apply text-muted-foreground text-sm/snug;
   }
 
   .error {
@@ -156,8 +160,8 @@ html.dark {
 
   .control {
     @apply
-      border-input flex block-9 inline-full items-center border bg-transparent
-      px-3 text-base text-inherit transition-[color,box-shadow]
+      border-input flex items-center border bg-transparent px-3 text-base
+      text-inherit transition-[color,box-shadow] block-9 inline-full
     ;
     @apply
       placeholder:text-muted-foreground
@@ -166,20 +170,22 @@ html.dark {
     ;
     @apply
       focus-ring
-      has-focus-visible:ring-ring/50 has-focus-visible:ring-3
 
       dark:bg-input/30
 
-      focus-visible:border-ring has-focus-visible:border-ring
+      focus-visible:border-ring
+
+      has-focus-visible:border-ring has-focus-visible:ring-ring/50
+      has-focus-visible:ring-3
     ;
     @apply
       disabled:cursor-not-allowed disabled:opacity-50
 
-      has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50
-
       data-disabled:cursor-not-allowed data-disabled:opacity-50
 
       md:text-sm
+
+      has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50
     ;
   }
 
@@ -200,7 +206,8 @@ html.dark {
 
   .control-input {
     @apply
-      min-inline-0 block-full flex-1 bg-transparent px-3 text-inherit outline-hidden
+      flex-1 bg-transparent px-3 text-inherit outline-hidden block-full
+      min-inline-0
 
       placeholder:text-muted-foreground
     ;
@@ -211,10 +218,14 @@ html.dark {
   }
 
   .trigger {
-    @apply cursor-pointer justify-between gap-2 text-start data-placeholder:text-muted-foreground;
+    @apply
+      cursor-pointer justify-between gap-2 text-start
+
+      data-placeholder:text-muted-foreground
+    ;
 
     svg {
-      @apply text-muted-foreground size-4;
+      @apply text-muted-foreground block-4 inline-4;
     }
   }
 
@@ -226,11 +237,11 @@ html.dark {
     }
 
     &:focus {
-      @apply bg-primary text-primary-foreground;
+      @apply text-primary-foreground bg-primary;
     }
 
     &[data-reka-date-field-segment='literal'] {
-      @apply px-0 text-muted-foreground;
+      @apply text-muted-foreground px-0;
     }
   }
 
@@ -261,20 +272,21 @@ html.dark {
 
   .icon-button {
     @apply
-      text-muted-foreground inline-flex size-8 shrink-0 cursor-pointer
-      items-center justify-center bg-transparent transition-colors
+      text-muted-foreground inline-flex shrink-0 cursor-pointer items-center
+      justify-center bg-transparent transition-colors block-8 inline-8
     ;
     @apply
       focus-ring
 
-      hover:bg-muted hover:text-foreground
+      hover:text-foreground hover:bg-muted
 
       disabled:pointer-events-none disabled:opacity-50
+
       data-disabled:pointer-events-none data-disabled:opacity-50
     ;
 
     svg {
-      @apply size-4;
+      @apply block-4 inline-4;
     }
   }
 
@@ -282,9 +294,8 @@ html.dark {
 
   .avatar {
     @apply
-      border-input inline-grid size-16 shrink-0 cursor-pointer
-      place-items-center overflow-hidden border border-dashed
-      transition-colors
+      border-input inline-grid shrink-0 cursor-pointer place-items-center
+      overflow-hidden border border-dashed transition-colors block-16 inline-16
 
       hover:border-primary
     ;
@@ -294,12 +305,12 @@ html.dark {
     }
 
     svg {
-      @apply text-muted-foreground size-5;
+      @apply text-muted-foreground block-5 inline-5;
     }
   }
 
   .avatar-image {
-    @apply size-full object-cover;
+    @apply object-cover block-full inline-full;
   }
 
   /* Checkbox, radio and switch */
@@ -313,28 +324,30 @@ html.dark {
   }
 
   .choice-content {
-    @apply flex min-inline-0 flex-1 flex-col gap-1.5;
+    @apply flex flex-1 flex-col gap-1.5 min-inline-0;
   }
 
   .checkbox {
     @apply
-      border-input flex size-4 shrink-0 cursor-pointer items-center
-      justify-center border bg-transparent text-primary-foreground
-      transition-colors
+      border-input text-primary-foreground flex shrink-0 cursor-pointer
+      items-center justify-center border bg-transparent transition-colors
+      block-4 inline-4
     ;
     @apply
       focus-ring
 
       dark:bg-input/30
 
-      data-[state=checked]:border-primary data-[state=checked]:bg-primary
-      data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary
-
       disabled:cursor-not-allowed disabled:opacity-50
+
+      data-[state=checked]:border-primary data-[state=checked]:bg-primary
+
+      data-[state=indeterminate]:border-primary
+      data-[state=indeterminate]:bg-primary
     ;
 
     svg {
-      @apply size-3;
+      @apply block-3 inline-3;
     }
   }
 
@@ -344,13 +357,14 @@ html.dark {
 
   .card {
     @apply
-      border-input flex cursor-pointer items-start justify-between gap-3
-      border p-3 leading-normal font-normal select-none
+      border-input flex cursor-pointer items-start justify-between gap-3 border
+      p-3 leading-normal font-normal select-none
     ;
     @apply
-      has-data-[state=checked]:border-primary has-data-[state=checked]:bg-muted/50
-
       has-disabled:cursor-not-allowed has-disabled:opacity-50
+
+      has-data-[state=checked]:border-primary
+      has-data-[state=checked]:bg-muted/50
     ;
   }
 
@@ -360,40 +374,43 @@ html.dark {
 
   .radio {
     @apply
-      border-input flex size-4 shrink-0 cursor-pointer items-center
-      justify-center rounded-full border bg-transparent transition-colors
+      border-input flex shrink-0 cursor-pointer items-center justify-center
+      rounded-full border bg-transparent transition-colors block-4 inline-4
     ;
     @apply
       focus-ring
 
       dark:bg-input/30
 
-      data-[state=checked]:border-primary
-
       disabled:cursor-not-allowed
+
+      data-[state=checked]:border-primary
     ;
   }
 
   .radio-indicator {
-    @apply bg-primary block size-2 rounded-full;
+    @apply block rounded-full bg-primary block-2 inline-2;
   }
 
   .switch {
     @apply
-      border-input flex block-5 inline-9 shrink-0 cursor-pointer items-center
-      border bg-input p-px transition-colors
+      bg-input border-input flex shrink-0 cursor-pointer items-center border
+      p-px transition-colors block-5 inline-9
     ;
     @apply
       focus-ring
 
-      data-[state=checked]:border-primary data-[state=checked]:bg-primary
-
       disabled:cursor-not-allowed disabled:opacity-50
+
+      data-[state=checked]:border-primary data-[state=checked]:bg-primary
     ;
   }
 
   .switch-thumb {
-    @apply bg-background pointer-events-none block size-3.5 translate-x-0.5;
+    @apply
+      bg-background pointer-events-none block translate-x-0.5 block-3.5
+      inline-3.5
+    ;
 
     &[data-state='checked'] {
       @apply translate-x-4.5;
@@ -407,7 +424,10 @@ html.dark {
   /* Floating panels: select list and date picker calendar */
 
   .popover {
-    @apply bg-popover text-popover-foreground z-50 overflow-hidden border shadow-md outline-hidden;
+    @apply
+      bg-popover text-popover-foreground z-50 overflow-hidden border shadow-md
+      outline-hidden
+    ;
   }
 
   .popover[role='listbox'] {
@@ -431,7 +451,7 @@ html.dark {
     ;
 
     svg {
-      @apply size-4;
+      @apply block-4 inline-4;
     }
   }
 
@@ -454,28 +474,31 @@ html.dark {
   }
 
   .calendar-head-cell {
-    @apply text-muted-foreground size-9 text-xs font-normal;
+    @apply text-muted-foreground text-xs font-normal block-9 inline-9;
   }
 
   .calendar-day {
     @apply
-      inline-flex size-9 cursor-pointer items-center justify-center
-      text-sm outline-hidden transition-colors
+      inline-flex cursor-pointer items-center justify-center text-sm
+      outline-hidden transition-colors block-9 inline-9
     ;
     @apply
-      hover:bg-muted
+      data-outside-view:text-muted-foreground
+
+      data-selected:text-primary-foreground data-selected:bg-primary
+
+      data-selected:hover:bg-primary
+
+      data-today:border-border data-today:border
 
       focus-visible:ring-ring/50 focus-visible:ring-3
 
-      data-today:border data-today:border-border
-
-      data-outside-view:text-muted-foreground
-
-      data-selected:bg-primary data-selected:text-primary-foreground
-      data-selected:hover:bg-primary
+      hover:bg-muted
 
       data-disabled:pointer-events-none data-disabled:opacity-40
-      data-unavailable:pointer-events-none data-unavailable:line-through data-unavailable:opacity-40
+
+      data-unavailable:pointer-events-none data-unavailable:line-through
+      data-unavailable:opacity-40
     ;
   }
 
@@ -483,16 +506,15 @@ html.dark {
 
   .toast-viewport {
     @apply
-      fixed inset-auto inset-s-1/2 inset-be-0 z-50 m-0 flex list-none
-      -translate-x-1/2 flex-col gap-2 p-4 inline-full max-inline-md
-      outline-hidden
+      fixed inset-auto inset-s-1/2 inset-be-0 z-50 m-0 flex -translate-x-1/2
+      list-none flex-col gap-2 p-4 outline-hidden inline-full max-inline-md
     ;
   }
 
   .toast {
     @apply
-      bg-background text-foreground relative grid gap-2 border p-3 pe-10
-      text-sm shadow-md
+      bg-background text-foreground relative grid gap-2 border p-3 pe-10 text-sm
+      shadow-md
     ;
 
     pre {
@@ -505,6 +527,6 @@ html.dark {
   }
 
   .toast-close {
-    @apply absolute inset-e-1 top-1;
+    @apply absolute inset-e-1 inset-bs-1;
   }
 }
