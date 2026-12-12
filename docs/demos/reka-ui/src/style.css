@@ -142,10 +142,10 @@ html.dark {
   .field[data-invalid] {
     .control {
       @apply border-destructive;
-    }
 
-    .control:is(:focus-visible, :has(:focus-visible)) {
-      @apply ring-destructive/30;
+      &:is(:focus-visible, :has(:focus-visible)) {
+        @apply ring-destructive/30;
+      }
     }
 
     .checkbox,
@@ -428,12 +428,15 @@ html.dark {
       bg-popover text-popover-foreground z-50 overflow-hidden border shadow-md
       outline-hidden
     ;
+
+    /* eslint-disable css/no-invalid-properties */
+    &[role='listbox'] {
+      min-inline-size: var(--reka-select-trigger-width);
+      max-block-size: var(--reka-select-content-available-height);
+      /* eslint-enable css/no-invalid-properties */
+    }
   }
 
-  .popover[role='listbox'] {
-    min-inline-size: var(--reka-select-trigger-width);
-    max-block-size: var(--reka-select-content-available-height);
-  }
 
   .viewport {
     @apply p-1;

@@ -61,7 +61,13 @@
     "mdc",
     "css"
   ],
-  "eslint.useFlatConfig": true,
+  "eslint.runtime": "node",
+  "eslint.execArgv": ["--stack-size=4096"],
+  "eslint.workingDirectories": [
+    "./docs",
+    "./packages/vue",
+    "./packages/nuxt"
+  ],
   "eslint.rules.customizations": [
     {
       "rule": "style/*",

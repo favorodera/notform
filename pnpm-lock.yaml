@@ -453,6 +453,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      eslint:
+        specifier: 'catalog:'
+        version: 10.16.0(jiti@2.7.0)(supports-color@10.2.2)
       nuxtseo-devtools-host:
         specifier: 'catalog:'
         version: 1.0.3(1aa9d54edba0e20501c3196ab79c08d2)

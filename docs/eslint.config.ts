@@ -32,6 +32,7 @@ export default withNuxt(config)
     {
       files: [ 'demos/**/*' ],
       rules: {
+        'css/no-invalid-at-rules': 'off',
         'tailwind/no-unknown-classes': 'off',
         'unicorn/max-nested-calls': 'off',
       },

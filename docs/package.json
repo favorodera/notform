@@ -47,6 +47,7 @@
     "@nuxt/eslint": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
+    "eslint": "catalog:",
     "nuxtseo-devtools-host": "catalog:",
     "nuxtseo-layer-devtools": "catalog:",
     "tailwindcss": "catalog:",
