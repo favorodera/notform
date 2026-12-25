@@ -38,6 +38,7 @@
     "better-sqlite3": "catalog:",
     "nuxt": "catalog:",
     "nuxt-schema-org": "catalog:",
+    "nuxt-site-config": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
   },
