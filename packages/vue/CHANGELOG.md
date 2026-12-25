@@ -1,5 +1,28 @@
 # Changelog
 
+## v4.1.3 [2026-12-25]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.1.2...v4.1.3)
+
+### Chores
+
+- **deps:** Bump @favorodera/eslint-config to v4 ([7d7b654](https://github.com/favorodera/notform/commit/7d7b654))
+
+  - Align formatting with updated ESLint rules
+  - Use concise arrow syntax for functions and maps
+
+- **deps:** Update non-major dependencies ([0985fc5](https://github.com/favorodera/notform/commit/0985fc5))
+- **deps:** Update workspace deps and policy ([bad2415](https://github.com/favorodera/notform/commit/bad2415))
+
+  - Add `nuxt-site-config` to catalog and docs
+  - Exclude `@vercel/*` from pnpm trust policy
+  - Unpin `@vitejs/plugin-vue` for 6.x updates
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.1.2 [2026-12-08]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.1.1...v4.1.2)

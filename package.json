@@ -1,6 +1,6 @@
 {
   "name": "notform",
-  "version": "4.1.2",
+  "version": "4.1.3",
   "private": true,
   "packageManager": "pnpm@12.30.1",
   "description": "Vue forms without the friction",
