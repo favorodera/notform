@@ -1,6 +1,10 @@
 name: CI
 
-on: [push, pull_request]
+# One run per commit: pkg-pr-new rejects a commit that is already published, so branches run only through their PR.
+on:
+  push:
+    branches: [main]
+  pull_request: {}
 
 permissions:
   statuses: write
