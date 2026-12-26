@@ -21,11 +21,11 @@ export type ValidationOrigin = 'field' | 'form' | 'submit'
  * @template TValue - Type of the validated value on success.
  */
 export type ValidationOutcome<TValue> = {
-  /** `true` if a newer run, or a value change, made this one obsolete. Ignore `result` when set. */
-  isStale: boolean
-
   /** The raw schema result. */
   result: ValidationResult<TValue>
+
+  /** The run itself, still active. Finish it, then check its flags before using `result`. */
+  run: ValidationRun
 }
 
 /**
@@ -39,17 +39,23 @@ export type ValidationResult<TValue> = StandardSchemaV1.Result<TValue>
  * async, so each run is tracked to be flagged stale and have its result ignored.
  */
 export type ValidationRun = {
+  /** Id of the field that started the run, if a field did. */
+  fieldId?: symbol
+
   /** Unique, ever-increasing number. */
   id: number
 
   /** `true` once the run became obsolete; its result must be discarded. */
   isStale: boolean
 
+  /** `true` once a value changed: the run still counts as running, but its result is outdated. */
+  needsRerun: boolean
+
   /** What started the run. */
   origin: ValidationOrigin
 
-  /** The part of the form the run covers. */
-  scope: ValidationScope
+  /** The part of the form the run covers. Follows the field when it moves. */
+  readonly scope: ValidationScope
 }
 
 /**

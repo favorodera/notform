@@ -1,8 +1,8 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { array, object, string } from '../../schemas'
 import { mountForm } from '../helpers/mount-form'
+import { array, object, string } from '../helpers/schemas'
 
 const itemSchema = object({ name: string(2) })
 const schema = object({ people: array(itemSchema, 1) })

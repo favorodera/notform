@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { UseFormInstance } from '../../src'
-import { array, object, string } from '../../schemas'
 import { createForm } from '../../src/factories/create-form'
+import { array, object, string } from '../helpers/schemas'
 
 const personSchema = object({
   name: string(2),

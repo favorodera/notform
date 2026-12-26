@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { object, string } from '../../schemas'
 import { mountForm } from '../helpers/mount-form'
+import { object, string } from '../helpers/schemas'
 
 const schema = object({
   email: string(5),

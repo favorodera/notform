@@ -1,7 +1,7 @@
 import type { Promisable } from 'type-fest'
 import { dequal } from 'dequal'
 import { klona } from 'klona'
-import { computed, getCurrentScope, onScopeDispose, reactive, ref, shallowReactive, shallowRef, toRaw, toValue, watch } from 'vue'
+import { computed, getCurrentScope, type MaybeRefOrGetter, onScopeDispose, reactive, ref, shallowReactive, shallowRef, toRaw, toValue, watch } from 'vue'
 import type { DeepPartial } from '../types/deep-partial'
 import type { FormConfig, FormInstance } from '../types/form'
 import type { FieldHost } from '../types/internal'
@@ -136,31 +136,28 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   }
 
   /**
-   * Runs one validation and reports whether it was replaced meanwhile.
-   * Never throws: a crashing schema becomes a normal issue.
+   * Runs one validation. Never throws: a crashing schema becomes a normal issue.
+   * The caller finishes the run, so a reset or a removed row can still cancel it until then.
    * @param origin What started this validation.
    * @param path Dot-notation field path. Leave out for a whole-form run.
-   * @returns The schema result and whether it went stale.
+   * @param fieldId Id of the field that starts the run, if a field does.
+   * @returns The schema result and the run, still active.
    */
-  async function runValidation(origin: ValidationOrigin, path?: string): Promise<ValidationOutcome<SchemaOutput<TSchema>>> {
-    const run = validationRuns.startRun(origin, path)
+  async function runValidation(
+    origin: ValidationOrigin,
+    path?: MaybeRefOrGetter<string>,
+    fieldId?: symbol,
+  ): Promise<ValidationOutcome<SchemaOutput<TSchema>>> {
+    const run = validationRuns.startRun(origin, path, fieldId)
 
     try {
-      let result: ValidationResult<SchemaOutput<TSchema>>
-
-      try {
-        result = await validateAgainstSchema()
-      } catch (error) {
-        result = { issues: [ createValidationIssueFromError(error, path) ] }
-      }
-
-      return { isStale: run.isStale, result }
-    } finally {
-      validationRuns.finishRun(run)
+      return { result: await validateAgainstSchema(), run }
+    } catch (error) {
+      return { result: { issues: [ createValidationIssueFromError(error, toValue(path)) ] }, run }
     }
   }
 
-  // any change to the data or the schema makes every running validation outdated
+  // a new schema makes every running validation pointless
   watch(
     () => toValue(config.schema),
     () => {
@@ -169,10 +166,11 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     { flush: 'sync' },
   )
 
+  // new data only outdates them: dropping them would lose the errors of the fields that did not change
   watch(
     values,
     () => {
-      validationRuns.markAllRunsStale()
+      validationRuns.markAllRunsForRerun()
     },
     { deep: true, flush: 'sync' },
   )
@@ -269,35 +267,56 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   /**
    * Validates a single field and updates only that field's errors.
    * The whole form is checked against the schema, but only issues sitting exactly at `path` are kept.
-   * @param path Dot-notation path to the field.
+   * If another field changed meanwhile, the check runs again. If this field changed, the result is
+   * dropped: its own events decide when to check the new value.
+   * @param path Dot-notation path to the field. A ref or getter is followed when the field moves.
+   * @param id The field's id, so the check can be cancelled when the field is disposed.
    * @returns `{ issues }` if the field is invalid, otherwise `{ value }` with its current input value.
-   * A result made obsolete by a newer run is returned, but the errors are left untouched.
+   * A dropped result is returned, but the errors are left untouched.
    */
-  async function validateField(path: string): Promise<ValidationResult<unknown>> {
-    const { isStale, result } = await runValidation('field', path)
-    const fieldSegments = splitPath(path)
+  async function validateField(path: MaybeRefOrGetter<string>, id?: symbol): Promise<ValidationResult<unknown>> {
+    const fieldSegments = splitPath(toValue(path))
+    const checkedValue = getValue(toValue(path))
+
+    const { result, run } = await runValidation('field', path, id)
+    validationRuns.finishRun(run)
+    const currentValue = getValue(toValue(path))
+
+    if (!run.isStale && run.needsRerun && Object.is(currentValue, checkedValue)) {
+      // eslint-disable-next-line unicorn/no-useless-recursion -- a loop would have to await inside it
+      return validateField(path, id)
+    }
 
     const fieldIssues = (result.issues ?? []).filter((issue) => isSamePath(issue.path, fieldSegments))
 
-    if (!isStale) {
+    if (!run.isStale && !run.needsRerun) {
       replaceErrorsAt(fieldSegments, fieldIssues)
     }
 
     return fieldIssues.length > 0
       ? { issues: fieldIssues }
-      : { value: getValue(path) }
+      : { value: currentValue }
   }
 
   /**
    * Validates the whole form and replaces all errors with the outcome.
+   * If a value changed meanwhile, the check runs again.
    * @returns The schema result. If a newer validation replaced this one, errors are left untouched.
    */
   async function validate(): Promise<ValidationResult<SchemaOutput<TSchema>>> {
-    const { isStale, result } = await runValidation('form')
+    const { result, run } = await runValidation('form')
+    validationRuns.finishRun(run)
 
-    if (!isStale) {
-      replaceErrors(result.issues ? [ ...result.issues ] : [])
+    if (run.isStale) {
+      return result
     }
+
+    if (run.needsRerun) {
+      // eslint-disable-next-line unicorn/no-useless-recursion -- a loop would have to await inside it
+      return validate()
+    }
+
+    replaceErrors(result.issues ? [ ...result.issues ] : [])
 
     return result
   }
@@ -306,7 +325,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    * Validates the whole form and, if valid, calls `config.onSubmit` with the parsed data.
    *
    * - Ignored while a submit is already running.
-   * - If validation is replaced mid-flight (the user kept typing), it is simply run again.
+   * - If a value or the schema changes mid-flight (the user kept typing), validation is simply run again.
    * - On failure, errors are shown and `onSubmit` is not called.
    * @param event Browser submit event; its default page reload is prevented.
    * @throws Whatever `config.onSubmit` throws (after `isSubmitting` has been reset).
@@ -326,16 +345,17 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
     /* eslint-disable no-unmodified-loop-condition, no-await-in-loop, require-atomic-updates */
     try {
-      // loops only to retry after a stale validation; every other path returns
+      // loops only to retry after an outdated validation; every other path returns
       while (thisSubmitAttemptId === latestSubmitAttemptId) {
-        const { isStale, result } = await runValidation('submit')
+        const { result, run } = await runValidation('submit')
+        validationRuns.finishRun(run)
 
         // another attempt (or a reset) took over while we were validating
         if (thisSubmitAttemptId !== latestSubmitAttemptId) {
           return
         }
 
-        if (isStale) {
+        if (run.isStale || run.needsRerun) {
           continue
         }
 
@@ -392,6 +412,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
   /** What fields need from the form. Fields never touch the form's state directly. */
   const host: FieldHost = {
+    cancelFieldRuns: validationRuns.markFieldRunsStale,
     cancelFieldTask,
     getFieldErrors,
     getInitialValue: (path) => getValueAtPath(initialValues.value, path),
@@ -414,6 +435,8 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     onScopeDispose(() => {
       validationRuns.markAllRunsStale()
       cancelAllFieldTasks()
+      latestSubmitAttemptId++
+      isSubmitting.value = false
       rootScope.dispose()
     })
   }

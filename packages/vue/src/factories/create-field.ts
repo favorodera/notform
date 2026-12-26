@@ -78,7 +78,7 @@ export function createFieldState<TValue>(host: FieldHost, options: FieldOptions)
 
     host.cancelFieldTask(id)
 
-    return host.validateField(path.value)
+    return host.validateField(path, id)
   }
 
   /**
@@ -139,6 +139,7 @@ export function createFieldState<TValue>(host: FieldHost, options: FieldOptions)
 
     isDisposed = true
     host.cancelFieldTask(id)
+    host.cancelFieldRuns(id)
     host.untouchField(id)
   }
 

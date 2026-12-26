@@ -1,4 +1,4 @@
-import { reactive, readonly } from 'vue'
+import { type MaybeRefOrGetter, reactive, readonly, toValue } from 'vue'
 import type { ValidationOrigin, ValidationRun } from '../types/validation'
 import { doesScopeCover, getValidationScope } from '../utils/validation-scope'
 
@@ -8,7 +8,7 @@ import { doesScopeCover, getValidationScope } from '../utils/validation-scope'
  * Validation is async, so a second one can start before the first finishes.
  * The registry marks the older run stale, so its result is dropped instead of
  * overwriting fresher data.
- * @returns Functions to start a run, finish a run, and invalidate every run.
+ * @returns Functions to start, finish, invalidate and rerun runs.
  * @remarks One registry per form.
  * @example
  * const run = runs.startRun('field', 'email')
@@ -33,14 +33,20 @@ export function createValidationRunRegistry() {
    * manual `validate()` must not cancel a submit in progress.
    * @param origin What started the run.
    * @param path Dot-notation field path. Leave out for a whole-form run.
-   * @returns The new run. Check `run.isStale` after awaiting.
+   * @param fieldId Id of the field that starts the run, if a field does.
+   * @returns The new run. Check `run.isStale` and `run.needsRerun` after awaiting.
    */
-  function startRun(origin: ValidationOrigin, path?: string): ValidationRun {
+  function startRun(origin: ValidationOrigin, path?: MaybeRefOrGetter<string>, fieldId?: symbol): ValidationRun {
     const newRun: ValidationRun = {
+      fieldId,
       id: ++latestRunId,
       isStale: false,
+      needsRerun: false,
       origin,
-      scope: getValidationScope(path),
+      // read on demand, because a list item can move while it is being checked
+      get scope() {
+        return getValidationScope(toValue(path))
+      },
     }
 
     for (const [ activeRunId, activeRun ] of activeRuns) {
@@ -67,7 +73,29 @@ export function createValidationRunRegistry() {
     activeRuns.delete(run.id)
   }
 
-  /** Marks every active run stale and empties the list (form reset, value change, schema change). */
+  /**
+   * Marks the active runs of one field stale and removes them.
+   * @param fieldId The field's id.
+   */
+  function markFieldRunsStale(fieldId: symbol): void {
+    for (const [ runId, run ] of activeRuns) {
+      if (run.fieldId !== fieldId) {
+        continue
+      }
+
+      run.isStale = true
+      activeRuns.delete(runId)
+    }
+  }
+
+  /** Flags every active run to run again once it finishes (value change). */
+  function markAllRunsForRerun(): void {
+    for (const run of activeRuns.values()) {
+      run.needsRerun = true
+    }
+  }
+
+  /** Marks every active run stale and empties the list (form reset, schema change). */
   function markAllRunsStale(): void {
     for (const run of activeRuns.values()) {
       run.isStale = true
@@ -79,7 +107,9 @@ export function createValidationRunRegistry() {
   return {
     activeRuns: readonly(activeRuns),
     finishRun,
+    markAllRunsForRerun,
     markAllRunsStale,
+    markFieldRunsStale,
     startRun,
   }
 }

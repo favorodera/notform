@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { number, object, string } from '../../schemas'
 import { Field, FieldError, Form, useForm } from '../../src'
+import { number, object, string } from '../../tests/helpers/schemas'
 
 const schema = object({
   age: number(18),

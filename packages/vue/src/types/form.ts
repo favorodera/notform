@@ -25,7 +25,7 @@ export type FormConfig<TSchema extends FormSchema> = {
 }
 
 /**
- * A reactive form: its values, errors, state flags, and the actions to change them.
+ * The full form, including the primitives that `UseFormInstance` leaves out.
  * @template TSchema - The schema describing the form's data (must be an object schema).
  */
 export type FormInstance<TSchema extends FormSchema> = {
@@ -178,8 +178,11 @@ export type FormSlots = {
 }
 
 /**
- * A subset of `FormInstance` that is safe to expose to consumers of `useForm()`.
- * It omits internal methods that change the form's state, so they cannot be called from outside.
+ * The public form API: what `useForm()` returns.
+ *
+ * It narrows the type only. The members it leaves out still exist at runtime, as an escape hatch
+ * for building what the public API does not cover: cast the form to `FormInstance` to reach them.
+ * They can change in any release.
  * @template TSchema - The schema describing the form's data.
  */
 export type UseFormInstance<TSchema extends FormSchema> = Pick<

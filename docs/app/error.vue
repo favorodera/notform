@@ -2,7 +2,7 @@
 import type { NuxtError } from '#app'
 import { siteConfig } from '#shared/site'
 
-defineProps<{
+const props = defineProps<{
   error: NuxtError
 }>()
 
@@ -12,9 +12,11 @@ useHead({
   },
 })
 
+const isNotFound = computed(() => props.error.status === 404)
+
 useSeoMeta({
-  description: 'We are sorry but this page could not be found.',
-  title: 'Page not found',
+  description: () => (isNotFound.value ? 'We are sorry but this page could not be found.' : 'We are sorry but this page could not be loaded.'),
+  title: () => (isNotFound.value ? 'Page not found' : 'Something went wrong'),
 })
 </script>
 
