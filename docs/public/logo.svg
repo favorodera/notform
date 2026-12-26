@@ -1,17 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
   <style>
-    :root {
-      color: #000000;
-    }
+    path { fill: #000 }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        color: #ffffff;
-      }
+      path { fill: #fff }
     }
   </style>
-  <rect width="26" height="6" x="3" y="3" stroke="currentColor" stroke-opacity=".8" stroke-width="2" rx="2" />
-  <rect width="26" height="6" x="3" y="13" stroke="currentColor" stroke-width="2" rx="2" />
-  <path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M8.5 15.3v1.4" />
-  <rect width="14" height="8" x="2" y="22" fill="currentColor" rx="2.5" />
+  <path d="M0 0h32v32H20V12H0zM0 18h14v14H0z" />
 </svg>

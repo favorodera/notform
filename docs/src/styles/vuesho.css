@@ -1,0 +1,113 @@
+/* What Vuesho renders from Markdown, in the site's language. Colours and corners come from the tokens. */
+.prose {
+  --tw-prose-body: color-mix(in oklab, var(--foreground) 78%, var(--background));
+
+  font-size: 0.9375rem;
+  line-height: 1.65;
+
+  h2, h3, h4 {
+    &:not(.not-prose, .not-prose *) {
+      color: var(--foreground);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.375;
+    }
+  }
+
+  h2:not(.not-prose, .not-prose *) {
+    margin-block: 3.5rem 1rem;
+    font-size: 1.125rem;
+  }
+
+  h3:not(.not-prose, .not-prose *) {
+    margin-block: 2.5rem 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  a:not([data-card]):where(:not(.not-prose, .not-prose *, h2 *, h3 *, h4 *)) {
+    color: var(--foreground);
+    font-weight: 400;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 150ms;
+    &:hover { text-decoration-color: currentcolor; }
+  }
+
+  strong { font-weight: 500; }
+
+  :not(pre) > code {
+    padding: 0.15em 0.3em;
+    border: 0;
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    /* eslint-disable-next-line css/relative-font-units -- code in a heading grows with it */
+    font-size: 0.85em;
+    font-weight: 400;
+  }
+
+  blockquote {
+    margin-inline: 0;
+    padding: 0;
+    border: 0;
+    color: var(--foreground);
+    font-size: 1.0625rem;
+    font-style: normal;
+    font-weight: 400;
+    quotes: none;
+  }
+
+  table {
+    inline-size: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    background: none;
+    font-size: 0.875rem;
+  }
+
+  :is(th, td) {
+    padding: 0.625rem 1rem;
+    border: 0;
+    text-align: start;
+  }
+
+  th {
+    color: var(--muted-foreground);
+    background: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  tr > td { border-block-start: 1px solid var(--border); }
+}
+
+/* The body of a note, a tab or an accordion. */
+.block-body {
+  > :first-child { margin-block-start: 0; }
+  > :last-child { margin-block-end: 0; }
+
+  /* Code alone in a block needs no second surface. */
+  > figure.shiki:only-child {
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+}
+
+figure.shiki {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
+  box-shadow: none;
+  .prose & { margin-block: 1.25rem; }
+}
+
+/* The package managers of an install command. */
+div:has(> [role="tablist"]):has(figure.shiki):not([data-slot]) {
+  background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
+
+  figure.shiki {
+    margin: 0;
+    border: 0;
+    background: none;
+  }
+}

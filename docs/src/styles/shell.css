@@ -1,0 +1,106 @@
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    /* Lets a collapsed release open smoothly to its own height. */
+    interpolate-size: allow-keywords;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) var(--background);
+    scrollbar-width: thin;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The space between the content and the edge of the window. Lines go on the parent, so they reach the edge. */
+@utility gutter {
+  padding-inline: 1.5rem;
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* A narrow column for what a row is, and a wide one for what it says. Rows on every page line up on it. */
+@utility split {
+  display: grid;
+  gap: 1rem 3rem;
+
+  @media (width >= 64rem) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
+
+/* The name of a group of links. */
+@utility group-label {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Any link in a list of links. */
+@utility quiet-link {
+  color: var(--muted-foreground);
+  transition: color 150ms;
+
+  &:hover, &[aria-current] {
+    color: var(--foreground);
+  }
+
+  &[aria-current="page"] {
+    font-weight: 500;
+  }
+}
+
+/* A surface that holds something. Tone sets it apart, not a line. */
+@utility surface {
+  background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
+}
+
+/*
+ * Motion. All of it is plain CSS and off for a reader who asked for less.
+ * The scroll-driven kind is left out by a browser that lacks it, and the content is simply there.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.875rem;
+  }
+}
+
+/* Text beside a drawing in grain, which waits for it so both come in together, but never longer than this. */
+@utility with-grain {
+  --wait: 1000;
+}
+
+/* Comes in when the page opens. `--i` is its turn. */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0) * 1ms + var(--i, 0) * 70ms) backwards;
+  }
+}
+
+/* Comes in as it scrolls into view. */
+@utility appear {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}

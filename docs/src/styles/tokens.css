@@ -1,0 +1,72 @@
+/*
+ * Every colour, corner and font of the site.
+ *
+ * Every colour is a pair, as in shadcn: a background and the `-foreground` read on it. The base has no
+ * colour of its own, so the status colours are the only ones a reader sees.
+ */
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  --primary: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.945 0 0);
+  --secondary-foreground: oklch(0.145 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --accent: oklch(0.93 0 0);
+  --accent-foreground: oklch(0.145 0 0);
+
+  --success: oklch(0.5 0.13 155);
+  --success-foreground: oklch(1 0 0);
+  --info: oklch(0.52 0.18 258);
+  --info-foreground: oklch(1 0 0);
+  --warning: oklch(0.52 0.11 75);
+  --warning-foreground: oklch(1 0 0);
+  --destructive: oklch(0.54 0.21 27);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(0.145 0 0 / 10%);
+  --input: oklch(0.145 0 0 / 22%);
+  --ring: oklch(0.52 0.18 258);
+
+  --radius: 0px;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+}
+
+.dark {
+  --background: oklch(0.175 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.175 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.225 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.27 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --success: oklch(0.8 0.15 158);
+  --success-foreground: oklch(0.18 0.05 155);
+  --info: oklch(0.74 0.13 255);
+  --info-foreground: oklch(0.18 0.05 258);
+  --warning: oklch(0.83 0.14 82);
+  --warning-foreground: oklch(0.2 0.04 80);
+  --destructive: oklch(0.71 0.18 24);
+  --destructive-foreground: oklch(0.17 0.06 27);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: oklch(0.74 0.13 255);
+}

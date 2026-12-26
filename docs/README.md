@@ -4,7 +4,9 @@
   <p>Vue forms without the friction</p>
 </div>
 
-The [documentation site](https://notform.favorodera.dev/) for NotForm, built with Nuxt, Nuxt Content, and Nuxt UI.
+The [documentation site](https://notform.favorodera.dev/) for NotForm, built with [Vuesho](https://www.vuesho.dev/) and [ui-sdk](https://ui-sdk.dev/).
+
+The landing page, the logo and the colours are in `site/`, the text is in `content/`, and the layout is in `src/`.
 
 ## License
 
