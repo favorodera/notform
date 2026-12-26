@@ -31,7 +31,6 @@ export default defineNuxtModule<ModuleOptions>({
         export: componentExportName,
         filePath: corePackagePath,
         name: registeredComponentName,
-        priority: 1,
       })
     }
 
@@ -41,7 +40,8 @@ export default defineNuxtModule<ModuleOptions>({
       as: registeredComposableName,
       from: corePackagePath,
       name: composableName,
-      priority: 1,
+      // below the default, so a `useForm` the app defines itself wins, as it already does for components
+      priority: -1,
     })
   },
 })
