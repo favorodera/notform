@@ -153,26 +153,12 @@ export const siteConfig = {
     sectionDescriptions: docsSectionDescriptions,
   },
 
-  /** GitHub repository, API, and community URLs. */
+  /** GitHub repository, API, and license URLs. */
   github: {
     api: `https://api.github.com/repos/${owner}/${repo}`,
-    discussions: `${repositoryUrl}/discussions`,
-    issues: `${repositoryUrl}/issues`,
     license: `${repositoryUrl}/blob/main/LICENSE`,
-    owner,
-    releases: releasesUrl,
-    repo,
-    sponsor: sponsorUrl,
     url: repositoryUrl,
   },
-
-  /** Keywords for search engines. */
-  keywords: [
-    'Vue forms',
-    'Nuxt forms',
-    'Nuxt form library',
-    'Vue form library',
-  ],
 
   /** Destinations that appear in more than one place, by name. */
   links,
@@ -195,7 +181,7 @@ export const siteConfig = {
   /** Open Graph image variants to generate for every page. */
   ogImageVariants,
 
-  /** Starter projects listed on the playground page. */
+  /** Starter projects listed on the installation page. */
   templates,
 
   /** Default page title and social card title. */
