@@ -1,3 +1,4 @@
+import type { MaybeRefOrGetter } from 'vue'
 import type { IndexMapper } from '../utils/array'
 import type { ArrayFieldInstance } from './array-field'
 import type { FieldConfig, FieldInstance } from './field'
@@ -22,6 +23,12 @@ export type ArrayFieldOptions = FieldOptions & {
 
 /** What a field needs from the form it belongs to. */
 export type FieldHost = {
+  /**
+   * Discards the validations a field has running, e.g. because its list item was removed.
+   * @param id The field's id.
+   */
+  cancelFieldRuns: (id: symbol) => void
+
   /**
    * Cancels the validation scheduled for a field, if any.
    * @param id The field's id.
@@ -106,10 +113,11 @@ export type FieldHost = {
 
   /**
    * Validates one field and updates only its errors.
-   * @param path Dot-notation path.
+   * @param path Dot-notation path. Pass a ref or getter if the field can move.
+   * @param id The field's id, needed to cancel the run with `cancelFieldRuns`.
    * @returns `{ value }` or `{ issues }` for that field.
    */
-  validateField: (path: string) => Promise<ValidationResult<unknown>>
+  validateField: (path: MaybeRefOrGetter<string>, id?: symbol) => Promise<ValidationResult<unknown>>
 }
 
 /**

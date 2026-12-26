@@ -79,6 +79,30 @@ describe('createValidationRunRegistry', () => {
     expect(secondSubmit.isStale).toBe(false)
   })
 
+  it('keeps runs active when they are flagged to run again', () => {
+    const runs = createValidationRunRegistry()
+    const name = runs.startRun('field', 'name')
+
+    runs.markAllRunsForRerun()
+
+    expect(name.needsRerun).toBe(true)
+    expect(name.isStale).toBe(false)
+    expect(runs.activeRuns.size).toBe(1)
+  })
+
+  it('marks only the runs of one field stale', () => {
+    const runs = createValidationRunRegistry()
+    const nameId = Symbol('name')
+    const name = runs.startRun('field', 'name', nameId)
+    const email = runs.startRun('field', 'email', Symbol('email'))
+
+    runs.markFieldRunsStale(nameId)
+
+    expect(name.isStale).toBe(true)
+    expect(email.isStale).toBe(false)
+    expect(runs.activeRuns.size).toBe(1)
+  })
+
   it('marks every run stale and empties the list on demand', () => {
     const runs = createValidationRunRegistry()
     const name = runs.startRun('field', 'name')

@@ -1,12 +1,43 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { object, string } from '../../schemas'
+import { array, object, string } from '../../schemas'
 import { createForm } from '../../src/factories/create-form'
 
 const schema = object({
   email: string(5),
   name: string(2),
 })
+
+/**
+ * Builds a schema that rejects every name equal to `'taken'`, but only once its call is released.
+ * @returns The schema, the spy on its calls and a function that releases the oldest waiting call.
+ */
+function createGatedSchema() {
+  const row = object({ name: string() })
+  const gatedSchema = object({ email: string(), rows: array(row), username: string() })
+  const gates: PromiseWithResolvers<void>[] = []
+
+  const validate = vi.spyOn(gatedSchema['~standard'], 'validate').mockImplementation(async (value) => {
+    const gate = Promise.withResolvers<void>()
+    gates.push(gate)
+    await gate.promise
+
+    const { rows, username } = value as { rows: { name: string }[], username: string }
+    const names = [
+      { name: username, path: [ 'username' ] },
+      ...rows.map(({ name }, index) => ({ name, path: [ 'rows', index, 'name' ] })),
+    ]
+
+    return { issues: names.filter(({ name }) => name === 'taken').map(({ path }) => ({ message: 'Taken', path })) }
+  })
+
+  async function release(): Promise<void> {
+    gates.shift()?.resolve()
+    await flushPromises()
+  }
+
+  return { gatedSchema, release, validate }
+}
 
 describe('createForm', () => {
   it('replaces only errors at the validated field path', async () => {
@@ -79,6 +110,106 @@ describe('createForm', () => {
     expect(field.isValidating).toBe(false)
     expect(field.isValid).toBe(true)
     expect(form.errors).toHaveLength(0)
+  })
+
+  describe('when values change while a check is running', () => {
+    it('checks the field again when another field changed, and shows its error', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+      const username = form.field('username')
+
+      username.events.onBlur()
+      form.setValue('email', 'j')
+      form.setValue('email', 'ja')
+
+      expect(username.isValidating).toBe(true)
+
+      await release()
+
+      expect(validate).toHaveBeenCalledTimes(2)
+      expect(username.isValidating).toBe(true)
+      expect(username.errors).toHaveLength(0)
+
+      await release()
+
+      expect(validate).toHaveBeenCalledTimes(2)
+      expect(username.isValidating).toBe(false)
+      expect(username.errors).toStrictEqual([ { message: 'Taken', path: [ 'username' ] } ])
+    })
+
+    it('drops the result when the field itself changed', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+
+      form.field('username').events.onBlur()
+      form.setValue('username', 'take')
+      await release()
+
+      expect(validate).toHaveBeenCalledTimes(1)
+      expect(form.isValidating).toBe(false)
+      expect(form.errors).toHaveLength(0)
+    })
+
+    it('does not check again after a reset', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+
+      form.field('username').events.onBlur()
+      form.setValue('email', 'j')
+      form.reset()
+      await release()
+
+      expect(validate).toHaveBeenCalledTimes(1)
+      expect(form.errors).toHaveLength(0)
+    })
+
+    it('follows a list row that moved', async () => {
+      const { gatedSchema, release } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [ { name: 'taken' }, { name: 'free' } ], username: '' }, schema: gatedSchema })
+      const rows = form.arrayField('rows', { validateOn: { change: false } })
+      const name = rows.items[0]?.field('name')
+
+      name?.events.onBlur()
+      rows.move(0, 1)
+
+      expect(name?.path).toBe('rows.1.name')
+      expect(name?.isValidating).toBe(true)
+      expect(rows.items[0]?.field('name').isValidating).toBe(false)
+
+      await release()
+      await release()
+
+      expect(form.errors).toStrictEqual([ { message: 'Taken', path: [ 'rows', 1, 'name' ] } ])
+    })
+
+    it('does not check the row that took the place of a removed one', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [ { name: 'taken' }, { name: 'taken' } ], username: '' }, schema: gatedSchema })
+      const rows = form.arrayField('rows', { validateOn: { change: false } })
+
+      rows.items[0]?.field('name').events.onBlur()
+      rows.remove(0)
+
+      expect(rows.items[0]?.field('name').isValidating).toBe(false)
+
+      await release()
+
+      expect(validate).toHaveBeenCalledTimes(1)
+      expect(form.errors).toHaveLength(0)
+    })
+
+    it('runs validate() again and returns the result for the latest values', async () => {
+      const { gatedSchema, release } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [], username: 'free' }, schema: gatedSchema })
+
+      const validation = form.validate()
+      form.setValue('username', 'taken')
+      await release()
+      await release()
+
+      await expect(validation).resolves.toStrictEqual({ issues: [ { message: 'Taken', path: [ 'username' ] } ] })
+      expect(form.errors).toStrictEqual([ { message: 'Taken', path: [ 'username' ] } ])
+    })
   })
 
   it('retries submission when values change during validation', async () => {
