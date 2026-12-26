@@ -49,6 +49,7 @@
     "dev:prepare": "nuxt-module-build prepare",
     "build": "nuxt-module-build build",
     "dev": "nuxt-module-build build --stub",
+    "test": "vitest",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "vue-tsc --noEmit",
@@ -66,6 +67,7 @@
     "@nuxt/schema": "catalog:",
     "@types/node": "catalog:",
     "nuxt": "catalog:",
+    "vitest": "catalog:",
     "vue-tsc": "catalog:"
   }
 }

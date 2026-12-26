@@ -8,7 +8,17 @@
         "../../demos/shared/**",
         "../../shared/demo-messages.ts"
       ],
-      "outputs": ["../../public/demos/nuxt-ui/**"]
+      "outputs": [
+        "../../public/demos/nuxt-ui/**",
+        "auto-imports.d.ts",
+        "components.d.ts"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "$TURBO_EXTENDS$",
+        "build"
+      ]
     }
   }
 }
