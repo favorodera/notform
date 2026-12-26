@@ -61,7 +61,7 @@ html.dark {
 
 @utility focus-ring {
   &:focus-visible {
-    @apply ring-ring/50 ring-3 outline-hidden;
+    @apply ring-3 ring-ring/50 outline-hidden;
   }
 }
 
@@ -78,7 +78,7 @@ html.dark {
   }
 
   body {
-    @apply text-foreground bg-transparent antialiased;
+    @apply bg-transparent text-foreground antialiased;
   }
 
   label,
@@ -127,11 +127,11 @@ html.dark {
   }
 
   .description {
-    @apply text-muted-foreground text-sm/snug;
+    @apply text-sm/snug text-muted-foreground;
   }
 
   .error {
-    @apply text-destructive text-sm;
+    @apply text-sm text-destructive;
   }
 
   /*
@@ -160,23 +160,23 @@ html.dark {
 
   .control {
     @apply
-      border-input flex items-center border bg-transparent px-3 text-base
+      flex items-center border border-input bg-transparent px-3 text-base
       text-inherit transition-[color,box-shadow] block-9 inline-full
     ;
     @apply
-      placeholder:text-muted-foreground
+      selection:bg-primary selection:text-primary-foreground
 
-      selection:text-primary-foreground selection:bg-primary
+      placeholder:text-muted-foreground
     ;
     @apply
       focus-ring
 
-      dark:bg-input/30
-
       focus-visible:border-ring
 
-      has-focus-visible:border-ring has-focus-visible:ring-ring/50
-      has-focus-visible:ring-3
+      has-focus-visible:border-ring has-focus-visible:ring-3
+      has-focus-visible:ring-ring/50
+
+      dark:bg-input/30
     ;
     @apply
       disabled:cursor-not-allowed disabled:opacity-50
@@ -237,11 +237,11 @@ html.dark {
     }
 
     &:focus {
-      @apply text-primary-foreground bg-primary;
+      @apply bg-primary text-primary-foreground;
     }
 
     &[data-reka-date-field-segment='literal'] {
-      @apply text-muted-foreground px-0;
+      @apply px-0 text-muted-foreground;
     }
   }
 
@@ -249,8 +249,8 @@ html.dark {
 
   .button {
     @apply
-      border-input inline-flex shrink-0 cursor-pointer items-center
-      justify-center gap-2 border bg-transparent px-4 text-sm font-medium
+      inline-flex shrink-0 cursor-pointer items-center justify-center gap-2
+      border border-input bg-transparent px-4 text-sm font-medium
       whitespace-nowrap text-inherit transition-colors block-9
     ;
     @apply
@@ -264,7 +264,7 @@ html.dark {
 
   .button-primary {
     @apply
-      text-primary-foreground border-primary bg-primary
+      border-primary bg-primary text-primary-foreground
 
       hover:bg-primary/90
     ;
@@ -272,13 +272,13 @@ html.dark {
 
   .icon-button {
     @apply
-      text-muted-foreground inline-flex shrink-0 cursor-pointer items-center
-      justify-center bg-transparent transition-colors block-8 inline-8
+      inline-flex shrink-0 cursor-pointer items-center justify-center
+      bg-transparent text-muted-foreground transition-colors block-8 inline-8
     ;
     @apply
       focus-ring
 
-      hover:text-foreground hover:bg-muted
+      hover:bg-muted hover:text-foreground
 
       disabled:pointer-events-none disabled:opacity-50
 
@@ -294,14 +294,14 @@ html.dark {
 
   .avatar {
     @apply
-      border-input inline-grid shrink-0 cursor-pointer place-items-center
-      overflow-hidden border border-dashed transition-colors block-16 inline-16
+      inline-grid shrink-0 cursor-pointer place-items-center overflow-hidden
+      border border-dashed border-input transition-colors block-16 inline-16
 
       hover:border-primary
     ;
 
     &:has(+ input:focus-visible) {
-      @apply border-ring ring-ring/50 ring-3;
+      @apply border-ring ring-3 ring-ring/50;
     }
 
     svg {
@@ -329,16 +329,16 @@ html.dark {
 
   .checkbox {
     @apply
-      border-input text-primary-foreground flex shrink-0 cursor-pointer
-      items-center justify-center border bg-transparent transition-colors
+      flex shrink-0 cursor-pointer items-center justify-center border
+      border-input bg-transparent text-primary-foreground transition-colors
       block-4 inline-4
     ;
     @apply
       focus-ring
 
-      dark:bg-input/30
-
       disabled:cursor-not-allowed disabled:opacity-50
+
+      dark:bg-input/30
 
       data-[state=checked]:border-primary data-[state=checked]:bg-primary
 
@@ -357,7 +357,7 @@ html.dark {
 
   .card {
     @apply
-      border-input flex cursor-pointer items-start justify-between gap-3 border
+      flex cursor-pointer items-start justify-between gap-3 border border-input
       p-3 leading-normal font-normal select-none
     ;
     @apply
@@ -374,15 +374,15 @@ html.dark {
 
   .radio {
     @apply
-      border-input flex shrink-0 cursor-pointer items-center justify-center
-      rounded-full border bg-transparent transition-colors block-4 inline-4
+      flex shrink-0 cursor-pointer items-center justify-center rounded-full
+      border border-input bg-transparent transition-colors block-4 inline-4
     ;
     @apply
       focus-ring
 
-      dark:bg-input/30
-
       disabled:cursor-not-allowed
+
+      dark:bg-input/30
 
       data-[state=checked]:border-primary
     ;
@@ -394,7 +394,7 @@ html.dark {
 
   .switch {
     @apply
-      bg-input border-input flex shrink-0 cursor-pointer items-center border
+      flex shrink-0 cursor-pointer items-center border border-input bg-input
       p-px transition-colors block-5 inline-9
     ;
     @apply
@@ -408,7 +408,7 @@ html.dark {
 
   .switch-thumb {
     @apply
-      bg-background pointer-events-none block translate-x-0.5 block-3.5
+      pointer-events-none block translate-x-0.5 bg-background block-3.5
       inline-3.5
     ;
 
@@ -425,15 +425,15 @@ html.dark {
 
   .popover {
     @apply
-      bg-popover text-popover-foreground z-50 overflow-hidden border shadow-md
+      z-50 overflow-hidden border bg-popover text-popover-foreground shadow-md
       outline-hidden
     ;
 
-    /* eslint-disable css/no-invalid-properties */
+     
     &[role='listbox'] {
       min-inline-size: var(--reka-select-trigger-width);
       max-block-size: var(--reka-select-content-available-height);
-      /* eslint-enable css/no-invalid-properties */
+       
     }
   }
 
@@ -448,9 +448,9 @@ html.dark {
       py-1.5 text-sm outline-hidden select-none
     ;
     @apply
-      data-highlighted:bg-accent data-highlighted:text-accent-foreground
-
       data-disabled:pointer-events-none data-disabled:opacity-50
+
+      data-highlighted:bg-accent data-highlighted:text-accent-foreground
     ;
 
     svg {
@@ -477,7 +477,7 @@ html.dark {
   }
 
   .calendar-head-cell {
-    @apply text-muted-foreground text-xs font-normal block-9 inline-9;
+    @apply text-xs font-normal text-muted-foreground block-9 inline-9;
   }
 
   .calendar-day {
@@ -486,19 +486,19 @@ html.dark {
       outline-hidden transition-colors block-9 inline-9
     ;
     @apply
+      hover:bg-muted
+
+      focus-visible:ring-3 focus-visible:ring-ring/50
+
+      data-disabled:pointer-events-none data-disabled:opacity-40
+
       data-outside-view:text-muted-foreground
 
-      data-selected:text-primary-foreground data-selected:bg-primary
+      data-selected:bg-primary data-selected:text-primary-foreground
 
       data-selected:hover:bg-primary
 
-      data-today:border-border data-today:border
-
-      focus-visible:ring-ring/50 focus-visible:ring-3
-
-      hover:bg-muted
-
-      data-disabled:pointer-events-none data-disabled:opacity-40
+      data-today:border data-today:border-border
 
       data-unavailable:pointer-events-none data-unavailable:line-through
       data-unavailable:opacity-40
@@ -516,7 +516,7 @@ html.dark {
 
   .toast {
     @apply
-      bg-background text-foreground relative grid gap-2 border p-3 pe-10 text-sm
+      relative grid gap-2 border bg-background p-3 pe-10 text-sm text-foreground
       shadow-md
     ;
 

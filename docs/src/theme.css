@@ -1,0 +1,19 @@
+/*
+ * The styles, in the order they load:
+ *   styles/tokens.css   every colour, corner and font
+ *   styles/tailwind.css gives the tokens their Tailwind names, and hands them to Vuesho's UI
+ *   styles/shell.css    the shared pieces: the width, links, surfaces
+ *   styles/vuesho.css   fits Vuesho's own components to them
+ */
+@import "@ui-sdk/core/layer.css";
+@import "vuesho/style/neutral.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "./styles/tokens.css";
+@import "./styles/tailwind.css";
+@import "./styles/shell.css";
+@import "./styles/vuesho.css";
+
+@source "../site";
+@source not "../demos";
+@source not "../public";

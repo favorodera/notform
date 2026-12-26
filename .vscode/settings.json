@@ -24,7 +24,10 @@
   "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
   "tailwindCSS.lint.cssConflict": "ignore",
   "tailwindCSS.experimental.configFile": {
-    "docs/app/assets/css/index.css": "docs/app/**",
+    "docs/src/theme.css": [
+      "docs/src/**",
+      "docs/site/**"
+    ],
     "docs/demos/native/src/style.css": "docs/demos/native/src/**",
     "docs/demos/nuxt-ui/src/style.css": "docs/demos/nuxt-ui/src/**",
     "docs/demos/shadcn-vue/src/style.css": "docs/demos/shadcn-vue/src/**",
@@ -214,6 +217,7 @@
     "vite",
     "vitejs",
     "vitest",
+    "vuesho",
     "vueuse"
   ],
 

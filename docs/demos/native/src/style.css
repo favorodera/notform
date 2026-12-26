@@ -55,7 +55,7 @@ html.dark {
 
 @utility focus-ring {
   &:focus-visible {
-    @apply ring-ring/50 ring-3 outline-hidden;
+    @apply ring-3 ring-ring/50 outline-hidden;
   }
 }
 
@@ -65,7 +65,7 @@ html.dark {
   }
 
   body {
-    @apply text-foreground bg-transparent antialiased;
+    @apply bg-transparent text-foreground antialiased;
   }
 
   label,
@@ -85,20 +85,20 @@ html.dark {
   textarea,
   select {
     @apply
-      border-input border bg-transparent px-3 py-1 text-base text-inherit
+      border border-input bg-transparent px-3 py-1 text-base text-inherit
       transition-[color,box-shadow] inline-full
     ;
     @apply
-      placeholder:text-muted-foreground
+      selection:bg-primary selection:text-primary-foreground
 
-      selection:text-primary-foreground selection:bg-primary
+      placeholder:text-muted-foreground
     ;
     @apply
       focus-ring
 
-      dark:bg-input/30
-
       focus-visible:border-ring
+
+      dark:bg-input/30
     ;
     @apply
       aria-invalid:border-destructive
@@ -158,8 +158,8 @@ html.dark {
 
   .button {
     @apply
-      border-input inline-flex shrink-0 cursor-pointer items-center
-      justify-center gap-2 border bg-transparent px-4 text-sm font-medium
+      inline-flex shrink-0 cursor-pointer items-center justify-center gap-2
+      border border-input bg-transparent px-4 text-sm font-medium
       whitespace-nowrap text-inherit transition-colors block-9
     ;
     @apply
@@ -173,20 +173,20 @@ html.dark {
 
   .button-primary {
     @apply
-      text-primary-foreground border-primary bg-primary
+      border-primary bg-primary text-primary-foreground
 
       hover:bg-primary/90
     ;
   }
 
   .error {
-    @apply text-destructive text-sm;
+    @apply text-sm text-destructive;
   }
 
   .toast {
     @apply
-      bg-background text-foreground fixed inset-auto inset-s-1/2 inset-be-4 m-0
-      -translate-x-1/2 border p-3 text-sm whitespace-pre-wrap
+      fixed inset-auto inset-s-1/2 inset-be-4 m-0 -translate-x-1/2 border
+      bg-background p-3 text-sm whitespace-pre-wrap text-foreground
     ;
   }
 }

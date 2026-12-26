@@ -245,8 +245,8 @@ watch(
                   hover:border-primary
 
                   has-[+input:focus-visible]:border-ring
-                  has-[+input:focus-visible]:ring-ring/50
                   has-[+input:focus-visible]:ring-3
+                  has-[+input:focus-visible]:ring-ring/50
                 "
                 @click="photoInputRef?.click()"
               >
@@ -417,7 +417,7 @@ watch(
                   Bio
                 </FieldLabel>
 
-                <span class="text-muted-foreground text-sm">
+                <span class="text-sm text-muted-foreground">
                   {{ field.model?.length ?? 0 }}/160
                 </span>
               </div>

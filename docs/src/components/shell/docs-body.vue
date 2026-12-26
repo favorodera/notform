@@ -1,0 +1,118 @@
+<script setup lang="ts">
+import type { ContentPage } from 'vuesho/client'
+import type { Root } from 'vuesho/page-tree'
+import { useNeighbours } from '@/composables/use-neighbours'
+import DocsSidebar from './docs-sidebar.vue'
+import PageActions from './page-actions.vue'
+import PageArrows from './page-arrows.vue'
+import PageContents from './page-contents.vue'
+import PageNeighbours from './page-neighbours.vue'
+import SponsorCard from './sponsor-card.vue'
+
+/** The list of pages, the text, and what is on the page. It sits below the context that `useNeighbours` reads. */
+const props = defineProps<{ page: ContentPage, tree: Root }>()
+
+const neighbours = useNeighbours()
+
+const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-y-contain py-10 [scrollbar-width:none]'
+</script>
+
+<template>
+  <div class="flex flex-1">
+    <aside
+      class="
+        hidden shrink-0 border-e inline-60
+
+        lg:block
+
+        xl:inline-68
+      "
+    >
+      <div
+        class="ps-10 pe-4"
+        :class="[railClass]"
+      >
+        <DocsSidebar :tree="props.tree" />
+      </div>
+    </aside>
+
+    <article
+      class="
+        mx-auto flex-1 px-6 pbs-10 pbe-24 max-inline-2xl min-inline-0
+
+        lg:box-content lg:px-10
+      "
+    >
+      <header class="mbe-10">
+        <div class="flex items-start justify-between gap-4">
+          <h1
+            class="
+              text-[1.75rem] leading-tight font-medium tracking-[-0.02em]
+              text-balance min-inline-0
+            "
+          >
+            {{ props.page.pageData.title }}
+          </h1>
+
+          <div class="flex shrink-0 items-center gap-2 block-9">
+            <PageArrows
+              :next="neighbours.next"
+              :previous="neighbours.previous"
+            />
+          </div>
+        </div>
+
+        <p
+          v-if="props.page.pageData.description"
+          class="
+            mbs-3 text-[0.9375rem] leading-relaxed text-pretty
+            text-muted-foreground
+          "
+        >
+          {{ props.page.pageData.description }}
+        </p>
+
+        <PageActions
+          :page="props.page"
+          class="
+            mbs-5
+
+            xl:hidden
+          "
+        />
+      </header>
+
+      <div class="prose">
+        <component :is="props.page.Content" />
+      </div>
+
+      <PageNeighbours
+        :next="neighbours.next"
+        :previous="neighbours.previous"
+      />
+    </article>
+
+    <aside
+      class="
+        hidden shrink-0 border-s inline-68
+
+        xl:block
+      "
+    >
+      <div
+        class="grid gap-6 ps-6 pe-4"
+        :class="[railClass]"
+      >
+        <PageContents :page="props.page" />
+
+        <PageActions
+          :page="props.page"
+          class="border-be pbe-5"
+          :class="{ 'border-bs pbs-5': props.page.toc.length > 1 }"
+        />
+
+        <SponsorCard />
+      </div>
+    </aside>
+  </div>
+</template>
