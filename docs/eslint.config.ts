@@ -30,6 +30,12 @@ const config = defineConfig({
 export default withNuxt(config)
   .append(
     {
+      files: [ '**/package.json' ],
+      rules: {
+        'jsonc/array-bracket-newline': 'off',
+      },
+    },
+    {
       files: [ 'demos/**/*' ],
       rules: {
         'css/no-invalid-at-rules': 'off',
