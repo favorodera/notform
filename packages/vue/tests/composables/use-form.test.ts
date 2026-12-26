@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { object, string } from '../../schemas'
@@ -56,6 +56,30 @@ describe('useForm', () => {
     await form.submit()
 
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ email: 'jane@example.com', name: 'Jane' })
+  })
+
+  it('cancels a submit that is still validating when the component unmounts', async () => {
+    const gate = Promise.withResolvers<void>()
+    const slowSchema = object({ name: string(2) })
+
+    const validate = vi.spyOn(slowSchema['~standard'], 'validate').mockImplementation(async (value) => {
+      await gate.promise
+
+      return { value: value as { name: string } }
+    })
+
+    const onSubmit = vi.fn()
+    const { form, wrapper } = mountUseForm({ initialValues: { name: 'Jane' }, onSubmit, schema: slowSchema })
+    const submission = form.submit()
+
+    wrapper.unmount()
+    gate.resolve()
+    await submission
+    await flushPromises()
+
+    expect(validate).toHaveBeenCalledTimes(1)
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(form.isSubmitting).toBe(false)
   })
 })
 

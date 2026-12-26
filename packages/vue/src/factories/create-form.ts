@@ -440,6 +440,8 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     onScopeDispose(() => {
       validationRuns.markAllRunsStale()
       cancelAllFieldTasks()
+      latestSubmitAttemptId++
+      isSubmitting.value = false
       rootScope.dispose()
     })
   }
