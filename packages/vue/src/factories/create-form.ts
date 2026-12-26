@@ -136,12 +136,12 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   }
 
   /**
-   * Runs one validation and reports whether it was replaced or outdated meanwhile.
-   * Never throws: a crashing schema becomes a normal issue.
+   * Runs one validation. Never throws: a crashing schema becomes a normal issue.
+   * The caller finishes the run, so a reset or a removed row can still cancel it until then.
    * @param origin What started this validation.
    * @param path Dot-notation field path. Leave out for a whole-form run.
    * @param fieldId Id of the field that starts the run, if a field does.
-   * @returns The schema result, whether it went stale and whether it has to run again.
+   * @returns The schema result and the run, still active.
    */
   async function runValidation(
     origin: ValidationOrigin,
@@ -151,17 +151,9 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const run = validationRuns.startRun(origin, path, fieldId)
 
     try {
-      let result: ValidationResult<SchemaOutput<TSchema>>
-
-      try {
-        result = await validateAgainstSchema()
-      } catch (error) {
-        result = { issues: [ createValidationIssueFromError(error, toValue(path)) ] }
-      }
-
-      return { isStale: run.isStale, needsRerun: run.needsRerun, result }
-    } finally {
-      validationRuns.finishRun(run)
+      return { result: await validateAgainstSchema(), run }
+    } catch (error) {
+      return { result: { issues: [ createValidationIssueFromError(error, toValue(path)) ] }, run }
     }
   }
 
@@ -286,17 +278,18 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const fieldSegments = splitPath(toValue(path))
     const checkedValue = getValue(toValue(path))
 
-    const { isStale, needsRerun, result } = await runValidation('field', path, id)
+    const { result, run } = await runValidation('field', path, id)
+    validationRuns.finishRun(run)
     const currentValue = getValue(toValue(path))
 
-    if (!isStale && needsRerun && Object.is(currentValue, checkedValue)) {
+    if (!run.isStale && run.needsRerun && Object.is(currentValue, checkedValue)) {
       // eslint-disable-next-line unicorn/no-useless-recursion -- a loop would have to await inside it
       return validateField(path, id)
     }
 
     const fieldIssues = (result.issues ?? []).filter((issue) => isSamePath(issue.path, fieldSegments))
 
-    if (!isStale && !needsRerun) {
+    if (!run.isStale && !run.needsRerun) {
       replaceErrorsAt(fieldSegments, fieldIssues)
     }
 
@@ -311,13 +304,14 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    * @returns The schema result. If a newer validation replaced this one, errors are left untouched.
    */
   async function validate(): Promise<ValidationResult<SchemaOutput<TSchema>>> {
-    const { isStale, needsRerun, result } = await runValidation('form')
+    const { result, run } = await runValidation('form')
+    validationRuns.finishRun(run)
 
-    if (isStale) {
+    if (run.isStale) {
       return result
     }
 
-    if (needsRerun) {
+    if (run.needsRerun) {
       // eslint-disable-next-line unicorn/no-useless-recursion -- a loop would have to await inside it
       return validate()
     }
@@ -353,14 +347,15 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     try {
       // loops only to retry after an outdated validation; every other path returns
       while (thisSubmitAttemptId === latestSubmitAttemptId) {
-        const { isStale, needsRerun, result } = await runValidation('submit')
+        const { result, run } = await runValidation('submit')
+        validationRuns.finishRun(run)
 
         // another attempt (or a reset) took over while we were validating
         if (thisSubmitAttemptId !== latestSubmitAttemptId) {
           return
         }
 
-        if (isStale || needsRerun) {
+        if (run.isStale || run.needsRerun) {
           continue
         }
 

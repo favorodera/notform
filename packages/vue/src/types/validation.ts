@@ -21,14 +21,11 @@ export type ValidationOrigin = 'field' | 'form' | 'submit'
  * @template TValue - Type of the validated value on success.
  */
 export type ValidationOutcome<TValue> = {
-  /** `true` if a newer run, a reset or a schema change made this one obsolete. Ignore `result` when set. */
-  isStale: boolean
-
-  /** `true` if a value changed meanwhile: `result` is outdated and the check has to run again. */
-  needsRerun: boolean
-
   /** The raw schema result. */
   result: ValidationResult<TValue>
+
+  /** The run itself, still active. Finish it, then check its flags before using `result`. */
+  run: ValidationRun
 }
 
 /**

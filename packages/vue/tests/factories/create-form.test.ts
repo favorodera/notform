@@ -163,6 +163,35 @@ describe('createForm', () => {
       expect(form.errors).toHaveLength(0)
     })
 
+    it('stays cancelled when the reset comes right after the check finished', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+
+      validate.mockReturnValue({ issues: [ { message: 'Taken', path: [ 'username' ] } ] })
+      const validation = form.validate()
+      const fieldValidation = form.validateField('username')
+      form.setValue('email', 'j')
+      queueMicrotask(() => {
+        form.reset()
+      })
+      await Promise.all([ validation, fieldValidation, release() ])
+
+      expect(validate).toHaveBeenCalledTimes(2)
+      expect(form.errors).toHaveLength(0)
+    })
+
+    it('keeps the error of a list when one of its rows is edited', async () => {
+      const { gatedSchema, release, validate } = createGatedSchema()
+      const form = createForm({ initialValues: { email: '', rows: [ { name: '' } ], username: '' }, schema: gatedSchema })
+
+      form.arrayField('rows').events.onBlur()
+      form.setValue('rows.0.name', 'Ada')
+      validate.mockResolvedValue({ issues: [ { message: 'Add another row', path: [ 'rows' ] } ] })
+      await release()
+
+      expect(form.errors).toStrictEqual([ { message: 'Add another row', path: [ 'rows' ] } ])
+    })
+
     it('follows a list row that moved', async () => {
       const { gatedSchema, release } = createGatedSchema()
       const form = createForm({ initialValues: { email: '', rows: [ { name: 'taken' }, { name: 'free' } ], username: '' }, schema: gatedSchema })
