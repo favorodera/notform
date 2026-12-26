@@ -16,4 +16,4 @@ export { default as Form } from './components/form.vue'
 export { useForm } from './composables/use-form'
 
 // Types
-export type * from './types'
+export type * from './public-types'

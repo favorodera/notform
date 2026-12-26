@@ -1,8 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
-import { object, string } from '../../schemas'
 import { type FormConfig, type FormSchema, useForm, type UseFormInstance } from '../../src'
+import { object, string } from '../helpers/schemas'
 
 const schema = object({
   email: string(5),

@@ -1,7 +1,7 @@
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { array, object, string } from '../../schemas'
 import { createForm } from '../../src/factories/create-form'
+import { array, object, string } from '../helpers/schemas'
 
 const schema = object({
   email: string(5),

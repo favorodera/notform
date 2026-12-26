@@ -2,8 +2,8 @@ import type { StandardSchemaV1 } from '@standard-schema/spec'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { shallowRef } from 'vue'
-import { object, props, string } from '../../schemas'
 import { createForm } from '../../src/factories/create-form'
+import { object, props, string } from '../helpers/schemas'
 
 /**
  * These tests pin down the engine's side of the Standard Schema contract.

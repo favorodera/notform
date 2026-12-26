@@ -5,7 +5,7 @@ import type { ContentCollectionName } from '#shared/content-collections'
 /**
  * Loads a Nuxt Content collection's navigation tree.
  * @param collection Collection key, or a reactive getter for it.
- * @param requiresImmediate Fetch during setup; set `false` for manual execution.
+ * @param shouldFetchImmediately Fetch during setup; set `false` for manual execution.
  * @returns Async data containing the collection navigation.
  * @remarks
  * Fetches JSON from `/api/content/:collection/navigation`.
@@ -15,7 +15,7 @@ import type { ContentCollectionName } from '#shared/content-collections'
  * await navigation.execute()
  * ```
  */
-export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentCollectionName | undefined>, requiresImmediate = true) {
+export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentCollectionName | undefined>, shouldFetchImmediately = true) {
   return useAsyncData<ContentNavigationItem[]>(
     () => `${toValue(collection) ?? 'none'}-navigation`,
     async () => {
@@ -31,7 +31,7 @@ export function useCollectionNavigation(collection: MaybeRefOrGetter<ContentColl
       default() {
         return []
       },
-      immediate: requiresImmediate,
+      immediate: shouldFetchImmediately,
       watch: [
         () => toValue(collection),
       ],
