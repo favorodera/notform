@@ -4,9 +4,28 @@ import { Dialog, DialogBackdrop, DialogContent, DialogTitle, DialogTrigger } fro
 import { useLayoutProps } from 'vuesho/client'
 import { RenderNode } from 'vuesho/ui/layouts/shared'
 import { button } from '@/ui/button'
+import ChatSkeleton from './chat-skeleton.vue'
 
 // It returns only the props that a layout declares.
 const layoutProps = useLayoutProps<DocsLayoutProps>({ props: [ 'aiChat' ] })
+
+/**
+ * Puts a suggested question in the box, to change or send. The chat would send it at once, and has no option for this.
+ * @param event A click in the panel, before the chat sees it.
+ */
+function fillIn(event: MouseEvent) {
+  const question = (event.target as Element).closest('[aria-label="Suggestions"] button')?.textContent
+  const box = (event.currentTarget as Element).querySelector('textarea')
+
+  if (!question || !box) {
+    return
+  }
+
+  event.stopPropagation()
+  box.value = question
+  box.dispatchEvent(new Event('input', { bubbles: true }))
+  box.focus()
+}
 </script>
 
 <!-- eslint-disable vue/no-root-v-if -- a site without the chat has no button -->
@@ -32,12 +51,19 @@ const layoutProps = useLayoutProps<DocsLayoutProps>({ props: [ 'aiChat' ] })
 
         starting:translate-x-full
       "
+      @click.capture="fillIn"
     >
       <DialogTitle class="sr-only">
         Ask AI
       </DialogTitle>
 
-      <RenderNode :node="layoutProps.aiChat.panel" />
+      <Suspense>
+        <RenderNode :node="layoutProps.aiChat.panel" />
+
+        <template #fallback>
+          <ChatSkeleton />
+        </template>
+      </Suspense>
     </DialogContent>
   </Dialog>
 </template>

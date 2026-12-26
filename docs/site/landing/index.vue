@@ -59,10 +59,7 @@ const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feat
           Quick start
         </Link>
 
-        <InstallCommand
-          class="bg-background"
-          packages="notform zod"
-        />
+        <InstallCommand packages="notform zod" />
       </div>
     </div>
   </header>

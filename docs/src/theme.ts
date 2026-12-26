@@ -17,7 +17,7 @@ export default defineTheme<typeof app>({
   },
   extends: baseTheme,
   head: [
-    { attrs: { href: `${import.meta.env.BASE_URL}logo.svg`, rel: 'icon', type: 'image/svg+xml' }, tag: 'link' },
+    { attrs: { href: `${import.meta.env.BASE_URL}favicon.svg`, rel: 'icon', type: 'image/svg+xml' }, tag: 'link' },
     // Without these the text shows in another font first, and moves when its own arrives.
     ...[ sansFont, monoFont ].map((href) => ({ attrs: { as: 'font', crossorigin: '', href, rel: 'preload', type: 'font/woff2' }, tag: 'link' })),
     // The dev server adds the CSS with JavaScript, after the page has shown without it. A build has it in the HTML.

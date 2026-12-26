@@ -57,11 +57,12 @@
   color: var(--muted-foreground);
   transition: color 150ms;
 
-  &:hover, &[aria-current] {
+  /* `data-active` is for a link to a section: `Link` sets `aria-current` itself, and only on the exact page. */
+  &:hover, &[aria-current], &[data-active] {
     color: var(--foreground);
   }
 
-  &[aria-current="page"] {
+  &[aria-current="page"], &[data-active] {
     font-weight: 500;
   }
 }

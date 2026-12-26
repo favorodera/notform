@@ -25,7 +25,7 @@ const stars = count && new Intl.NumberFormat(site.lang, { notation: 'compact' })
 
 const isDocs = computed(() => route.path === '/docs' || route.path.startsWith('/docs/'))
 
-const current = (url: string) => (route.path === url || route.path.startsWith(`${url}/`) ? 'page' : undefined)
+const isIn = (url: string) => route.path === url || route.path.startsWith(`${url}/`)
 
 watch(() => route.path, () => {
   isMenuOpen.value = false
@@ -64,7 +64,7 @@ watch(() => route.path, () => {
           :key="item.url"
           :href="item.url"
           class="quiet-link"
-          :aria-current="current(item.url)"
+          :data-active="isIn(item.url) || undefined"
         >
           {{ item.text }}
         </Link>
@@ -143,7 +143,7 @@ watch(() => route.path, () => {
                 :key="item.url"
                 :href="item.url"
                 class="py-1.5 quiet-link"
-                :aria-current="current(item.url)"
+                :data-active="isIn(item.url) || undefined"
               >
                 {{ item.text }}
               </Link>

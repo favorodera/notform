@@ -19,7 +19,7 @@ const { copy, isCopied } = useCopy()
     role="group"
     aria-label="Install"
     class="
-      flex divide-x divide-background bg-foreground/6 block-10 max-inline-full
+      flex divide-x divide-background bg-secondary block-10 max-inline-full
       min-inline-0
     "
   >

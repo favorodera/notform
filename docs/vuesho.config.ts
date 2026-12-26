@@ -7,6 +7,7 @@ import { createSite, recommendedPreset } from 'vuesho/config'
 import { defineCollections } from 'vuesho/content'
 import { ogImagePlugin } from 'vuesho/og'
 import { site } from './site/site'
+import { chatLimit } from './src/server/chat-limit'
 import { getReleases } from './src/server/releases'
 
 const ogFont = 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'
@@ -52,6 +53,7 @@ export default createSite({
     }),
     blogPlugin({ authors: site.authors, source: 'blog' }),
     mcpPlugin({ server: { name: `${site.name} docs`, version: site.version } }),
+    chatLimit,
     chatPlugin({
       instructions: site.chat.instructions,
       model: google(site.chat.model),

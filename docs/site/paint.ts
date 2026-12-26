@@ -68,14 +68,15 @@ export const paintHero: Paint = (context, { height, width }, token) => {
   context.globalCompositeOperation = 'source-over'
   addMark(context, { colour: token('--foreground'), left: (width - size) / 2, light: [ 0.92, 0.18 ], size, top: (height - size) / 2 })
 
-  // None where the text is.
+  // Thinner behind the text, and fading out slowly, so the mark stays whole.
   context.globalCompositeOperation = 'destination-out'
   context.translate(width / 2, height / 2)
-  context.scale(Math.min(width * 1.15, 600), 360)
+  context.scale(Math.min(width * 1.3, 560), height * 0.5)
 
   const hush = context.createRadialGradient(0, 0, 0, 0, 0, 1)
 
-  hush.addColorStop(0.5, 'rgb(0 0 0 / 1)')
+  hush.addColorStop(0.45, 'rgb(0 0 0 / 0.93)')
+  hush.addColorStop(0.75, 'rgb(0 0 0 / 0.6)')
   hush.addColorStop(1, 'rgb(0 0 0 / 0)')
   context.fillStyle = hush
   context.fillRect(-1, -1, 2, 2)
