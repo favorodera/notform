@@ -46,7 +46,7 @@ What `useForm` returns, and the type for a prop that takes a form: `UseFormInsta
 | Member | Type | |
 | --- | --- | --- |
 | `values` | The input of the schema | The current values. You can write to them. |
-| `setValue` | `(path, value) => void` | Writes one value. |
+| `setValue` | `(path, value) => void` | Writes a copy of one value. |
 | `errors` | [`ValidationIssue[]`](/docs/reference/types#ValidationIssue) | Every error on the form. |
 | `setError` | `(issue) => void` | Adds an error, and replaces those at the same path. |
 

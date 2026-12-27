@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
 import { api } from './api'
 
@@ -40,10 +40,7 @@ function pickPhoto(event: Event) {
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <!-- #region textarea -->
     <Field
       v-slot="{ field }"
@@ -58,7 +55,7 @@ function pickPhoto(event: Event) {
         />
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion textarea -->
 
@@ -77,7 +74,7 @@ function pickPhoto(event: Event) {
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion number -->
 
@@ -105,7 +102,7 @@ function pickPhoto(event: Event) {
         </select>
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion select -->
 
@@ -123,7 +120,7 @@ function pickPhoto(event: Event) {
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion date -->
 
@@ -150,7 +147,7 @@ function pickPhoto(event: Event) {
         </label>
       </fieldset>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion radio -->
 
@@ -176,7 +173,7 @@ function pickPhoto(event: Event) {
         </label>
       </fieldset>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion checkboxes -->
 
@@ -196,7 +193,7 @@ function pickPhoto(event: Event) {
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion file-input -->
 
@@ -214,7 +211,7 @@ function pickPhoto(event: Event) {
         I accept the terms
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion checkbox -->
 

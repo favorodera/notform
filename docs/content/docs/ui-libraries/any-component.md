@@ -65,7 +65,7 @@ The stars above do the same in their own file.
 
 ## Show the error
 
-If the component has a place for an error, use it: `field.errors[0]?.message` is the text, and `!field.isValid` says that there is one. If not, put [`<FieldError>`](/docs/reference/components#FieldError) below it.
+If the component has a place for an error, use it: `field.errors[0]?.message` is the text, and `!field.isValid` says that there is one. If not, put [`<ErrorMessage>`](/docs/reference/components#ErrorMessage) below it.
 
 ## One owner
 
@@ -73,7 +73,7 @@ Some libraries have a form of their own that checks fields, such as `UForm`. Do 
 
 ## Names that clash
 
-A library may export a `Field` or a `FieldError` too. Rename one of them where you import it, or [in the Nuxt module](/docs/reference/nuxt-module#aliases):
+A library may export a `Field` too. Rename one of them where you import it, or [in the Nuxt module](/docs/reference/nuxt-module#aliases):
 
 ```ts nocheck
 import { Form, Field as NotField, useForm } from 'notform'

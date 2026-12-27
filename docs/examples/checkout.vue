@@ -15,10 +15,7 @@ const form = useForm({
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <TextField
       :field="form.field('email')"
       label="Email"

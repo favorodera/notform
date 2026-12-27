@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrayField, Field, FieldError, Form, useForm } from 'notform'
+import { ArrayField, ErrorMessage, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
 import { api } from './api'
 
@@ -17,10 +17,7 @@ const form = useForm({
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <ArrayField
       v-slot="{ arrayField }"
       :array-field="form.arrayField('guests')"
@@ -42,7 +39,7 @@ const form = useForm({
               >
             </label>
 
-            <FieldError :errors="field" />
+            <ErrorMessage :errors="field" />
           </Field>
 
           <div>
@@ -64,7 +61,7 @@ const form = useForm({
         </li>
       </ul>
 
-      <FieldError :errors="arrayField" />
+      <ErrorMessage :errors="arrayField" />
 
       <button
         type="button"

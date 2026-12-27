@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
 
 const code = z.string().regex(/^\d{4}$/, 'Enter 4 digits.')
@@ -17,10 +17,7 @@ const fields = [
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <Field
       v-for="{ field, label } in fields"
       :key="field.id"
@@ -36,7 +33,7 @@ const fields = [
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
   </Form>
 </template>

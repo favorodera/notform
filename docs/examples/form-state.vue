@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
 import { api } from './api'
 
@@ -18,10 +18,7 @@ const flags = [ 'isDirty', 'isTouched', 'isValid', 'isValidating', 'isSubmitting
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <Field
       v-slot="{ field }"
       :field="form.field('name')"
@@ -34,7 +31,7 @@ const flags = [ 'isDirty', 'isTouched', 'isValid', 'isValidating', 'isSubmitting
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
 
     <Field
@@ -49,7 +46,7 @@ const flags = [ 'isDirty', 'isTouched', 'isValid', 'isValidating', 'isSubmitting
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
 
     <div>

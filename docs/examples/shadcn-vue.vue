@@ -62,10 +62,7 @@ function toggle(values: string[], value: string, isChecked: boolean) {
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <FieldGroup>
       <!-- #region text -->
       <NotField

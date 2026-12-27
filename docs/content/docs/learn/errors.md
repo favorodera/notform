@@ -9,10 +9,10 @@ NotForm keeps one list, `form.errors`. Each entry is an **issue**: a `message`, 
 
 ## Show the error of a field
 
-A field finds its own issues in that list. [`<FieldError>`](/docs/reference/components#FieldError) shows the first message, and renders nothing when there is none:
+A field finds its own issues in that list. [`<ErrorMessage>`](/docs/reference/components#ErrorMessage) shows the first message, and renders nothing when there is none:
 
 ```vue-html nocheck
-<FieldError :errors="field" />
+<ErrorMessage :errors="field" />
 ```
 
 It takes a tag or a component in `as`, and passes the message to its slot. If your component library has its own place for an error, skip it and give that component `field.errors`.
@@ -21,7 +21,7 @@ A field shows only what sits **exactly** at its path. An error at `address.city`
 
 ## Errors of the whole form
 
-Some rules have no field. "Leave an email or a phone number" is wrong about both and neither. A rule without a path gives an issue without one, and no field picks it up. Show those yourself:
+Some rules have no field. "Leave an email or a phone number" is wrong about both and neither. A rule without a path gives an issue without one, and no field picks it up. Show those with `level="form"`:
 
 <Example name="contact">
 <include cwd>examples/contact.vue</include>

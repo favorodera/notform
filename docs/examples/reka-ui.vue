@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { parseDate } from '@internationalized/date'
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import {
   CheckboxGroupRoot,
   CheckboxIndicator,
@@ -61,10 +61,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <!-- #region number -->
     <Field
       v-slot="{ field }"
@@ -88,7 +85,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         <NumberFieldIncrement>+</NumberFieldIncrement>
       </NumberFieldRoot>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion number -->
 
@@ -124,7 +121,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         </SelectContent>
       </SelectRoot>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion select -->
 
@@ -157,7 +154,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         </DateFieldInput>
       </DateFieldRoot>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion date -->
 
@@ -184,7 +181,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         </RadioGroupRoot>
       </fieldset>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion radio -->
 
@@ -211,7 +208,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         </CheckboxGroupRoot>
       </fieldset>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
     <!-- #endregion checkboxes -->
 

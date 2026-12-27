@@ -33,7 +33,7 @@ Values you pass are copied. An index that does not exist is ignored.
 
 ## Errors of the list itself
 
-"Add at least one guest" is about the list, not about a row. It sits at the path of the list, so show it with `<FieldError :errors="arrayField" />`. Every change to the list checks it.
+"Add at least one guest" is about the list, not about a row. It sits at the path of the list, so show it with `<ErrorMessage :errors="arrayField" />`. Every change to the list checks it.
 
 ## A list in a list
 

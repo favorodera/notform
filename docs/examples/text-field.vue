@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { FieldError, type FieldInstance } from 'notform'
+import { ErrorMessage, type FieldInstance } from 'notform'
 
 defineOptions({ inheritAttrs: false })
 
@@ -17,7 +17,7 @@ const props = defineProps<{ field: FieldInstance<string>, label: string }>()
     :aria-invalid="!props.field.isValid"
   >
 
-  <FieldError
+  <ErrorMessage
     :id="`${props.field.path}-error`"
     :errors="props.field"
   />

@@ -69,7 +69,7 @@ A new schema does not check anything by itself. Errors on the page stay until th
 
 Strings, numbers, booleans, `null`, arrays and plain objects, and built-in types such as `Date`, `File`, `Map` and `Set`.
 
-NotForm copies the values before each check, so that typing cannot change the data halfway. A class of your own may not survive a copy: its private `#fields` are lost, and a constructor that needs arguments can throw. Keep plain data in the form, and build the class in `onSubmit`.
+NotForm copies a value when you set it, so your own object never changes with the form. It also copies the values before each check, so that typing cannot change the data halfway. A class of your own may not survive a copy: its private `#fields` are lost, and a constructor that needs arguments can throw. Keep plain data in the form, and build the class in `onSubmit`.
 
 Vue does not see a change made inside a `Date`, such as `date.setFullYear(2030)`. Assign a new `Date` instead.
 

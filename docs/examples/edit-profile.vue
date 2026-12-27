@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { z } from 'zod'
 import { api } from './api'
@@ -44,10 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <fieldset :disabled="isLoading || form.isSubmitting">
       <Field
         v-slot="{ field }"
@@ -62,7 +59,7 @@ onBeforeUnmount(() => {
           >
         </label>
 
-        <FieldError :errors="field" />
+        <ErrorMessage :errors="field" />
       </Field>
 
       <Field
@@ -78,7 +75,7 @@ onBeforeUnmount(() => {
           />
         </label>
 
-        <FieldError :errors="field" />
+        <ErrorMessage :errors="field" />
       </Field>
 
       <div>

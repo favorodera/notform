@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { z } from 'zod'
 
 const form = useForm({
@@ -13,10 +13,7 @@ const form = useForm({
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <Field
       v-slot="{ field }"
       :field="form.field('address.city')"
@@ -29,7 +26,7 @@ const form = useForm({
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
 
       <dl>
         <div>

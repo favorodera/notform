@@ -1,6 +1,6 @@
 ---
 name: notform
-description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, FieldError, form.field() and form.arrayField(), and when connecting NotForm to Nuxt UI, ShadcnVue, Reka UI, or another component library, including date pickers, file uploads, and checkbox or radio groups. Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
+description: 'Use when building, debugging, reviewing, or migrating forms with NotForm (the notform package for Vue or @notform/nuxt for Nuxt), including useForm, Form, Field, ArrayField, ErrorMessage (formerly FieldError), form.field() and form.arrayField(), and when connecting NotForm to Nuxt UI, ShadcnVue, Reka UI, or another component library, including date pickers, file uploads, and checkbox or radio groups. Routes the agent to the right NotForm documentation pages before it writes code, instead of answering from memory.'
 user-invocable: true
 ---
 
@@ -64,12 +64,12 @@ The pages explain each of these. Check them before you finish.
 - Array items: key by `item.id`, and change the array only through its methods.
 - `field.model` writes and `form.setValue` do not validate.
 - Field config is read once, on the first `form.field(path, config)` call for that path.
-- Show field errors with `<FieldError :errors="field" />`, which renders the first message, and form-level errors from `form.errors`. A component library that renders its own error text takes the messages from `field.errors`.
+- Show field errors with `<ErrorMessage :errors="field" />`, which renders the first message, and form-level errors with `<ErrorMessage :errors="form" level="form" />`. `FieldError` is its deprecated name; versions up to 4.1.3 have only that name and no `level`. A component library that renders its own error text takes the messages from `field.errors`.
 - NotForm must be the only owner of a form's state. Do not combine it with another form library, or with a component library's own form validation (`UForm`, `v-form` and `rules`, or Reka UI's `FormRoot` and the validation props of `FieldRoot`), on the same form.
 - A control that holds an object, such as a `DateValue`, needs converting to and from the schema's value at the boundary. Assign `field.model` first, then call `field.events.onChange()`.
 - A group of focusable parts (checkbox group, radio group, segmented date field) reports blur once, on `focusout`, after focus has left the group. `@blur` on the group's root never fires.
 - A file input uses the manual pattern, and a native one is keyed by `form.resetCount` so a reset clears it.
-- Libraries that export `Field` or `FieldError` collide with NotForm's. Rename on import, or use `notform.aliases` in Nuxt.
+- Libraries that export `Field`, `FieldError` or `ErrorMessage` collide with NotForm's. Rename on import, or use `notform.aliases` in Nuxt.
 - Controls without a visible label, such as array items, need an `aria-label`. Buttons inside `Form` submit by default so give non-submit/reset buttons `type="button"` so they don't submit the form. Give submit buttons `type="submit"` and reset buttons `type="reset"`
 - Import only from the public package exports for the current stack. Do not use internal modules.
 - In Nuxt, import types from `@notform/nuxt`; the module re-exports the public `notform` types.

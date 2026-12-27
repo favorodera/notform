@@ -41,10 +41,7 @@ const form = useForm({
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <Field
       v-slot="{ field }"
       :field="form.field('email')"
@@ -58,7 +55,7 @@ const form = useForm({
         >
       </label>
 
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
 
     <button

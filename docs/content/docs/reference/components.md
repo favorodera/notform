@@ -1,11 +1,11 @@
 ---
 title: Components
-description: The props and the slots of Form, Field, ArrayField and FieldError.
+description: The props and the slots of Form, Field, ArrayField and ErrorMessage.
 ---
 
 ## Form [#Form]
 
-Renders a `<form>`. A submit calls `form.submit`, and a reset calls `form.reset`. Attributes such as `class`, `id` and `novalidate` go to the `<form>`.
+Renders a `<form>`. A submit calls `form.submit`, and a reset calls `form.reset`. Attributes such as `class` and `id` go to the `<form>`. It has `novalidate`, unless you pass `:novalidate="false"`.
 
 | Prop | Type | |
 | --- | --- | --- |
@@ -47,20 +47,23 @@ As with `<Field>`, other attributes arrive as slot props.
 
 Learn: [lists](/docs/learn/lists)
 
-## FieldError [#FieldError]
+## ErrorMessage [#ErrorMessage]
 
-Shows the first message, and renders nothing when there is no error. Attributes go to its element.
+Shows one message, and renders nothing when there is no error. Attributes go to its element.
 
 | Prop | Type | Default | |
 | --- | --- | --- | --- |
-| `errors` | [`ValidationIssue[]`](/docs/reference/types#ValidationIssue), or a field | | Required. |
+| `errors` | [`ValidationIssue[]`](/docs/reference/types#ValidationIssue), a field, or the form | | Required. |
+| `level` | `'field' \| 'form'` | `'field'` | `'field'` shows the first error in `errors`. `'form'` shows the first one without a path. |
 | `as` | A tag name or a component | `'span'` | The element around the message. |
 
 | Slot prop | Type |
 | --- | --- |
 | `message` | `string` |
 
-Learn: [show the error of a field](/docs/learn/errors#show-the-error-of-a-field)
+`FieldError` is the old name of this component. It still works, and goes away in the next major version.
+
+Learn: [show the error of a field](/docs/learn/errors#show-the-error-of-a-field), [errors of the whole form](/docs/learn/errors#errors-of-the-whole-form)
 
 ## Types of the props and slots
 
@@ -71,4 +74,5 @@ For a component that wraps one of these.
 | `FormProps`, `FormSlots` | `<Form>` |
 | `FieldProps`, `FieldSlots` | `<Field>` |
 | `ArrayFieldProps`, `ArrayFieldSlots` | `<ArrayField>` |
-| `FieldErrorProps`, `FieldErrorSlots` | `<FieldError>` |
+| `ErrorMessageProps`, `ErrorMessageSlots` | `<ErrorMessage>` |
+| `FieldErrorProps`, `FieldErrorSlots` | The same two, under their old names |

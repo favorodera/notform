@@ -86,7 +86,7 @@ const onSubmit = handleSubmit(async (data) => {
 | `handleSubmit(callback)` | `onSubmit` in `useForm`, and [`<Form>`](/docs/reference/components#Form) around the inputs |
 | `defineField('email')`, `useField('email')` | [`form.field('email')`](/docs/learn/fields) |
 | `<Field name="email">` | [`<Field :field="form.field('email')">`](/docs/reference/components#Field) |
-| `<ErrorMessage name="email">` | [`<FieldError :errors="field">`](/docs/reference/components#FieldError) |
+| `<ErrorMessage name="email">` | [`<ErrorMessage :errors="field">`](/docs/reference/components#ErrorMessage) |
 | `<FieldArray>`, `useFieldArray('users')` | [`form.arrayField('users')`](/docs/learn/lists) |
 | `users[0].name` | `users.0.name` |
 | `errors.email` | `field.errors[0]?.message` |

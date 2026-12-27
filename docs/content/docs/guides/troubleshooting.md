@@ -8,9 +8,9 @@ description: Find what you see, read why it happens, and go to the page that exp
 <Accordions>
 <Accordion title="Nothing happens when I submit">
 
-There is an error that the page does not show. Put `<pre>{{ form.errors }}</pre>` in the template to see it. It usually is an error [of the whole form](/docs/learn/errors#errors-of-the-whole-form), of a field that is hidden, or of a field without a `<FieldError>`.
+There is an error that the page does not show. Put `<pre>{{ form.errors }}</pre>` in the template to see it. It usually is an error [of the whole form](/docs/learn/errors#errors-of-the-whole-form), of a field that is hidden, or of a field without a `<ErrorMessage>`.
 
-If the list is empty, the browser may have stopped the submit. [Add `novalidate`](/docs/learn/validation#turn-off-the-browsers-own-checks).
+If the list is empty, the browser may have stopped the submit. Look for `:novalidate="false"` on [`<Form>`](/docs/learn/validation#the-browsers-own-checks), or for a plain `<form>` without `novalidate`.
 
 </Accordion>
 <Accordion title="No error shows while I type">

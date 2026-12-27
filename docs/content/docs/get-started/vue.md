@@ -23,7 +23,7 @@ Call [`useForm`](/docs/reference/use-form) with a schema, the values to start wi
 
 ## 3. Bind the inputs
 
-[`<Form>`](/docs/reference/components#Form) renders the `<form>`. [`<Field>`](/docs/reference/components#Field) hands you one field to bind, and [`<FieldError>`](/docs/reference/components#FieldError) shows its message.
+[`<Form>`](/docs/reference/components#Form) renders the `<form>`. [`<Field>`](/docs/reference/components#Field) hands you one field to bind, and [`<ErrorMessage>`](/docs/reference/components#ErrorMessage) shows its message.
 
 <include cwd meta='title="sign-up.vue"'>examples/sign-up.vue{18,}</include>
 

@@ -13,7 +13,7 @@ In version 3, a field had a `path` and found its form by itself. In version 4 yo
 | `NotForm` | [`Form`](/docs/reference/components#Form) |
 | `NotField` | [`Field`](/docs/reference/components#Field) |
 | `NotArrayField` | [`ArrayField`](/docs/reference/components#ArrayField) |
-| `NotMessage` | [`FieldError`](/docs/reference/components#FieldError) |
+| `NotMessage` | [`ErrorMessage`](/docs/reference/components#ErrorMessage) |
 | The package `notform-nuxt` | `@notform/nuxt` |
 
 The options of `useNotForm` are the same in `useForm`.
@@ -36,7 +36,7 @@ The options of `useNotForm` are the same in `useForm`.
 ```vue-html nocheck
 <Field v-slot="{ field }" :field="form.field('email')">
   <input :id="field.path" v-model="field.model" v-bind="field.events">
-  <FieldError :errors="field" />
+  <ErrorMessage :errors="field" />
 </Field>
 ```
 

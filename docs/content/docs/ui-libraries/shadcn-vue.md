@@ -19,14 +19,14 @@ Add the components your form needs:
 npx shadcn-vue@latest add field input select checkbox button
 ```
 
-Both libraries have a `Field` and a `FieldError`. This page calls NotForm's `NotField`, and uses the `FieldError` of shadcn-vue:
+Both libraries have a `Field`. This page calls NotForm's `NotField`, and shows errors with the `FieldError` of shadcn-vue:
 
 ```ts nocheck
 import { Form, Field as NotField, useForm } from 'notform'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
 ```
 
-In Nuxt, [set an alias](/docs/reference/nuxt-module#aliases) instead.
+In Nuxt, [set an alias](/docs/reference/nuxt-module#aliases) for `Field` and `FieldError` instead.
 
 ## A text input
 

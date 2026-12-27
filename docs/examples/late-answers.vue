@@ -31,10 +31,7 @@ const username = form.field('username', { validateOn: { input: true } })
 </script>
 
 <template>
-  <Form
-    :form="form"
-    novalidate
-  >
+  <Form :form="form">
     <label>
       Username
       <input

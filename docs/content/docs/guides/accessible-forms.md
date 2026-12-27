@@ -24,7 +24,7 @@ With two forms on one page, the same path can exist twice. Add a prefix of your 
 - `aria-invalid` says that the input has a problem. It is also a good hook for the red border.
 - `aria-describedby` points to the message, so it is read together with the input. Leave it out while there is no error, because the message is not on the page then.
 
-[`<FieldError>`](/docs/reference/components#FieldError) puts the `id` you give it on its element.
+[`<ErrorMessage>`](/docs/reference/components#ErrorMessage) puts the `id` you give it on its element.
 
 ## 3. Move to the first problem
 

@@ -49,7 +49,6 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
   <UApp :locale="en_gb">
     <Form
       :form="form"
-      novalidate
       class="
         mx-auto grid gap-5 p-6 max-inline-md
 

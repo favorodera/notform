@@ -4,7 +4,7 @@ export const redirects: Readonly<Record<string, string>> = {
   '/docs/ai/llms-txt': '/docs/ai/docs-for-ai-tools',
   '/docs/api/array-field': '/docs/reference/components#ArrayField',
   '/docs/api/field': '/docs/reference/components#Field',
-  '/docs/api/field-error': '/docs/reference/components#FieldError',
+  '/docs/api/field-error': '/docs/reference/components#ErrorMessage',
   '/docs/api/form': '/docs/reference/components#Form',
   '/docs/api/types': '/docs/reference/types',
   '/docs/api/use-form': '/docs/reference/use-form',

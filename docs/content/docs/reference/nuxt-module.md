@@ -3,7 +3,7 @@ title: Nuxt module
 description: What @notform/nuxt adds to your app, and how to rename it.
 ---
 
-`@notform/nuxt` makes these names available without an import: `useForm`, `Form`, `Field`, `ArrayField` and `FieldError`. They are the ones from `notform`, unchanged.
+`@notform/nuxt` makes these names available without an import: `useForm`, `Form`, `Field`, `ArrayField` and `ErrorMessage`. They are the ones from `notform`, unchanged. `FieldError`, the old name of `ErrorMessage`, is there too.
 
 Types are not global. Import them from the module, so `notform` does not have to be in your `package.json`:
 

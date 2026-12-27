@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Field, FieldError, Form, useForm } from 'notform'
+import { ErrorMessage, Field, Form, useForm } from 'notform'
 import { useTemplateRef, watch } from 'vue'
 import { z } from 'zod'
 import { api } from './api'
@@ -31,10 +31,7 @@ watch(
 
 <template>
   <div ref="container">
-    <Form
-      :form="form"
-      novalidate
-    >
+    <Form :form="form">
       <Field
         v-slot="{ field }"
         :field="form.field('name')"
@@ -50,7 +47,7 @@ watch(
           :aria-invalid="!field.isValid"
         >
 
-        <FieldError
+        <ErrorMessage
           :id="`${field.path}-error`"
           :errors="field"
         />
@@ -72,7 +69,7 @@ watch(
           :aria-invalid="!field.isValid"
         >
 
-        <FieldError
+        <ErrorMessage
           :id="`${field.path}-error`"
           :errors="field"
         />

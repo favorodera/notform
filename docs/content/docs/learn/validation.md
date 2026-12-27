@@ -63,6 +63,8 @@ Answers can arrive in the wrong order. Someone types `ada`, then `ada2`, and the
 
 <include cwd>examples/snippets/learn.ts#validate</include>
 
-## Turn off the browser's own checks
+## The browser's own checks
 
-`<input type="email">` and `required` make the browser check too. It then blocks the submit and shows its own bubble, and your schema never runs. Add `novalidate` to [`<Form>`](/docs/reference/components#Form), as every example here does. You keep the right keyboard on phones.
+`<input type="email">` and `required` can make the browser check too. It would then block the submit and show its own bubble, and your schema would never run. So [`<Form>`](/docs/reference/components#Form) turns these checks off with `novalidate`. You keep the right keyboard on phones.
+
+Pass `:novalidate="false"` to turn them on again.

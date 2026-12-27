@@ -9,7 +9,7 @@ What `form.field()` returns. `FieldInstance<string>` is a field that holds a str
 
 | Member | Type | |
 | --- | --- | --- |
-| `model` | The type of the value | The value. Assigning to it writes to the form. |
+| `model` | The type of the value | The value. Assigning to it writes a copy to the form. |
 | `events` | [`FieldEvents`](#FieldEvents) | The handlers to bind to an input. |
 | `errors` | [`ValidationIssue[]`](/docs/reference/types#ValidationIssue) | The errors at exactly this path. |
 | `path` | `string` | Where the value is now. Changes when a row moves. |
