@@ -76,7 +76,7 @@ const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feat
       What it handles, and what it leaves to you
     </h2>
 
-    <!-- The lines between the cells are the background of the list, showing through its gaps. -->
+    <!-- The dividers are the list background, visible through the 1px gap. -->
     <ul
       class="
         grid gap-px border-bs bg-border

@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, shallowRef, useTemplateRef } from 'vue'
 
-/** Shows the app in `examples/<name>`, a page of its own because its styles reach the whole page. */
+/** Embeds the built app from `examples/<name>` in an iframe, which isolates its global styles. */
 const props = defineProps<{ name: string }>()
 
 const frame = useTemplateRef('frame')
 const height = shallowRef(600)
 
-/** What follows the page in the frame. Each new page in it starts over. */
+/** Observers of the current document in the iframe. Replaced on each load. */
 const observers: { disconnect: () => void }[] = []
 
 function connect() {
@@ -15,7 +15,7 @@ function connect() {
 
   stop()
 
-  // Until its own page is there, the frame holds an empty one.
+  // The iframe contains an empty document until the app has loaded.
   if (!page?.querySelector('#app')) {
     return
   }
@@ -29,7 +29,7 @@ function connect() {
   theme.observe(document.documentElement, { attributeFilter: [ 'class' ] })
 
   const resize = new ResizeObserver(() => {
-    // Hidden behind the code, it has no height.
+    // The height is 0 while the code tab is active, so the last one is kept.
     height.value = page.body.offsetHeight || height.value
   })
   resize.observe(page.body)
@@ -43,7 +43,7 @@ function stop() {
   }
 }
 
-// The frame of a page from the server can load before Vue listens for it.
+// A server-rendered iframe can finish loading before hydration, in which case `load` is missed.
 onMounted(connect)
 onBeforeUnmount(stop)
 </script>

@@ -46,7 +46,7 @@ function formatDate(date: string) {
 
 // #region group-blur
 
-// Reports blur once, when the focus leaves the whole group.
+// Triggers blur only when focus leaves the group, not when it moves within it.
 function onGroupBlur(event: FocusEvent, onBlur: () => void) {
   if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
     onBlur()

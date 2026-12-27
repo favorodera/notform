@@ -1,4 +1,4 @@
-/* What Vuesho renders from Markdown, in the site's language. Colours and corners come from the tokens. */
+/* Styles for the Markdown output of Vuesho, based on the design tokens. */
 .prose {
   --tw-prose-body: color-mix(in oklab, var(--foreground) 78%, var(--background));
 
@@ -81,7 +81,7 @@
 
   tr > td { border-block-start: 1px solid var(--border); }
 
-  /* In the reference, the last column explains the row. A phone has no room beside it, so it goes below. */
+  /* On small screens the last column, which holds the description, moves below the others. */
   @media (width < 40rem) {
     table:has(th:nth-child(3):last-child:empty, th:nth-child(4):last-child:empty) {
       tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; padding: 0.5rem 1rem; }
@@ -93,12 +93,12 @@
   }
 }
 
-/* The body of a note, a tab or an accordion. */
+/* Body of a callout, tab or accordion. */
 .block-body {
   > :first-child { margin-block-start: 0; }
   > :last-child { margin-block-end: 0; }
 
-  /* Code alone in a block needs no second surface. */
+  /* A code block that is the only child does not need its own background. */
   > figure.shiki:only-child {
     margin: 0;
     border: 0;
@@ -112,7 +112,7 @@ figure.shiki {
   box-shadow: none;
   .prose & { margin-block: 1.25rem; }
 
-  /* Code shows whole. Only code that folds scrolls, see `Example.vue`. */
+  /* Code blocks are shown at full height. Expandable ones scroll, see `Example.vue`. */
   .fd-scroll-container {
     max-block-size: none;
     scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
@@ -120,7 +120,7 @@ figure.shiki {
   }
 }
 
-/* The package managers of an install command. */
+/* Package manager tabs of an install command. */
 div:has(> [role="tablist"]):has(figure.shiki):not([data-slot]) {
   background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
 

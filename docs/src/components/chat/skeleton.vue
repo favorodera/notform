@@ -5,7 +5,7 @@ import { site } from '~/site/site'
 </script>
 
 <template>
-  <!-- The shape of the chat, shown while its code loads on the first open. -->
+  <!-- Placeholder shown while the chat is loading. -->
   <div class="flex flex-col p-3 block-full">
     <div
       class="
@@ -36,7 +36,7 @@ import { site } from '~/site/site'
       Loading the chat
     </p>
 
-    <!-- The real questions, unseen, give each block the width it will have. -->
+    <!-- Invisible text gives each block its final width. -->
     <div
       aria-hidden="true"
       class="

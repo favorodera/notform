@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [
     vue(),
     ui({
-      // The docs page sets the `dark` class.
+      // The colour mode is controlled by the docs page through the `dark` class.
       colorMode: false,
       experimental: {
         componentDetection: true,

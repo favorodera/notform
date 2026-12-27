@@ -1,6 +1,6 @@
 import { tv } from 'tailwind-variants'
 
-/** A list that opens from a button: a menu or a select. */
+/** Styles for menus and select lists. */
 export const popup = tv({
   slots: {
     content: `

@@ -5,7 +5,7 @@ import { tabs } from '@/ui/tabs'
 const props = withDefaults(defineProps<{
   items: string[]
 
-  /** Names the row of tabs for screen readers. */
+  /** Accessible name of the tab list. */
   label?: string
 }>(), { label: 'Alternatives' })
 

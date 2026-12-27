@@ -4,12 +4,12 @@ import { z } from 'zod'
 import { api } from './api'
 
 const schema = z.object({
-  // Text while someone types, a number of cents once it is valid.
+  // Input: text. Output: a number of cents.
   price: z.string()
     .regex(/^\d+(?:\.\d{1,2})?$/, 'Enter a price, like 12.50.')
     .transform((text) => Math.round(Number(text) * 100)),
 
-  // One line of text, then a list.
+  // Input: comma-separated text. Output: a list.
   tags: z.string().transform((text) => text.split(',').map((tag) => tag.trim())
     .filter(Boolean)),
 })

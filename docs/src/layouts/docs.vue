@@ -10,7 +10,7 @@ import SitePage from '@/components/site/page.vue'
 const props = defineProps<{ page: ContentPage }>()
 
 const pageTree = usePageTree()
-// Blog posts share the page tree, so the sidebar takes only the docs from it.
+// The page tree also contains the blog, so only the docs root is used.
 const tree = computed(() => selectTreeRoot(pageTree.value, 'docs'))
 </script>
 

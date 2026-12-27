@@ -7,17 +7,17 @@ export const productSchema = z.object({
   price: z.string().transform(Number),
 })
 
-/** What you save: { name: string, price: number } */
+/** Schema output: { name: string, price: number } */
 export type Product = SchemaOutput<typeof productSchema>
 
 export type ProductForm = UseFormInstance<typeof productSchema>
 
-/** What people type: { name: string, price: string } */
+/** Schema input: { name: string, price: string } */
 export type ProductInput = SchemaInput<typeof productSchema>
 
 /** 'name' | 'price' */
 export type ProductPath = InputPath<typeof productSchema>
 
-/** What a component for text inputs takes. */
+/** Props of a text field component. */
 export type TextFieldProps = { field: FieldInstance<string>, label: string }
 // #endregion inferred

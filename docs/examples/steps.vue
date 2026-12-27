@@ -7,7 +7,7 @@ import { api } from './api'
 const account = z.object({ email: z.email('Enter a valid email.') })
 const workspace = z.object({ workspace: z.string().min(1, 'Name the workspace.') })
 
-// Each step adds its rules to the ones before it, so the last one checks everything.
+// Each schema extends the previous one, so the last step validates the whole form.
 const steps = [ account, account.extend(workspace.shape) ] as const
 
 const step = ref(0)

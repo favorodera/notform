@@ -2,7 +2,7 @@
 import type { OGImageProps } from 'vuesho/og'
 import SiteMark from '~/site/mark.vue'
 
-/** The picture of a page in a link preview. It renders without the site's CSS. */
+/** Open Graph image of a page. Uses inline styles because the site CSS is not available here. */
 const props = defineProps<OGImageProps>()
 </script>
 
@@ -21,7 +21,7 @@ const props = defineProps<OGImageProps>()
     </div>
 
     <p style="max-width: 900px; margin: 32px 0 0; font-size: 60px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance">
-      <!-- The home page starts with the name, which is above it already. -->
+      <!-- Removes the site name from the title of the home page, because it is shown above. -->
       {{ props.title?.replace(`${props.site.name}: `, '') }}
     </p>
 

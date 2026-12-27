@@ -6,7 +6,7 @@ const props = defineProps<{ title: string }>()
 </script>
 
 <template>
-  <!-- The key makes a new drawing when the reader goes from one post to the next. -->
+  <!-- The key recreates the canvas when navigating between posts. -->
   <div class="overflow-clip surface">
     <GrainCanvas
       :key="props.title"

@@ -1,24 +1,24 @@
 import { reactive } from 'vue'
 
-/** A request an example has sent. The page shows it under the example. */
+/** A request sent by an example, shown below its preview. */
 export type ApiRequest = {
   body?: unknown
   method: 'GET' | 'POST' | 'PUT'
   path: string
 
-  /** Missing until the answer arrives. */
+  /** Undefined while the request is pending. */
   status?: number
 }
 
-/** Tells the page about each request, once it has one to show. */
+/** Notifies the docs page of each request. */
 export const watcher: { onRequest?: (request: ApiRequest) => void } = {}
 
 const TAKEN = new Set([ 'ada', 'admin', 'notform' ])
 
 /**
- * Answers a request the way a server would.
+ * Simulates the server response to a request.
  * @param request The request.
- * @returns The status and the body of the answer.
+ * @returns The status and body of the response.
  */
 function answer(request: ApiRequest): { json: unknown, status: number } {
   const { body, method, path } = request
@@ -54,7 +54,7 @@ async function send(method: ApiRequest['method'], path: string, body?: unknown):
   return Response.json(json, { status })
 }
 
-/** Stands in for your own API in the examples. Nothing leaves the page. */
+/** Mock API client used by the examples. No network request is made. */
 export const api = {
   get: (path: string) => send('GET', path),
   post: (path: string, body: unknown) => send('POST', path, body),

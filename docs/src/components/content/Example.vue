@@ -6,13 +6,13 @@ import Expandable from '@/components/expandable.vue'
 import { tabs } from '@/ui/tabs'
 import Tabs from './Tabs.vue'
 
-/** Runs a form beside its code, which the slot takes. */
+/** Shows a live example with its source code, which is passed as the default slot. */
 const props = withDefaults(defineProps<{
 
-  /** A file of `examples/`, or an app there when it is `framed`. */
+  /** Name of a file in `examples/`, or of an app in that folder when `styles` is `framed`. */
   name: string
 
-  /** Where its styles come from: this site, the form itself, or a page of its own in a frame. */
+  /** Source of the styles: the site, the example itself, or a separate app in an iframe. */
   styles?: 'framed' | 'own' | 'site'
 }>(), { styles: 'site' })
 </script>

@@ -5,8 +5,8 @@ const width = 200
 const settled = { arrived: 1, push: 0, x: 0, y: 0 }
 
 /**
- * A square picture in one shade of white.
- * @param alpha How opaque it is, up to 255.
+ * Creates a square white image with a uniform alpha.
+ * @param alpha The alpha value, from 0 to 255.
  * @returns The pixels.
  */
 const picture = (alpha: number) => new Uint8ClampedArray(width * width * 4).fill(255)

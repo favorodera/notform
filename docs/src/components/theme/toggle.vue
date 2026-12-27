@@ -5,7 +5,7 @@ import { useColorMode } from 'vuesho/client'
 
 const { preference } = useColorMode()
 
-// The server does not know the reader's choice, so it is marked once the page runs.
+// The preference is only known in the browser, so it is applied after mount.
 const isMounted = shallowRef(false)
 
 onMounted(() => {

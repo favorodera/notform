@@ -24,7 +24,7 @@ watch(
       container.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     }
   },
-  // Wait until the inputs have been marked as invalid.
+  // `aria-invalid` is updated on the next tick.
   { flush: 'post' },
 )
 </script>

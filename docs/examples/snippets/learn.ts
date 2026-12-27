@@ -69,10 +69,10 @@ export async function valuesFromCode() {
   // #region set-value
   form.values.address.city = 'Lagos'
 
-  // The same, for a path you have as text.
+  // Equivalent, using a path.
   form.setValue('address.city', 'Lagos')
 
-  // Writing does not check. Ask for it when you want it.
+  // Setting a value does not trigger validation.
   await form.field('address.city').validate()
   // #endregion set-value
 
@@ -80,9 +80,9 @@ export async function valuesFromCode() {
   const result = await form.validate()
 
   if (result.issues) {
-    // The same issues are in form.errors now, and next to their fields.
+    // The issues are also available in form.errors and on each field.
   } else {
-    // result.value is the output of the schema.
+    // result.value contains the schema output.
   }
   // #endregion validate
 
@@ -97,18 +97,18 @@ export async function valuesFromCode() {
   // #region set-error
   form.setError({ message: 'We do not deliver there.', path: [ 'address', 'city' ] })
 
-  // Without a path it is an error of the form.
+  // Without a path, the error belongs to the form.
   form.setError({ message: 'The shop is closed.' })
   // #endregion set-error
 
   // #region reset
-  // Back to where the form began.
+  // Restores the initial values.
   form.reset()
 
-  // From now on, the form begins here.
+  // Sets new initial values and restores them.
   form.reset({ address: { city: 'Accra' } })
 
-  // The current values become the new beginning.
+  // Uses the current values as the new initial values.
   form.reset(form.values)
   // #endregion reset
 }

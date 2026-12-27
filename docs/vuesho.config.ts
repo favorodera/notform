@@ -27,7 +27,7 @@ async function indexReleases() {
       url: `/releases#${version}`,
     }))
   } catch {
-    // The docs stay searchable when GitHub does not answer.
+    // Search still works without the releases when GitHub is unavailable.
     return []
   }
 }
@@ -59,7 +59,7 @@ export default createSite({
     chatPlugin({
       instructions: site.chat.instructions,
       model: google(site.chat.model),
-      // The default of 5 can run out on searches, before the answer.
+      // The default limit of 5 steps can be used up by searches before the answer is written.
       stopWhen: ({ steps }) => steps.length >= 10,
     }),
   )

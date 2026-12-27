@@ -13,7 +13,7 @@ const parse = (text: string) => ts.createSourceFile('file.ts', text, ts.ScriptTa
 const reference = read(content, 'reference/*.md').map(({ text }) => text)
   .join('\n')
 
-// The part of the reference under the heading of a name.
+// Returns the reference section of an export.
 const entry = (name: string) => reference.split(/^(?=## )/m).find((part) => part.split('\n', 1)[0]?.endsWith(`[#${name}]`))
 
 const publicNames = [ 'index.ts', 'public-types.ts' ].flatMap((file) => parse(readFileSync(`${library}/${file}`, 'utf8')))
@@ -21,7 +21,7 @@ const publicNames = [ 'index.ts', 'public-types.ts' ].flatMap((file) => parse(re
     ? statement.exportClause.elements.map(({ name }) => name.text)
     : []))
 
-// The members written in a type of the library, without the ones it takes from another type.
+// Returns the members declared directly in a library type, without inherited ones.
 function membersOf(typeName: string) {
   const declaration = read(library, 'types/*.ts').flatMap(({ text }) => [ ...parse(text) ])
     .find((statement) => ts.isTypeAliasDeclaration(statement) && statement.name.text === typeName) as ts.TypeAliasDeclaration

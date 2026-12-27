@@ -1,10 +1,10 @@
 /*
- * The styles, in the order they load:
- *   styles/tokens.css   every colour, corner and font
- *   styles/tailwind.css gives the tokens their Tailwind names, and hands them to Vuesho's UI
- *   styles/shell.css    the shared pieces: the width, links, surfaces
- *   styles/vuesho.css   fits Vuesho's own components to them
- *   styles/examples.css the forms that run inside the pages
+ * Stylesheets in load order:
+ *   styles/tokens.css   colours, radius and fonts
+ *   styles/tailwind.css maps the tokens to Tailwind and to the Vuesho UI
+ *   styles/shell.css    base styles, layout utilities and animations
+ *   styles/vuesho.css   overrides for the Vuesho components
+ *   styles/examples.css styles for the live examples
  */
 @import "@ui-sdk/core/layer.css";
 @import "vuesho/style/neutral.css";

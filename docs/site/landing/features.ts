@@ -1,11 +1,11 @@
 export type Feature = { lines: Line[], text: string, title: string }
 
-/** A line of a drawing. Without a tone it is the plain colour of the text. */
+/** A stroke of an illustration, as SVG path data. Uses the text colour when `tone` is omitted. */
 type Line = { d: string, isQuiet?: boolean, tone?: 'destructive' | 'info' | 'success' }
 
 /**
- * What NotForm takes care of, each with a small drawing made of signal lines, 120 wide and 40 high.
- * Keep names of components and options out of here: they live in the docs.
+ * Features listed on the landing page. The illustrations use a 120 × 40 coordinate space.
+ * API names are left out, so this list does not depend on the API.
  */
 export const features: Feature[] = [
   {

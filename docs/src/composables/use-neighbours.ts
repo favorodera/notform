@@ -3,8 +3,8 @@ import { useRoute } from 'vuesho/client'
 import { useFooterItems } from 'vuesho/ui/utils/use-footer-items'
 
 /**
- * The pages before and after the current one, in the order of the sidebar.
- * @returns Both pages, each missing at its end of the docs.
+ * Returns the previous and next page, in sidebar order.
+ * @returns The previous and next page, undefined at either end.
  */
 export function useNeighbours() {
   const items = useFooterItems()

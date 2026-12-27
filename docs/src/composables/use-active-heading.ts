@@ -2,9 +2,9 @@ import type { TOCEntry } from 'vuesho/client'
 import { computed, onMounted, onScopeDispose, shallowRef, watch } from 'vue'
 
 /**
- * Finds the section that is being read: the last heading above the upper third of the screen.
+ * Tracks the active heading: the last one above the top third of the viewport.
  * @param toc The headings of the page.
- * @returns The place of the heading in the list. The first one until the page scrolls past another.
+ * @returns The index of the active heading. Defaults to the first one.
  */
 export function useActiveHeading(toc: () => TOCEntry[]) {
   const passed = shallowRef(0)
@@ -25,7 +25,7 @@ export function useActiveHeading(toc: () => TOCEntry[]) {
 
   onMounted(() => {
     update()
-    // An observer reports only the headings on screen, and a long section has none.
+    // An `IntersectionObserver` reports nothing while no heading is visible, as in a long section.
     // eslint-disable-next-line unicorn/prefer-observer-apis
     addEventListener('scroll', update, { passive: true })
     onScopeDispose(() => {

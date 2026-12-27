@@ -12,7 +12,7 @@ async function ask(username: string) {
 
     return isTaken
   } catch (error) {
-    // Ask again next time.
+    // Failed requests are not cached.
     answers.delete(username)
 
     throw error
@@ -36,7 +36,7 @@ const form = useForm({
   },
   schema: z.object({
     username: username.refine(
-      // Ask only about names that pass the other rules.
+      // Skips the request when the name already fails the synchronous rules.
       async (value) => !username.safeParse(value).success || !(await isTaken(value)),
       'That username is taken.',
     ),

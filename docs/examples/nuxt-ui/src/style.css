@@ -3,11 +3,11 @@
 @import "@nuxt/ui";
 @import "../../../src/styles/tokens.css";
 
-/* A frame with another scheme than the page around it gets a solid background from the browser. */
+/* Browsers paint an opaque background when the colour scheme of a frame differs from its parent. */
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 
-/* Nuxt UI in the colours of the docs page around it. */
+/* Maps the colours of Nuxt UI to the tokens of the docs site. */
 :root,
 .light,
 .dark {
@@ -36,7 +36,7 @@
 }
 
 @layer base {
-  /* The docs page is the background. */
+  /* Transparent, so the background of the docs page shows through. */
   body {
     @apply bg-transparent;
   }

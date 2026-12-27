@@ -6,12 +6,12 @@ import { RenderNode } from 'vuesho/ui/layouts/shared'
 import ChatSkeleton from '@/components/chat/skeleton.vue'
 import { button } from '@/ui/button'
 
-// It returns only the props that a layout declares.
+// `useLayoutProps` returns only the props that are listed.
 const layoutProps = useLayoutProps<DocsLayoutProps>({ props: [ 'aiChat' ] })
 
 /**
- * Puts a suggested question in the box, to change or send. The chat would send it at once, and has no option for this.
- * @param event A click in the panel, before the chat sees it.
+ * Fills the input with a suggested question. By default the chat sends it immediately, with no option to change that.
+ * @param event A click inside the panel, in the capture phase.
  */
 function fillIn(event: MouseEvent) {
   const question = (event.target as Element).closest('[aria-label="Suggestions"] button')?.textContent
@@ -35,7 +35,7 @@ function fillIn(event: MouseEvent) {
     :open="layoutProps.aiChat.open"
     @update:open="layoutProps.aiChat.onOpenChange($event)"
   >
-    <!-- A phone opens it from the search panel. -->
+    <!-- On small screens this action is in the search dialog. -->
     <DialogTrigger :class="button({ class: 'max-sm:hidden' })">
       Ask AI
     </DialogTrigger>

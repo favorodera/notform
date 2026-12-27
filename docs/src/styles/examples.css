@@ -1,4 +1,4 @@
-/* The examples are plain HTML without a class, so what a reader copies has none either. */
+/* Styles for the examples, selected by element because their markup has no classes. */
 .example {
   :where(form, fieldset) {
     display: grid;
@@ -12,7 +12,7 @@
     padding: 0;
     border: 0;
 
-    /* A group of fields, not of choices. */
+    /* Fieldsets that contain text fields, as opposed to radio buttons or checkboxes. */
     &:where(:has(> input, > label > :is(input:not([type="radio"], [type="checkbox"]), textarea))) {
       gap: 1.25rem;
     }
@@ -41,11 +41,11 @@
       font-weight: 400;
     }
 
-    /* A label beside its input instead of around it. */
+    /* Labels placed before the input instead of around it. */
     + :where(input, textarea, [role]) { margin-block-start: -0.85rem; }
   }
 
-  /* The name of a control that a label cannot point to. */
+  /* Names of controls that cannot be referenced by a `label`. */
   strong {
     font-size: 0.875rem;
     font-weight: 500;
@@ -59,7 +59,7 @@
     border: 1px solid var(--input);
     color: var(--foreground);
     background: var(--card);
-    /* Smaller than 1rem, and Safari on a phone zooms in when it gets the focus. */
+    /* Safari on iOS zooms in on focused inputs with a font size below 1rem. */
     font: 400 1rem/1.4 var(--font-sans);
 
     @media (width >= 40rem) { font-size: 0.875rem; }
@@ -76,7 +76,7 @@
     accent-color: var(--primary);
   }
 
-  /* What `FieldError` renders. */
+  /* Rendered by `FieldError`. */
   :where(form, fieldset, li) > span {
     margin-block-start: -0.8rem;
     color: var(--destructive);
@@ -120,7 +120,7 @@
     }
   }
 
-  /* A row of buttons. */
+  /* Button rows. */
   div:has(> button):not([role]) {
     display: flex;
     flex-wrap: wrap;
@@ -161,7 +161,7 @@
     font-size: 1.25rem;
   }
 
-  /* Reka UI brings no styles, only roles and states to put them on. */
+  /* Reka UI components are unstyled and are selected by role and state. */
   :where([role="combobox"], [role="group"]:has([role="spinbutton"])) {
     display: flex;
     align-items: center;
@@ -179,7 +179,7 @@
     }
   }
 
-  /* A number, with a button at each end. */
+  /* Number field with a button at each end. */
   [role="group"]:has(> input[role="spinbutton"]) {
     padding: 0;
 
@@ -196,7 +196,7 @@
     &[data-placeholder] { color: var(--muted-foreground); }
   }
 
-  /* What a closed list leaves behind, which would get a gap of its own. */
+  /* Empty element left by a closed select, which would add an extra grid gap. */
   form > div:empty { display: none; }
 
   [role="listbox"] {

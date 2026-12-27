@@ -1,4 +1,4 @@
-/** Where the pages of the docs before the redesign are now. */
+/** Redirects from the docs pages before the redesign to their current addresses. */
 export const redirects: Readonly<Record<string, string>> = {
   '/docs/ai/agent-skill': '/docs/ai/docs-for-ai-tools#agent-skill',
   '/docs/ai/llms-txt': '/docs/ai/docs-for-ai-tools',

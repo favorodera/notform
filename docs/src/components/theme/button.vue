@@ -6,7 +6,7 @@ import { button } from '@/ui/button'
 const { isDark, preference } = useColorMode()
 </script>
 
-<!-- A phone has it in the search panel, with the rest that does not fit the header. -->
+<!-- On small screens this action is in the search dialog. -->
 <template>
   <button
     type="button"

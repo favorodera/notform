@@ -6,7 +6,7 @@ const emit = defineEmits<{ leave: [], rate: [ value: number ] }>()
 function onFocusout(event: FocusEvent) {
   const group = event.currentTarget as HTMLElement
 
-  // Moving from star to star is not leaving.
+  // Ignores focus moving between the stars.
   if (!group.contains(event.relatedTarget as Node | null)) {
     emit('leave')
   }

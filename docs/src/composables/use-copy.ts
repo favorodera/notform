@@ -1,8 +1,8 @@
 import { onScopeDispose, shallowRef } from 'vue'
 
 /**
- * Copies text, and says so for a moment.
- * @returns The function that copies, and whether it has just done so.
+ * Copies text to the clipboard and exposes a temporary confirmation state.
+ * @returns The copy function and the confirmation state.
  */
 export function useCopy() {
   const isCopied = shallowRef(false)

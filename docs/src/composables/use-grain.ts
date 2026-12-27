@@ -2,24 +2,24 @@ import { onBeforeUnmount, onMounted, type ShallowRef } from 'vue'
 import { drawGrain, type Grain, type GrainState, sowGrain } from '@/utils/grain'
 
 /**
- * Paints the picture that the grain is made from. Opaque means dense.
- * @param context The canvas, measured in CSS pixels.
+ * Paints the source image of a grain drawing. The alpha channel sets the density.
+ * @param context The canvas context, in CSS pixels.
  * @param size The size of the canvas.
- * @param token Reads a colour of the theme, like `--foreground`.
+ * @param token Returns the value of a theme token, such as `--foreground`.
  */
 export type Paint = (context: CanvasRenderingContext2D, size: { height: number, width: number }, token: (name: string) => string) => void
 
 type GrainOptions = {
-  /** Only gathers, and then stays as it is. */
+  /** Disables the pointer interaction. */
   ignoresPointer?: boolean
 
   paint: Paint
 }
 
 /**
- * Turns a canvas into a drawing in grain, which gathers when it comes into view and gives way to the mouse or a finger.
+ * Renders an animated grain drawing on a canvas. The grain assembles when it enters the viewport and reacts to the pointer.
  * @param canvas The canvas.
- * @param options Reads what to draw, and what it answers to.
+ * @param options Returns the options of the drawing.
  */
 export function useGrain(canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>, options: () => GrainOptions) {
   let stop: (() => void) | undefined
@@ -36,13 +36,13 @@ export function useGrain(canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>,
 }
 
 /**
- * Keeps one drawing on the screen, until it is stopped.
+ * Runs the animation of one drawing.
  * @param element The canvas.
- * @param context Its context.
- * @param options What to draw, and what it answers to.
- * @param options.ignoresPointer Whether it leaves the pointer alone.
- * @param options.paint Paints the picture.
- * @returns Stops it.
+ * @param context The 2D context of the canvas.
+ * @param options The options of the drawing.
+ * @param options.ignoresPointer Disables the pointer interaction.
+ * @param options.paint Paints the source image.
+ * @returns A function that stops the animation and removes the listeners.
  */
 function animate(element: HTMLCanvasElement, context: CanvasRenderingContext2D, { ignoresPointer, paint }: GrainOptions) {
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -86,7 +86,7 @@ function animate(element: HTMLCanvasElement, context: CanvasRenderingContext2D, 
 
     const isMoving = state.push < 0.99 || Math.hypot(pointer.x - state.x, pointer.y - state.y) > 0.3
 
-    // Nothing left to move, so nothing runs until the pointer does.
+    // The loop stops when nothing is moving. `wake` restarts it.
     frame = state.arrived < 1 || (!isSettled && isMoving) ? requestAnimationFrame(step) : 0
   }
 
@@ -144,7 +144,7 @@ function animate(element: HTMLCanvasElement, context: CanvasRenderingContext2D, 
     wake()
   }
 
-  // The text beside it has waited, see `with-grain` in the styles.
+  // Starts the text animations that are delayed by `with-grain`.
   function bringText() {
     const scene = element.closest('.with-grain')
 
@@ -175,7 +175,7 @@ function animate(element: HTMLCanvasElement, context: CanvasRenderingContext2D, 
 
   resize.observe(element)
 
-  // A drawing of a word needs its font.
+  // Repaints once the fonts have loaded, because `paintWord` uses the site font.
   if (document.fonts.status === 'loading') {
     void document.fonts.ready.then(() => !listeners.signal.aborted && make())
   }
@@ -189,7 +189,7 @@ function animate(element: HTMLCanvasElement, context: CanvasRenderingContext2D, 
   if (!isStill && !ignoresPointer) {
     const options = { passive: true, signal: listeners.signal }
 
-    // On the window, because text lies over the drawing. A finger that scrolls ends the pointer events, but not the touch ones.
+    // Listens on `window` because the text covers the canvas. Touch events are used for touch input because scrolling cancels pointer events.
     addEventListener('pointermove', (event) => {
       if (event.pointerType !== 'touch') {
         follow(event)

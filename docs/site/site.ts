@@ -2,9 +2,9 @@ import { version } from '../../packages/vue/package.json'
 
 const MOTTO = [ 'Vue forms without', 'the friction' ] as const
 
-/** The facts about NotForm that the pages share. */
+/** Site-wide metadata and configuration. */
 export const site = {
-  /** Shown as the byline of blog posts, by the id that a post lists in `authors`. */
+  /** Blog authors by id. Posts refer to them in their `authors` frontmatter. */
   authors: {
     favorodera: {
       name: 'Favour Emeka',
@@ -27,12 +27,12 @@ export const site = {
   description: 'Headless form state and validation for Vue. Bring your own schema and keep your own components.',
   git: { dir: 'docs', repo: 'notform', user: 'favorodera' },
 
-  /** The language of the text, and how dates and numbers are written. */
+  /** Language of the content and locale for dates and numbers. */
   lang: 'en-GB',
   license: 'https://github.com/favorodera/notform/blob/main/LICENSE',
   motto: MOTTO.join(' '),
 
-  /** Broken by hand, because a break that depends on the width moves when the font arrives. */
+  /** Explicit line breaks, because automatic wrapping shifts when the web font loads. */
   mottoLines: MOTTO,
   name: 'NotForm',
 

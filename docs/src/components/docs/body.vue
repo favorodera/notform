@@ -9,7 +9,7 @@ import PageNeighbours from '@/components/page/neighbours.vue'
 import SponsorCard from '@/components/sponsor-card.vue'
 import { useNeighbours } from '@/composables/use-neighbours'
 
-/** The list of pages, the text, and what is on the page. It sits below the context that `useNeighbours` reads. */
+/** Body of a docs page: sidebar, content and table of contents. Separate from the layout because `useNeighbours` needs its tree context. */
 const props = defineProps<{ page: ContentPage, tree: Root }>()
 
 const neighbours = useNeighbours()

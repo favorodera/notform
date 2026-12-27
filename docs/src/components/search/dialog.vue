@@ -29,7 +29,7 @@ const results = computed(() => data.value?.items.filter((result) => result.type 
 
 const sitePages = [ { text: 'Home', url: '/' }, ...site.nav ]
 
-/** The docs, without the pages that the site's own list has. */
+/** Docs pages by group, without the ones already listed in `sitePages`. */
 const docs = computed(() => docsGroups(selectTreeRoot(pageTree.value, 'docs'))
   .map((group) => ({ ...group, pages: group.pages.filter(({ url }) => sitePages.every((item) => item.url !== url)) }))
   .filter((group) => group.pages.length))
@@ -38,7 +38,7 @@ interface Action {
   run?: () => void
   text: string
 
-  /** Leads away from the pages of the site, so it opens in a new tab. */
+  /** External address, opened in a new tab. */
   url?: string
 }
 

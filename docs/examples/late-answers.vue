@@ -3,7 +3,7 @@ import { Form, useForm } from 'notform'
 import { ref } from 'vue'
 import { z } from 'zod'
 
-// A server that is slow for "ada", and quick for every other name.
+// Simulates a server that responds slowly for "ada" and quickly for other names.
 async function isTaken(username: string) {
   await new Promise((resolve) => {
     setTimeout(resolve, username === 'ada' ? 2000 : 200)

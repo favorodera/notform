@@ -13,7 +13,7 @@ import SiteMark from '~/site/mark.vue'
 import { site } from '~/site/site'
 
 defineSlots<{
-  /** What the phone menu shows under the main links, like the pages of the docs. */
+  /** Content of the mobile menu below the main links, such as the docs navigation. */
   default?: () => void
 }>()
 

@@ -33,19 +33,23 @@ const neighbours = computed(() => {
       "
     />
 
-    <div class="split gutter py-12">
+    <div
+      class="
+        grid gap-x-12 gap-y-6 gutter py-12
+
+        lg:grid-cols-[14rem_minmax(0,1fr)]
+      "
+    >
       <aside
         class="
           self-start
-
-          max-lg:hidden
 
           lg:sticky lg:inset-bs-24
         "
       >
         <Link
           href="/blog"
-          class="mbe-8 flex items-center gap-1 text-sm quiet-link"
+          class="flex items-center gap-1 text-sm quiet-link"
         >
           <ChevronLeft
             aria-hidden="true"
@@ -54,7 +58,14 @@ const neighbours = computed(() => {
           All posts
         </Link>
 
-        <PageContents :page="props.page" />
+        <PageContents
+          :page="props.page"
+          class="
+            mbs-8
+
+            max-lg:hidden
+          "
+        />
       </aside>
 
       <article class="max-inline-2xl min-inline-0">

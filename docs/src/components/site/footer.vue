@@ -58,7 +58,7 @@ const links = [
         </Link>
       </nav>
 
-      <!-- A phone has it in the search panel. -->
+      <!-- On small screens this action is in the search dialog. -->
       <ThemeToggle class="max-sm:hidden" />
     </div>
   </footer>

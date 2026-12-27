@@ -13,7 +13,7 @@ import ServerErrors from '~/examples/server-errors.vue'
 import Steps from '~/examples/steps.vue'
 import Username from '~/examples/username.vue'
 
-/** What the pages say about an example has to happen when it runs. */
+/** Verifies the behaviour that the docs describe for each example. */
 describe('examples', () => {
   beforeEach(() => {
     vi.restoreAllMocks()

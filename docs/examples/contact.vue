@@ -11,7 +11,7 @@ const form = useForm({
   },
   schema: z
     .object({ email: z.string(), phone: z.string() })
-    // No path: the rule is about the form, not about one field.
+    // Without a path, the error belongs to the form instead of a field.
     .refine(({ email, phone }) => email || phone, 'Leave an email or a phone number.'),
 })
 

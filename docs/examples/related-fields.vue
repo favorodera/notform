@@ -17,14 +17,14 @@ const form = useForm({
     .refine(({ confirm, password }) => confirm === password, {
       message: 'The passwords do not match.',
       path: [ 'confirm' ],
-      // Zod skips this rule while any other field is invalid, unless told when to run it.
+      // By default Zod skips this rule while another field is invalid.
       when: () => true,
     }),
 })
 
 const confirm = form.field('confirm')
 
-// A new password can make the second one wrong, or right again.
+// Changing the password can change whether the confirmation matches.
 watch(() => form.values.password, () => {
   if (confirm.isTouched) {
     void confirm.validate()

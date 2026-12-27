@@ -2,7 +2,7 @@
 import { type Component, computed, defineAsyncComponent, shallowRef } from 'vue'
 import { type ApiRequest, watcher } from '~/examples/api'
 
-/** Runs a file of `examples/`, with the requests it sends below it. */
+/** Renders a component from `examples/` and lists the requests it sends. */
 const props = defineProps<{ hasOwnStyles?: boolean, name: string }>()
 
 const examples = import.meta.glob<Component>('/examples/*.vue', { import: 'default' })
@@ -17,7 +17,7 @@ const Example = defineAsyncComponent(load)
 const requests = shallowRef<ApiRequest[]>([])
 const latest = computed(() => requests.value.at(-1))
 
-// The examples share one API, so the one in use takes its requests.
+// All examples share one mock API, so the active example subscribes to it.
 function listen() {
   watcher.onRequest = (request) => {
     requests.value = [ ...requests.value.slice(-3), request ]

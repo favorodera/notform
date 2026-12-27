@@ -5,7 +5,7 @@ import SiteHeader from '@/components/site/header.vue'
 defineSlots<{
   default?: () => void
 
-  /** What the phone menu shows under the main links. */
+  /** Content of the mobile menu below the main links. */
   menu?: () => void
 }>()
 </script>

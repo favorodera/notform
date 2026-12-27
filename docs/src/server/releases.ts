@@ -2,7 +2,7 @@ import { type ChangelogEntry, fetchGitHubReleases } from '@vuesho/changelog'
 import { site } from '~/site/site'
 
 export interface Contributor {
-  /** The GitHub name, when the release or the site gives it. */
+  /** GitHub username, when known. */
   login?: string
   name: string
 }
@@ -16,16 +16,16 @@ export interface Release {
 
 const CONTRIBUTORS = /^### [^\n]*Contributors[\s\S]*?(?=^### |(?![\s\S]))/m
 
-/** A link to a file of the repository, which only works on GitHub. */
+/** Matches relative links to repository files, which only resolve on GitHub. */
 const RELATIVE_LINK = /\]\((?![a-z]+:|#)(?:\.{0,2}\/)*([^)]+)\)/g
 const FILES = `https://github.com/${site.git.user}/${site.git.repo}/blob/main/`
 
 const logins = new Map<string, string>(Object.entries(site.authors).map(([ login, { name } ]) => [ name, login ]))
 
 /**
- * Turns a GitHub release into what the page shows.
- * @param entry The release. Its list of contributors can hold email addresses, which stay out of the result.
- * @returns The release, with the contributors apart from the notes.
+ * Converts a GitHub release to the format of the releases page.
+ * @param entry The GitHub release. Email addresses in its contributor list are omitted from the result.
+ * @returns The release, with the contributors separated from the notes.
  */
 export function toRelease(entry: ChangelogEntry): Release {
   const content = (entry.content ?? '').replaceAll('\r\n', '\n')
@@ -54,12 +54,12 @@ interface ReleaseCache {
   time: number
 }
 
-// Global, because the dev server loads this file again after each edit, and once more for the search.
+// Stored globally because the dev server evaluates this module more than once.
 const shared = globalThis as typeof globalThis & { notformReleases?: ReleaseCache }
 const cache = shared.notformReleases ??= { releases: Promise.resolve([]), time: 0 }
 
 /**
- * Reads the ten newest releases from GitHub, without the early ones, and keeps them for a day.
+ * Fetches the ten latest stable releases from GitHub and caches them for 24 hours.
  * @returns The releases, newest first.
  */
 export function getReleases(): Promise<Release[]> {
@@ -73,13 +73,13 @@ export function getReleases(): Promise<Release[]> {
 
 async function fetchReleases() {
   try {
-    // shortcut: one page of 30 also counts the early releases, read a second page if ten are ever not in it
+    // shortcut: reads one page of 30 entries, which has fewer than ten stable releases if prereleases outnumber them
     const { entries } = await fetchGitHubReleases({ owner: site.git.user, repo: site.git.repo, token: process.env.GITHUB_TOKEN })
 
     return entries.filter((entry) => !entry.prerelease).slice(0, 10)
       .map((entry) => toRelease(entry))
   } catch (error) {
-    // The next reader asks again, instead of getting this failure for a day.
+    // Failed requests are not cached, so the next call retries.
     cache.time = 0
     throw error
   }

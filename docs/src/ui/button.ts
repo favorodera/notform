@@ -1,6 +1,6 @@
 import { tv, type VariantProps } from 'tailwind-variants'
 
-/** Every button, and every link that looks like one. */
+/** Styles for buttons and links styled as buttons. */
 export const button = tv({
   base: `
     inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm

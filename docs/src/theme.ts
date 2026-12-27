@@ -18,9 +18,9 @@ export default defineTheme<typeof app>({
   extends: baseTheme,
   head: [
     { attrs: { href: `${import.meta.env.BASE_URL}favicon.svg`, rel: 'icon', type: 'image/svg+xml' }, tag: 'link' },
-    // Without these the text shows in another font first, and moves when its own arrives.
+    // Preloading the fonts prevents a layout shift when they replace the fallback.
     ...[ sansFont, monoFont ].map((href) => ({ attrs: { as: 'font', crossorigin: '', href, rel: 'preload', type: 'font/woff2' }, tag: 'link' })),
-    // The dev server adds the CSS with JavaScript, after the page has shown without it. A build has it in the HTML.
+    // In development Vite injects CSS through JavaScript, which causes a flash of unstyled content.
     ...(import.meta.env.DEV ? [ { attrs: { href: '/src/theme.css', rel: 'stylesheet' }, tag: 'link' } as const ] : []),
   ],
   layoutProps: () => ({

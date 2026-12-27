@@ -6,8 +6,8 @@ import { redirects } from './site/redirects.ts'
 const folder = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 
 /**
- * Reads the stars once, when the site is built, because GitHub limits how often a reader can ask.
- * @returns The number, or 0 when GitHub does not answer: the button then shows without it.
+ * Fetches the GitHub star count at build time, which avoids the API rate limit for visitors.
+ * @returns The star count, or 0 when the request fails. The header hides the count when it is 0.
  */
 async function fetchStars() {
   try {
@@ -20,10 +20,10 @@ async function fetchStars() {
   }
 }
 
-// Vercel keeps the page, its data and its image for a day, then reads GitHub again in the background.
+// Cached by Vercel for 24 hours, then revalidated in the background.
 const DAILY = { isr: 86_400 }
 
-// Every page is also there as Markdown.
+// Each page also has a `.md` version, so both addresses are redirected.
 const MOVED = Object.fromEntries(Object.entries(redirects).flatMap(([ from, to ]) => [
   [ from, { redirect: { status: 301, to } } ],
   [ `${from}.md`, { redirect: { status: 301, to: to.replace(/(?=#|$)/, '.md') } } ],
@@ -41,9 +41,9 @@ export default defineConfig(async () => ({
   },
   plugins: [ vuesho() ],
   resolve: {
-    // A list, because the first match wins.
+    // An array keeps the order: the first match wins, so the longer alias comes first.
     alias: [
-      // The import a reader has in their own project, for the shadcn-vue example. The site has no such folder.
+      // Lets the shadcn-vue example use the import path that the CLI generates.
       { find: '@/components/ui', replacement: folder('examples/shadcn-vue') },
       { find: '@', replacement: folder('src') },
       { find: '~', replacement: folder('.').replace(/[\\/]$/, '') },

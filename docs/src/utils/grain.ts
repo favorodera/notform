@@ -1,27 +1,27 @@
-/** Every speck of a drawing: the pixel it belongs to, and its colour as the canvas stores it, without the alpha. */
+/** The specks of a drawing: `homes` holds their pixel indexes, `colours` their packed ABGR colours without alpha. */
 export type Grain = { colours: Uint32Array, homes: Uint32Array }
 
-/** Where the drawing is: how much of it has arrived, and how hard the pointer pushes, both from 0 to 1. */
+/** Animation state: progress of the entrance and strength of the pointer effect, both from 0 to 1, and the pointer position. */
 export type GrainState = { arrived: number, push: number, x: number, y: number }
 
-/** How far around the pointer the specks move, in pixels. Less in a small drawing, so its shape stays readable. */
+/** Radius of the pointer effect in pixels. Reduced for small drawings, so the shape stays recognisable. */
 const REACH = 110
 
-/** How bright a speck is when nothing touches it, up to 255. */
+/** Alpha of a speck at rest, from 0 to 255. */
 const REST = 160
 
 /**
- * Draws the specks: at home, on their way there, or pushed aside by the pointer.
+ * Draws one frame of the grain.
  * @param grain The specks.
- * @param grain.colours Their colours.
- * @param grain.homes The pixels they belong to.
- * @param target The pixels to draw on, one number each.
- * @param width The width of the drawing.
- * @param state Where the drawing is.
- * @param state.arrived How much of it has arrived.
- * @param state.push How hard the pointer pushes.
- * @param state.x Where the pointer is, from the left.
- * @param state.y Where the pointer is, from the top.
+ * @param grain.colours The packed colours.
+ * @param grain.homes The pixel indexes.
+ * @param target The pixels of the canvas, packed as 32-bit integers.
+ * @param width The width of the canvas.
+ * @param state The animation state.
+ * @param state.arrived The progress of the entrance.
+ * @param state.push The strength of the pointer effect.
+ * @param state.x The horizontal pointer position.
+ * @param state.y The vertical pointer position.
  */
 export function drawGrain({ colours, homes }: Grain, target: Uint32Array, width: number, { arrived, push, x, y }: GrainState) {
   const height = target.length / width
@@ -29,7 +29,7 @@ export function drawGrain({ colours, homes }: Grain, target: Uint32Array, width:
 
   target.fill(0)
 
-  // An indexed loop, because this runs for every speck on every frame.
+  // Performance: runs for every speck on every frame.
   // eslint-disable-next-line unicorn/no-for-loop
   for (let index = 0; index < homes.length; index++) {
     const home = homes[index]
@@ -54,7 +54,7 @@ export function drawGrain({ colours, homes }: Grain, target: Uint32Array, width:
       const squared = across * across + down * down
 
       if (squared < reach * reach) {
-        // Like a lens: the specks move out towards a ring, and never past each other.
+        // Lens effect: specks move outwards and keep their relative order.
         const force = (1 - Math.sqrt(squared) / reach) ** 2 * push
 
         left += across * force * 1.6
@@ -73,8 +73,8 @@ export function drawGrain({ colours, homes }: Grain, target: Uint32Array, width:
 }
 
 /**
- * Turns a picture into specks. The more opaque a pixel, the bigger the chance that it gets one.
- * @param pixels The picture, four numbers a pixel.
+ * Samples specks from an image. The alpha of a pixel is the probability that it becomes a speck.
+ * @param pixels The image as RGBA values.
  * @returns The specks.
  */
 export function sowGrain(pixels: Uint8ClampedArray): Grain {
@@ -96,9 +96,9 @@ export function sowGrain(pixels: Uint8ClampedArray): Grain {
 }
 
 /**
- * The same number from 0 to 1 for the same input, so a drawing keeps its grain when it is made again.
- * @param seed Any whole number.
- * @returns The number.
+ * Deterministic pseudo-random number, so a repainted drawing keeps the same grain.
+ * @param seed An integer.
+ * @returns A number from 0 to 1.
  */
 function pick(seed: number) {
   let value = Math.imul(seed ^ 0x9E_37_79_B9, 0x85_EB_CA_6B)

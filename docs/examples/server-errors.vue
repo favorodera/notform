@@ -10,7 +10,7 @@ const form = useForm({
     try {
       const response = await api.post('/members', data)
 
-      // Your API decides this shape. Here it is { errors: { username: 'That username is taken.' } }.
+      // Example response: { errors: { username: 'That username is taken.' } }
       if (response.status === 422) {
         const { errors } = await response.json() as { errors: Record<string, string> }
 

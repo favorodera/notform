@@ -1,5 +1,5 @@
 <template>
-  <!-- `¬`, the sign for NOT, over a field: together, an n. -->
+  <!-- A `¬` (logical NOT) above a form field, forming the letter "n". -->
   <svg
     viewBox="0 0 32 32"
     fill="currentColor"

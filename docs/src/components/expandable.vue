@@ -2,13 +2,13 @@
 import { ChevronDown } from '@lucide/vue'
 import { computed, onMounted, shallowRef, useId, useTemplateRef } from 'vue'
 
-/** Holds something that can be long. Then it starts short, and opens in place. */
+/** Collapses long content behind a toggle button. */
 const props = withDefaults(defineProps<{
 
-  /** Whether it is long, for a page from the server. Without it, its height decides once it is there. */
+  /** Whether the content is long, for server rendering. Measured on mount when omitted. */
   isLong?: boolean
 
-  /** What it holds, for the button. */
+  /** Name of the content, used in the button label. */
   name: string
 }>(), { isLong: undefined })
 
@@ -16,7 +16,7 @@ const id = useId()
 const isTall = shallowRef(false)
 const isOpen = shallowRef(false)
 
-/** Only what a reader does moves. Folding it before it shows does not. */
+/** Enables the transition after the first toggle, so the initial collapse is not animated. */
 const isAnimated = shallowRef(false)
 const hasFold = computed(() => props.isLong ?? isTall.value)
 const root = useTemplateRef('root')
@@ -30,14 +30,14 @@ function toggle() {
   isAnimated.value = true
   isOpen.value = !isOpen.value
 
-  // Folded code shows its first lines, wherever a reader had scrolled it to.
+  // Resets the scroll position, so collapsed code shows its first lines.
   content.value?.querySelector('.fd-scroll-container')?.scrollTo({ top: 0 })
 
-  // What was long leaves the reader far below it when it closes.
+  // Collapsing long content would otherwise leave the viewport far below it.
   if (!isOpen.value && (root.value?.getBoundingClientRect().top ?? 0) < 0) root.value?.scrollIntoView()
 }
 
-// The keyboard can reach what the fold hides. A click only reaches what shows.
+// Expands when keyboard focus moves into content that is hidden by the fold.
 function openForKeyboard(event: FocusEvent) {
   if ((event.target as HTMLElement).matches(':focus-visible')) isOpen.value = true
 }

@@ -3,9 +3,9 @@ import type { Item, Node, Root } from 'vuesho/page-tree'
 const isPage = (node: Node): node is Item => node.type === 'page'
 
 /**
- * The docs as the sidebar and the search list them: the pages at the top, then a group for each folder.
+ * Groups the docs pages for the sidebar and the search dialog: top-level pages first, then one group per folder.
  * @param tree The page tree of the docs.
- * @returns The groups that have pages.
+ * @returns The non-empty groups.
  */
 export function docsGroups(tree: Root) {
   return [

@@ -1,9 +1,9 @@
 import type { TOCEntry } from 'vuesho/client'
 
 /**
- * Reads a heading as plain text. One with code or bold in it comes in parts.
- * @param title The heading.
- * @returns Its text.
+ * Converts a heading to plain text. Headings with inline formatting are stored as nested nodes.
+ * @param title The title of a table of contents entry.
+ * @returns The plain text.
  */
 export function headingText(title: TOCEntry['title']): string {
   return typeof title === 'string'

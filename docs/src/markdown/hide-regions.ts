@@ -1,15 +1,15 @@
 import type { Plugin } from 'vuesho/config'
 
 /**
- * Removes the lines that name a part of a file, which a page only needs to include that part.
- * @param code The code of a block.
- * @returns The code without them.
+ * Removes `#region` and `#endregion` comments, which are only needed to include part of a file.
+ * @param code The source code.
+ * @returns The code without region comments.
  */
 export function withoutRegions(code: string) {
   return code.replaceAll(/^[ \t]*(?:\/\/|<!--) #(?:end)?region\b.*\n/gm, '').replaceAll(/\n{3,}/g, '\n\n')
 }
 
-/** Shows a whole file of `examples/` without the names of its parts, on the page and in its Markdown. */
+/** Strips region comments from included code, in the rendered page and in its Markdown version. */
 export const hideRegions: Plugin = {
   markdown: () => ({
     markdownItPlugins: [

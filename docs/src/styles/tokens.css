@@ -1,8 +1,8 @@
 /*
- * Every colour, corner and font of the site.
+ * Design tokens: colours, radius and fonts.
  *
- * Every colour is a pair, as in shadcn: a background and the `-foreground` read on it. The base has no
- * colour of its own, so the status colours are the only ones a reader sees.
+ * Colours are defined in pairs, a background and the `-foreground` used on it. The palette is neutral
+ * except for the status colours.
  */
 :root {
   --background: oklch(0.985 0 0);

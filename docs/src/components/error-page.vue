@@ -6,11 +6,11 @@ import { button } from '@/ui/button'
 import { paintWord } from '~/site/paint'
 
 defineSlots<{
-  /** The first thing to try. */
+  /** Primary action. */
   default?: () => void
 }>()
 
-/** A page that could not be shown. The word is drawn after a `¬`, the sign for NOT. */
+/** Error page with an illustration of `word`, prefixed with `¬` (logical NOT). */
 const props = defineProps<{ description: string, title: string, word: string }>()
 </script>
 
