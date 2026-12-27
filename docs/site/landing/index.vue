@@ -5,7 +5,6 @@ import { button } from '@/ui/button'
 import { paintHero, paintLines } from '~/site/paint'
 import { site } from '~/site/site'
 import { features } from './features'
-import InstallCommand from './install-command.vue'
 
 const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feature.lines) }))
 </script>
@@ -47,20 +46,12 @@ const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feat
         {{ site.description }}
       </p>
 
-      <div
-        class="
-          mbs-8 flex rise flex-wrap items-center justify-center gap-3 [--i:2]
-        "
+      <Link
+        href="/docs"
+        :class="button({ class: 'mbs-8 rise [--i:2]', intent: 'solid', size: 'md' })"
       >
-        <Link
-          href="/docs"
-          :class="button({ intent: 'solid', size: 'md' })"
-        >
-          Get started
-        </Link>
-
-        <InstallCommand packages="notform zod" />
-      </div>
+        Get started
+      </Link>
     </div>
   </header>
 
