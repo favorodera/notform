@@ -1,0 +1,28 @@
+{
+  "name": "@example/nuxt-ui",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0 <27.0.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "catalog:",
+    "@internationalized/date": "catalog:",
+    "@nuxt/ui": "catalog:",
+    "notform": "workspace:*",
+    "vue": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -33,8 +33,8 @@ pnpm build
 Or run all of them at once with `pnpm ready`.
 
 - Add or update tests in `packages/vue/tests` when you change behavior.
-- Update the docs in `docs/content/docs` when you change the public API.
-- If you add, rename, or remove a docs page, update the page table in `.agents/skills/notform/SKILL.md`.
+- Update the docs in `docs/content/docs` when you change the public API. Code shown in the docs lives in `docs/examples`, and its tests in `docs/tests/examples`.
+- If you add, rename, or remove a docs page, update the page table in `.agents/skills/notform/SKILL.md`. Both packages ship this skill.
 
 ## Commits
 

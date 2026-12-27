@@ -1,0 +1,9 @@
+{
+  "title": "UI libraries",
+  "pages": [
+    "any-component",
+    "nuxt-ui",
+    "shadcn-vue",
+    "reka-ui"
+  ]
+}

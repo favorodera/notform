@@ -36,13 +36,13 @@ describe('without aliases', () => {
     declarations = await prepareApp()
   }, 60_000)
 
-  it.for([ 'Field', 'ArrayField', 'FieldError' ])('registers %s from notform', (name) => {
+  it.for([ 'Field', 'ArrayField', 'ErrorMessage', 'FieldError' ])('registers %s from notform', (name) => {
     expect(declarations).toMatch(new RegExp(String.raw`^export const ${name}: .*/vue/dist/index"\)\['${name}'\]`, 'm'))
   })
 
   it('keeps the component and the composable the app defines itself', () => {
-    expect(declarations).toMatch(/^export const Form: .*\/app\/components\/Form"/m)
-    expect(declarations).toMatch(/^export \{ useForm \} from '.*\/app\/composables\/useForm'/m)
+    expect(declarations).toMatch(/^export const Form: .*\/app\/components\/form"/m)
+    expect(declarations).toMatch(/^export \{ useForm \} from '.*\/app\/composables\/use-form'/m)
   })
 })
 
@@ -56,7 +56,7 @@ describe('with aliases', () => {
   it('registers notform under the aliases, next to the versions of the app', () => {
     expect(declarations).toMatch(/^export const NotForm: .*\/vue\/dist\/index"\)\['Form'\]/m)
     expect(declarations).toMatch(/^export \{ useForm as useNotForm \} from '.*\/vue\/dist\/index'/m)
-    expect(declarations).toMatch(/^export const Form: .*\/app\/components\/Form"/m)
-    expect(declarations).toMatch(/^export \{ useForm \} from '.*\/app\/composables\/useForm'/m)
+    expect(declarations).toMatch(/^export const Form: .*\/app\/components\/form"/m)
+    expect(declarations).toMatch(/^export \{ useForm \} from '.*\/app\/composables\/use-form'/m)
   })
 })

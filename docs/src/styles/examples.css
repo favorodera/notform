@@ -1,0 +1,272 @@
+/* Styles for the examples, selected by element because their markup has no classes. */
+.example {
+  :where(form, fieldset) {
+    display: grid;
+    gap: 1.25rem;
+    min-inline-size: 0;
+  }
+
+  fieldset {
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    /* Fieldsets that contain text fields, as opposed to radio buttons or checkboxes. */
+    &:where(:has(> input, > label > :is(input:not([type="radio"], [type="checkbox"]), textarea))) {
+      gap: 1.25rem;
+    }
+
+    &:where(:has(> legend ~ input, > legend ~ label > input:not([type="radio"], [type="checkbox"]))) {
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+  }
+
+  legend {
+    padding: 0 0.375rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    &:has(> :is([type="checkbox"], [type="radio"], [role="checkbox"], [role="radio"], [role="switch"])) {
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+    }
+
+    /* Labels placed before the input instead of around it. */
+    + :where(input, textarea, [role]) { margin-block-start: -0.85rem; }
+  }
+
+  /* Names of controls that cannot be referenced by a `label`. */
+  strong {
+    font-size: 0.875rem;
+    font-weight: 500;
+    + [role] { margin-block-start: -0.85rem; }
+  }
+
+  :where(input:not([type="checkbox"], [type="radio"]), select:not([aria-hidden]), textarea) {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--input);
+    color: var(--foreground);
+    background: var(--card);
+    /* Safari on iOS zooms in on focused inputs with a font size below 1rem. */
+    font: 400 1rem/1.4 var(--font-sans);
+
+    @media (width >= 40rem) { font-size: 0.875rem; }
+
+    &::placeholder { color: var(--muted-foreground); }
+    &[aria-invalid="true"] { border-color: var(--destructive); }
+  }
+
+  label:has(+ span) { > input, > select, > textarea { border-color: var(--destructive); } }
+
+  :is([type="checkbox"], [type="radio"]) {
+    inline-size: 1rem;
+    block-size: 1rem;
+    accent-color: var(--primary);
+  }
+
+  /* Rendered by `ErrorMessage`. */
+  :where(form, fieldset, li) > span {
+    margin-block-start: -0.8rem;
+    color: var(--destructive);
+    font-size: 0.8125rem;
+  }
+
+  [role="alert"] {
+    padding: 0.625rem 0.875rem;
+    color: var(--destructive);
+    background: color-mix(in oklab, var(--destructive) 8%, transparent);
+    font-size: 0.875rem;
+  }
+
+  [role="status"] {
+    margin-block-start: -0.8rem;
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  form p:where(:not([role])) {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  button:where([type="submit"], [type="button"], [type="reset"]):where(:not([role])) {
+    min-block-size: 2.25rem;
+    padding-inline: 1rem;
+    color: var(--secondary-foreground);
+    background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+
+    &:hover { background: color-mix(in oklab, var(--foreground) 15%, transparent); }
+    &:disabled { opacity: 50%; }
+
+    &[type="submit"] {
+      color: var(--primary-foreground);
+      background: var(--primary);
+      &:hover { background: color-mix(in oklab, var(--primary) 85%, var(--background)); }
+    }
+  }
+
+  /* Button rows. */
+  div:has(> button):not([role]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    &:has(> [type="submit"]) > button { flex: 1; min-inline-size: max-content; }
+  }
+
+  ul {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  li {
+    display: grid;
+    gap: 0.75rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--border);
+    > span { margin-block-start: -0.35rem; }
+  }
+
+  dl {
+    border: 1px solid var(--border);
+    font: 0.75rem/1.5 var(--font-mono);
+
+    > div {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.375rem 0.75rem;
+      + div { border-block-start: 1px solid var(--border); }
+    }
+
+    dt { color: var(--muted-foreground); }
+  }
+
+  [aria-label="Rating"] button {
+    padding-inline: 0.5rem;
+    background: none;
+    font-size: 1.25rem;
+  }
+
+  /* Reka UI components are unstyled and are selected by role and state. */
+  :where([role="combobox"], [role="group"]:has([role="spinbutton"])) {
+    display: flex;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 2.375rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--input);
+    background: var(--card);
+    font-size: 0.875rem;
+
+    > input[role="spinbutton"] {
+      border: 0;
+      text-align: center;
+      background: none;
+    }
+  }
+
+  /* Number field with a button at each end. */
+  [role="group"]:has(> input[role="spinbutton"]) {
+    padding: 0;
+
+    > button {
+      align-self: stretch;
+      color: var(--muted-foreground);
+      background: none;
+      &:hover { color: var(--foreground); background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+    }
+  }
+
+  [role="combobox"] {
+    font-weight: 400;
+    &[data-placeholder] { color: var(--muted-foreground); }
+  }
+
+  /* Empty element left by a closed select, which would add an extra grid gap. */
+  form > div:empty { display: none; }
+
+  [role="listbox"] {
+    z-index: 10;
+    inline-size: var(--reka-select-trigger-width);
+    margin-block-start: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    color: var(--popover-foreground);
+    background: var(--popover);
+  }
+
+  [role="option"] {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875rem;
+    &[data-highlighted] { background: var(--accent); }
+    &[data-state="checked"] { font-weight: 500; }
+  }
+
+  [role="group"] > div[role="spinbutton"] {
+    padding-inline: 0.125rem;
+    &:focus { background: var(--accent); }
+    &[data-placeholder] { color: var(--muted-foreground); }
+  }
+
+  :is([role="checkbox"], [role="radio"]) {
+    display: grid;
+    place-items: center;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    border: 1px solid var(--input);
+    background: var(--card);
+    font-size: 0.75rem;
+
+    &[data-state="checked"] {
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+      background: var(--primary);
+    }
+  }
+
+  [role="radiogroup"], [role="group"]:has(> label) {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  [role="radio"] {
+    border-radius: 50%;
+    > span {
+      inline-size: 0.4rem;
+      block-size: 0.4rem;
+      border-radius: 50%;
+      background: currentcolor;
+    }
+  }
+
+  [role="switch"] {
+    inline-size: 2.25rem;
+    padding: 0.125rem;
+    background: var(--input);
+    transition: background-color 150ms;
+    &[data-state="checked"] { background: var(--primary); }
+
+    > span {
+      display: block;
+      inline-size: 1rem;
+      block-size: 1rem;
+      background: var(--background);
+      transition: translate 150ms;
+      &[data-state="checked"] { translate: 1rem; }
+    }
+  }
+}

@@ -22,7 +22,7 @@ export default defineNuxtConfig({
 
 ## Auto-imports
 
-The module registers `Form`, `Field`, `ArrayField`, `FieldError`, and `useForm`.
+The module registers `Form`, `Field`, `ArrayField`, `ErrorMessage`, and `useForm`. `FieldError`, the old name of `ErrorMessage`, is registered too.
 
 Public types aren't auto-imported; import them explicitly from the module:
 
@@ -44,7 +44,7 @@ export default defineNuxtConfig({
 })
 ```
 
-See the [Nuxt guide](https://notform.favorodera.dev/docs/getting-started/nuxt-module) for setup details.
+See the [Nuxt quick start](https://notform.favorodera.dev/docs/get-started/nuxt) for setup details.
 
 ## License
 

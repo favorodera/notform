@@ -1,0 +1,43 @@
+@import '@fontsource-variable/geist';
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "../../../src/styles/tokens.css";
+
+/* Browsers paint an opaque background when the colour scheme of a frame differs from its parent. */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* Maps the colours of Nuxt UI to the tokens of the docs site. */
+:root,
+.light,
+.dark {
+  --ui-primary: var(--primary);
+  --ui-error: var(--destructive);
+  --ui-success: var(--success);
+  --ui-radius: var(--radius);
+
+  --ui-text: var(--foreground);
+  --ui-text-highlighted: var(--foreground);
+  --ui-text-toned: var(--foreground);
+  --ui-text-muted: var(--muted-foreground);
+  --ui-text-dimmed: var(--muted-foreground);
+  --ui-text-inverted: var(--background);
+
+  --ui-bg: var(--card);
+  --ui-bg-muted: var(--muted);
+  --ui-bg-elevated: var(--secondary);
+  --ui-bg-accented: var(--accent);
+  --ui-bg-inverted: var(--foreground);
+
+  --ui-border: var(--border);
+  --ui-border-muted: var(--border);
+  --ui-border-accented: var(--input);
+  --ui-border-inverted: var(--foreground);
+}
+
+@layer base {
+  /* Transparent, so the background of the docs page shows through. */
+  body {
+    @apply bg-transparent;
+  }
+}

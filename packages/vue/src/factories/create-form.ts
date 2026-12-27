@@ -1,17 +1,16 @@
 import type { Promisable } from 'type-fest'
 import { dequal } from 'dequal'
-import { klona } from 'klona'
-import { computed, getCurrentScope, type MaybeRefOrGetter, onScopeDispose, reactive, ref, shallowReactive, shallowRef, toRaw, toValue, watch } from 'vue'
+import { computed, getCurrentScope, type MaybeRefOrGetter, onScopeDispose, reactive, ref, shallowReactive, shallowRef, toValue, watch } from 'vue'
 import type { DeepPartial } from '../types/deep-partial'
 import type { FormConfig, FormInstance } from '../types/form'
 import type { FieldHost } from '../types/internal'
-import type { PathSegments } from '../types/path'
 import type { FormSchema, SchemaInput, SchemaOutput } from '../types/schema'
 import type { ValidationIssue, ValidationOrigin, ValidationOutcome, ValidationResult } from '../types/validation'
-import type { IndexMapper } from '../utils/array'
+import { cloneValue } from '../utils/clone'
 import { getValueAtPath, isSamePath, setValueAtPath, splitPath } from '../utils/path'
-import { createValidationIssueFromError, remapIssueIndex } from '../utils/validation-issue'
+import { createValidationIssueFromError } from '../utils/validation-issue'
 import { isFieldAffectedByScope } from '../utils/validation-scope'
+import { createErrorStore } from './create-error-store'
 import { createFieldScope } from './create-field-scope'
 import { createValidationRunRegistry } from './create-validation-run-registry'
 
@@ -38,14 +37,15 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    * Starting snapshots, deep-copied so later edits can never alter what the form started with.
    * Never mutated: `reset(values)` replaces them as a whole.
    */
-  const initialValues = shallowRef(klona(toRaw(config.initialValues ?? {} as ThisForm['initialValues'])))
-  const initialErrors = shallowRef<ValidationIssue[]>(klona(toRaw(config.initialErrors ?? [])))
+  const initialValues = shallowRef(cloneValue(config.initialValues ?? {} as ThisForm['initialValues']))
+  const initialErrors = shallowRef<ValidationIssue[]>(cloneValue(config.initialErrors ?? []))
 
   /** Live form data (a separate copy of the initial values). */
-  const values = reactive(klona(initialValues.value)) as ThisForm['values']
+  const values = reactive(cloneValue(initialValues.value)) as ThisForm['values']
 
   /** Live validation errors (a separate copy of the initial errors). */
-  const errors = reactive(klona(initialErrors.value)) as ValidationIssue[]
+  const errorStore = createErrorStore(cloneValue(initialErrors.value))
+  const { errors } = errorStore
 
   /** Ids of the fields that were blurred. */
   const touchedFields = shallowReactive(new Set<symbol>())
@@ -130,7 +130,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const schema = toValue(config.schema)
 
     // validate a plain deep copy: the user may keep typing while validation is still running
-    const valuesSnapshot = klona(toRaw(values)) as SchemaInput<TSchema>
+    const valuesSnapshot = cloneValue(values) as SchemaInput<TSchema>
 
     return schema['~standard'].validate(valuesSnapshot) as Promisable<ValidationResult<SchemaOutput<TSchema>>>
   }
@@ -175,79 +175,15 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     { deep: true, flush: 'sync' },
   )
 
-  // Values and errors
+  // Values
 
   function getValue(path: string): unknown {
     return getValueAtPath(values, path)
   }
 
   function setValue(path: string, value: unknown): void {
-    setValueAtPath(values, path, value)
-  }
-
-  function replaceErrors(nextErrors: ValidationIssue[]): void {
-    errors.splice(0, errors.length, ...nextErrors)
-  }
-
-  function clearErrors(): void {
-    errors.length = 0
-  }
-
-  function getFieldErrors(path: string): ValidationIssue[] {
-    const targetPath = splitPath(path)
-
-    return errors.filter((error) => isSamePath(error.path, targetPath))
-  }
-
-  /**
-   * Replaces the errors sitting exactly at a path. Leaves the other errors alone.
-   * @param segments The path whose errors are replaced.
-   * @param nextIssues The new errors for that path.
-   */
-  function replaceErrorsAt(segments: PathSegments, nextIssues: ValidationIssue[]): void {
-    const keptErrors = errors.filter((error) => !isSamePath(error.path, segments))
-
-    // nothing to remove and nothing to add: don't wake up everything that watches `errors`
-    if (keptErrors.length === errors.length && nextIssues.length === 0) {
-      return
-    }
-
-    replaceErrors([ ...keptErrors, ...nextIssues ])
-  }
-
-  function setError(error: ValidationIssue): void {
-    if (error.path) {
-      replaceErrorsAt(error.path, [ error ])
-    } else {
-      errors.push(error)
-    }
-  }
-
-  /**
-   * Re-points the errors inside an array after it was mutated, so each error stays with its item.
-   * @param arrayPath Path of the mutated array.
-   * @param mapIndex Translates an item's old index to its new one (`undefined` drops the error).
-   */
-  function remapArrayErrors(arrayPath: string, mapIndex: IndexMapper): void {
-    const arraySegments = splitPath(arrayPath)
-    const remappedErrors: ValidationIssue[] = []
-    let hasChanged = false
-
-    for (const error of errors) {
-      const remapped = remapIssueIndex(error, arraySegments, mapIndex)
-
-      if (remapped !== error) {
-        hasChanged = true
-      }
-
-      if (remapped) {
-        remappedErrors.push(remapped)
-      }
-    }
-
-    if (hasChanged) {
-      replaceErrors(remappedErrors)
-    }
+    // a copy, so later edits never reach the object that was passed in
+    setValueAtPath(values, path, cloneValue(value))
   }
 
   // Validation actions
@@ -290,7 +226,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const fieldIssues = (result.issues ?? []).filter((issue) => isSamePath(issue.path, fieldSegments))
 
     if (!run.isStale && !run.needsRerun) {
-      replaceErrorsAt(fieldSegments, fieldIssues)
+      errorStore.replaceErrorsAt(fieldSegments, fieldIssues)
     }
 
     return fieldIssues.length > 0
@@ -316,7 +252,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
       return validate()
     }
 
-    replaceErrors(result.issues ? [ ...result.issues ] : [])
+    errorStore.replaceErrors(result.issues ?? [])
 
     return result
   }
@@ -360,11 +296,11 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
         }
 
         if (result.issues) {
-          replaceErrors([ ...result.issues ])
+          errorStore.replaceErrors(result.issues)
           return
         }
 
-        clearErrors()
+        errorStore.clearErrors()
         await config.onSubmit?.(result.value)
         return
       }
@@ -377,6 +313,14 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     /* eslint-enable no-unmodified-loop-condition, no-await-in-loop, require-atomic-updates */
   }
 
+  /** Drops everything still running or waiting: validations, delayed tasks and the submit. */
+  function cancelPendingWork(): void {
+    validationRuns.markAllRunsStale()
+    cancelAllFieldTasks()
+    latestSubmitAttemptId++
+    isSubmitting.value = false
+  }
+
   // Reset
 
   function reset(nextValues?: DeepPartial<SchemaInput<TSchema>>, nextErrors?: ValidationIssue[]): void
@@ -385,21 +329,18 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     // used directly as an event handler (`@reset="form.reset"`), the first argument is the event
     const freshValues = isEvent(nextValues) ? undefined : nextValues
 
-    validationRuns.markAllRunsStale()
-    cancelAllFieldTasks()
-    latestSubmitAttemptId++
-    isSubmitting.value = false
+    cancelPendingWork()
 
     if (freshValues !== undefined) {
-      initialValues.value = klona(toRaw(freshValues))
+      initialValues.value = cloneValue(freshValues)
     }
 
     if (nextErrors !== undefined) {
-      initialErrors.value = klona(toRaw(nextErrors))
+      initialErrors.value = cloneValue(nextErrors)
     }
 
-    replaceRecordContents(values as Record<string, unknown>, klona(initialValues.value))
-    replaceErrors(klona(initialErrors.value))
+    replaceRecordContents(values as Record<string, unknown>, cloneValue(initialValues.value))
+    errorStore.replaceErrors(cloneValue(initialErrors.value))
 
     touchedFields.clear()
     submitCount.value = 0
@@ -414,13 +355,13 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
   const host: FieldHost = {
     cancelFieldRuns: validationRuns.markFieldRunsStale,
     cancelFieldTask,
-    getFieldErrors,
+    getFieldErrors: errorStore.getFieldErrors,
     getInitialValue: (path) => getValueAtPath(initialValues.value, path),
     getResetCount: () => resetCount.value,
     getValue,
     isFieldTouched,
     isFieldValidating,
-    remapArrayErrors,
+    remapArrayErrors: errorStore.remapArrayErrors,
     scheduleFieldTask,
     setValue,
     touchField,
@@ -433,10 +374,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
   if (getCurrentScope()) {
     onScopeDispose(() => {
-      validationRuns.markAllRunsStale()
-      cancelAllFieldTasks()
-      latestSubmitAttemptId++
-      isSubmitting.value = false
+      cancelPendingWork()
       rootScope.dispose()
     })
   }
@@ -449,10 +387,10 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    */
   return reactive({
     arrayField: rootScope.arrayField,
-    clearErrors,
+    clearErrors: errorStore.clearErrors,
     errors,
     field: rootScope.field,
-    getFieldErrors,
+    getFieldErrors: errorStore.getFieldErrors,
     getValue,
     initialErrors,
     initialValues,
@@ -463,10 +401,10 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     isTouched,
     isValid,
     isValidating,
-    replaceErrors,
+    replaceErrors: errorStore.replaceErrors,
     reset,
     resetCount,
-    setError,
+    setError: errorStore.setError,
     setValue,
     submit,
     submitCount,

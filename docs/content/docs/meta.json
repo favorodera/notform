@@ -1,0 +1,13 @@
+{
+  "title": "Docs",
+  "pages": [
+    "index",
+    "get-started",
+    "learn",
+    "guides",
+    "ui-libraries",
+    "reference",
+    "migrate",
+    "ai"
+  ]
+}

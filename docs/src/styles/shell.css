@@ -1,0 +1,97 @@
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    /* Allows height transitions to `auto`, used by `Expandable`. */
+    interpolate-size: allow-keywords;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) var(--background);
+    scrollbar-width: thin;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Horizontal page padding. Borders belong on the parent element, so they span the full width. */
+@utility gutter {
+  padding-inline: 1.5rem;
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Heading of a group of links. */
+@utility group-label {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Navigation link. */
+@utility quiet-link {
+  color: var(--muted-foreground);
+  transition: color 150ms;
+
+  /* `data-active` marks links to a section, because `Link` sets `aria-current` only on an exact match. */
+  &:hover, &[aria-current], &[data-active] {
+    color: var(--foreground);
+  }
+
+  &[aria-current="page"], &[data-active] {
+    font-weight: 500;
+  }
+}
+
+/* Subtle background for cards and panels. */
+@utility surface {
+  background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
+}
+
+/*
+ * Entrance animations. Disabled when reduced motion is preferred.
+ * Browsers without scroll-driven animations show the content without `appear`.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.875rem;
+  }
+}
+
+/* Delays the text animations until the grain drawing starts, by at most `--wait` milliseconds. See `use-grain.ts`. */
+@utility with-grain {
+  --wait: 1000;
+}
+
+/* Animates in on page load. `--i` sets the position in the stagger. */
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--wait, 0) * 1ms + var(--i, 0) * 70ms) backwards;
+  }
+}
+
+/* Animates in on scroll. */
+@utility appear {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}

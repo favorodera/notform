@@ -1,0 +1,39 @@
+diff --git a/dist/deps-cf36ea37.js b/dist/deps-cf36ea37.js
+index 8717f02..c359abc 100644
+--- a/dist/deps-cf36ea37.js
++++ b/dist/deps-cf36ea37.js
+@@ -21,7 +21,7 @@ function readManifest(file) {
+ 	}
+ }
+ const OWN_MANIFEST = fileURLToPath(import.meta.resolve("vuesho/package.json"));
+-const resolveBuiltFile = (name) => path.join(path.dirname(OWN_MANIFEST), "dist", `${name}.js`);
++const resolveBuiltFile = (name) => normalizePath(path.join(path.dirname(OWN_MANIFEST), "dist", `${name}.js`));
+ const { peerDependenciesMeta = {} } = readManifest(OWN_MANIFEST) ?? {};
+ const OPTIONAL_PEERS = Object.keys(peerDependenciesMeta).filter((name) => peerDependenciesMeta[name]?.optional);
+ const parsePackageName = (specifier) => specifier.split("/").slice(0, specifier.startsWith("@") ? 2 : 1).join("/");
+diff --git a/dist/state-150448d7.js b/dist/state-150448d7.js
+index e85355e..304c89b 100644
+--- a/dist/state-150448d7.js
++++ b/dist/state-150448d7.js
+@@ -12,7 +12,7 @@ const isServerBuild = (environment, project) => environment.name === "ssr" && !p
+ const scanPattern = (root, file) => normalizePath(path.relative(root, file)).replace(/[\\!*?|^$()[\]{}+@]/g, "\\$&");
+ async function toDevUrl(root, id) {
+ 	if (id.startsWith(`${root}/`)) return id.slice(root.length + 1);
+-	if (path.isAbsolute(id) && await ifExists(stat(splitPath(id)[0]))) return `@fs${id}`;
++	if (path.isAbsolute(id) && await ifExists(stat(splitPath(id)[0]))) return `@fs/${normalizePath(id).replace(/^\//, "")}`;
+ 	return `@id/${id.replace("\0", "__x00__")}`;
+ }
+ const toRootId = (root, file) => normalizePath(path.relative(root, file));
+diff --git a/dist/vite.js b/dist/vite.js
+index 6e79499..524fe17 100644
+--- a/dist/vite.js
++++ b/dist/vite.js
+@@ -4136,7 +4136,7 @@ function nitroPlugins(state) {
+ 				filter: { id: BARE },
+ 				handler(id, importer, options) {
+ 					const from = build.externals.get(id);
+-					if (!from || !importer || !build.serverDir || !importer.startsWith(build.serverDir + path.sep)) return;
++					if (!from || !importer || !build.serverDir || !normalizePath(importer).startsWith(`${normalizePath(build.serverDir)}/`)) return;
+ 					return this.resolve(id, from, {
+ 						...options,
+ 						skipSelf: true

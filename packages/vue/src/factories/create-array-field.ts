@@ -1,5 +1,4 @@
-import { klona } from 'klona'
-import { computed, reactive, shallowRef, toRaw, triggerRef } from 'vue'
+import { computed, reactive, shallowRef, triggerRef } from 'vue'
 import type { ArrayFieldInstance, ArrayItemInstance } from '../types/array-field'
 import type { ArrayFieldOptions, FieldHost, FieldNode } from '../types/internal'
 import {
@@ -9,10 +8,12 @@ import {
   createMoveMapper,
   createRemoveMapper,
   createSwapMapper,
+  type IndexMapper,
   isIndexInRange,
   moveListItem,
   swapListItems,
 } from '../utils/array'
+import { cloneValue } from '../utils/clone'
 import { createFieldId } from '../utils/id'
 import { joinPath } from '../utils/path'
 import { createFieldState } from './create-field'
@@ -182,32 +183,38 @@ export function createArrayField<TItem>(host: FieldHost, options: ArrayFieldOpti
     commit()
   }
 
-  function move(from: number, to: number): void {
-    const list = syncIds()
-
-    if (from === to || base.isDisposed() || !isIndexInRange(from, list.length) || !isIndexInRange(to, list.length)) {
-      return
-    }
-
-    moveListItem(list, from, to)
-    moveListItem(ensureArray(), from, to)
-
-    host.remapArrayErrors(arrayPath.value, createMoveMapper(from, to))
-    commit()
-  }
-
-  function swap(indexA: number, indexB: number): void {
+  /**
+   * Applies the same reordering to the ids and to the array.
+   * @param indexA First index the change is about.
+   * @param indexB Second index the change is about.
+   * @param change Reorders one list in place.
+   * @param createMapper Creates the mapper that keeps errors with their items.
+   */
+  function reorder(
+    indexA: number,
+    indexB: number,
+    change: (list: unknown[], indexA: number, indexB: number) => void,
+    createMapper: (indexA: number, indexB: number) => IndexMapper,
+  ): void {
     const list = syncIds()
 
     if (indexA === indexB || base.isDisposed() || !isIndexInRange(indexA, list.length) || !isIndexInRange(indexB, list.length)) {
       return
     }
 
-    swapListItems(list, indexA, indexB)
-    swapListItems(ensureArray(), indexA, indexB)
+    change(list, indexA, indexB)
+    change(ensureArray(), indexA, indexB)
 
-    host.remapArrayErrors(arrayPath.value, createSwapMapper(indexA, indexB))
+    host.remapArrayErrors(arrayPath.value, createMapper(indexA, indexB))
     commit()
+  }
+
+  function move(from: number, to: number): void {
+    reorder(from, to, moveListItem, createMoveMapper)
+  }
+
+  function swap(indexA: number, indexB: number): void {
+    reorder(indexA, indexB, swapListItems, createSwapMapper)
   }
 
   function update(index: number, value: TItem): void {
@@ -303,13 +310,4 @@ export function createArrayField<TItem>(host: FieldHost, options: ArrayFieldOpti
       update,
     }) as unknown as ArrayFieldInstance<TItem>,
   }
-}
-
-/**
- * Deep-copies a value on its way in, so two items never share one object.
- * @param value The value to copy.
- * @returns The copy.
- */
-function cloneValue(value: unknown): unknown {
-  return klona(toRaw(value))
 }

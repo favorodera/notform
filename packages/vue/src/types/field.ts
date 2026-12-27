@@ -55,7 +55,7 @@ export type FieldInstance<TValue> = {
   /** `true` while this field, a field nested in it, or the whole form is being validated. */
   isValidating: boolean
 
-  /** The field's value. Assign to it (or `v-model` it) to write straight into `form.values`. */
+  /** The field's value. Assign to it (or `v-model` it) to write a deep copy into `form.values`. */
   model: TValue
 
   /** Current dot-notation location, e.g. `'address.city'`. Follows the field when array items move. */

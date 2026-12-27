@@ -1,0 +1,21 @@
+/*
+ * Stylesheets in load order:
+ *   styles/tokens.css   colours, radius and fonts
+ *   styles/tailwind.css maps the tokens to Tailwind and to the Vuesho UI
+ *   styles/shell.css    base styles, layout utilities and animations
+ *   styles/vuesho.css   overrides for the Vuesho components
+ *   styles/examples.css styles for the live examples
+ */
+@import "@ui-sdk/core/layer.css";
+@import "vuesho/style/neutral.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "./styles/tokens.css";
+@import "./styles/tailwind.css";
+@import "./styles/shell.css";
+@import "./styles/vuesho.css";
+@import "./styles/examples.css";
+
+@source "../site";
+@source not "../examples/nuxt-ui";
+@source not "../public";

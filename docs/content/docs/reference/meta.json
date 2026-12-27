@@ -1,0 +1,10 @@
+{
+  "title": "Reference",
+  "pages": [
+    "use-form",
+    "components",
+    "fields",
+    "types",
+    "nuxt-module"
+  ]
+}

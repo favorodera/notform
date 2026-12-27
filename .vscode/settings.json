@@ -24,11 +24,12 @@
   "tailwindCSS.lint.suggestCanonicalClasses": "ignore",
   "tailwindCSS.lint.cssConflict": "ignore",
   "tailwindCSS.experimental.configFile": {
-    "docs/app/assets/css/index.css": "docs/app/**",
-    "docs/demos/native/src/style.css": "docs/demos/native/src/**",
-    "docs/demos/nuxt-ui/src/style.css": "docs/demos/nuxt-ui/src/**",
-    "docs/demos/shadcn-vue/src/style.css": "docs/demos/shadcn-vue/src/**",
-    "docs/demos/reka-ui/src/style.css": "docs/demos/reka-ui/src/**"
+    "docs/src/theme.css": [
+      "docs/src/**",
+      "docs/site/**",
+      "docs/examples/**"
+    ],
+    "docs/examples/nuxt-ui/src/style.css": "docs/examples/nuxt-ui/src/**"
   },
   "tailwindCSS.classAttributes": [
     "class",
@@ -165,16 +166,14 @@
     "focusable",
     "focusout",
     "fontsource",
-    "iconify",
+    "geist",
     "klona",
     "llms",
     "lucide",
-    "minimark",
+    "modelcontextprotocol",
     "Navigations",
     "Neighbour",
     "neighbouring",
-    "nimg",
-    "nitropack",
     "noopener",
     "noreferrer",
     "Normalised",
@@ -183,9 +182,6 @@
     "nums",
     "nuxt",
     "nuxtjs",
-    "nuxtseo",
-    "palenight",
-    "pinia",
     "preid",
     "premajor",
     "preminor",
@@ -197,12 +193,8 @@
     "renderless",
     "shadcn",
     "shiki",
-    "slideover",
-    "sonner",
-    "stackblitz",
     "standalone",
     "stylesheet",
-    "tabler",
     "takumi",
     "textareas",
     "tsdown",
@@ -214,7 +206,9 @@
     "vite",
     "vitejs",
     "vitest",
-    "vueuse"
+    "vuesho",
+    "vueuse",
+    "wght"
   ],
 
   // NPM

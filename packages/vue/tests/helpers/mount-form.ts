@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { ArrayField, Field, FieldError, Form, type FormConfig, type FormSchema } from '../../src'
+import { ArrayField, ErrorMessage, Field, Form, type FormConfig, type FormSchema } from '../../src'
 import { createForm } from '../../src/factories/create-form'
 
 /**
@@ -12,7 +12,7 @@ export function mountForm<TSchema extends FormSchema>(config: Partial<FormConfig
   const form = createForm(config as FormConfig<TSchema>)
 
   const wrapper = mount({
-    components: { ArrayField, Field, FieldError, Form },
+    components: { ArrayField, ErrorMessage, Field, Form },
     setup: () => ({ form }),
     template,
   })

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "../../src/styles/tokens.css"
+      ],
+      "outputs": [
+        "../../public/examples/nuxt-ui/**",
+        "auto-imports.d.ts",
+        "components.d.ts"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "$TURBO_EXTENDS$",
+        "build"
+      ]
+    }
+  }
+}
