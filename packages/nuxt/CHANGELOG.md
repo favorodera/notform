@@ -1,5 +1,35 @@
 # Changelog
 
+## v4.2.0 [2026-12-27]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.1.3...v4.2.0)
+
+### Features
+
+- Ship the agent skill with both packages ([7881912](https://github.com/favorodera/notform/commit/7881912))
+- Add ErrorMessage, turn browser checks off by default and copy values that are set ([ecd1dbe](https://github.com/favorodera/notform/commit/ecd1dbe))
+
+  FieldError stays as a deprecated alias of ErrorMessage. setValue and field.model
+  now store a copy, so the form no longer shares objects with the caller.
+
+
+### Bug Fixes
+
+- **nuxt:** Let the app's own components and composables win ([95823cf](https://github.com/favorodera/notform/commit/95823cf))
+
+  The module registered its names above the app's, so a Form.vue or useForm in the app was replaced. The app's versions now win; use notform.aliases to register NotForm's under other names.
+
+- Record the lowercase names of two renamed files ([959d437](https://github.com/favorodera/notform/commit/959d437))
+
+### Refactors
+
+- Use kebab-case for the playground and test fixture files ([96d7cf7](https://github.com/favorodera/notform/commit/96d7cf7))
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.1.3 [2026-12-25]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.1.2...v4.1.3)

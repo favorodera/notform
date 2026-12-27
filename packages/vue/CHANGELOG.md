@@ -1,5 +1,67 @@
 # Changelog
 
+## v4.2.0 [2026-12-27]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.1.3...v4.2.0)
+
+### Features
+
+- Ship the agent skill with both packages ([7881912](https://github.com/favorodera/notform/commit/7881912))
+- Add ErrorMessage, turn browser checks off by default and copy values that are set ([ecd1dbe](https://github.com/favorodera/notform/commit/ecd1dbe))
+
+  FieldError stays as a deprecated alias of ErrorMessage. setValue and field.model
+  now store a copy, so the form no longer shares objects with the caller.
+
+
+### Bug Fixes
+
+- **vue:** Keep field errors when another field changes during a check ([f0cbe26](https://github.com/favorodera/notform/commit/f0cbe26))
+
+  A value change used to discard every running check, so a slow check lost its error as soon as the user typed in another field. The check now runs again with the latest values, follows list rows that move, and is cancelled when its row is removed. validate() also runs again when a value changes underneath it.
+
+- **vue:** Cancel a submit when the component is removed ([013f2c5](https://github.com/favorodera/notform/commit/013f2c5))
+
+  Leaving the page while a submit was still validating ran the check again and then called onSubmit. The cleanup now ends the submit attempt, as reset() does.
+
+- **nuxt:** Let the app's own components and composables win ([95823cf](https://github.com/favorodera/notform/commit/95823cf))
+
+  The module registered its names above the app's, so a Form.vue or useForm in the app was replaced. The app's versions now win; use notform.aliases to register NotForm's under other names.
+
+- **vue:** Keep a check cancellable until its result is used ([7c3e580](https://github.com/favorodera/notform/commit/7c3e580))
+
+  A reset or a removed row right after a check finished could not cancel it, so an old error came back.
+
+- Record the lowercase names of two renamed files ([959d437](https://github.com/favorodera/notform/commit/959d437))
+
+### Refactors
+
+- Move misplaced files and clarify names ([258b17b](https://github.com/favorodera/notform/commit/258b17b))
+
+  Test schemas and the schema contract test now live with the tests. src/types.ts is public-types.ts; the notform/types export is unchanged.
+
+- Use kebab-case for the playground and test fixture files ([96d7cf7](https://github.com/favorodera/notform/commit/96d7cf7))
+
+### Documentation
+
+- Explain how to reach the internal form members ([2645210](https://github.com/favorodera/notform/commit/2645210))
+
+  UseFormInstance narrows the type on purpose. The members it leaves out stay available by casting to FormInstance.
+
+- Remove the install command from the landing page ([7b655a0](https://github.com/favorodera/notform/commit/7b655a0))
+
+### Chores
+
+- **deps:** Update @favorodera/eslint-config to v5 ([a8eac27](https://github.com/favorodera/notform/commit/a8eac27))
+
+  Turn off jsonc/array-bracket-newline for package.json files, where pnpm's own formatting conflicts with it.
+
+- Tidy test config and formatting ([267d9ff](https://github.com/favorodera/notform/commit/267d9ff))
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.1.3 [2026-12-25]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.1.2...v4.1.3)
