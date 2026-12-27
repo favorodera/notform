@@ -118,15 +118,21 @@ watch(() => route.path, () => {
           <DialogContent
             class="
               fixed inset-y-0 inset-s-auto inset-e-0 z-50 m-0 overflow-y-auto
-              border-0 bg-popover p-6 text-popover-foreground
+              border-0 bg-popover p-0 text-popover-foreground
               transition-transform duration-300 ease-out block-dvh
               inline-[min(20rem,85vw)] max-block-none
 
               starting:translate-x-full
             "
           >
-            <div class="flex flex-col min-block-full">
-              <div class="mbe-6 flex items-center justify-between">
+            <div class="flex flex-col p-6 min-block-full">
+              <div
+                class="
+                  sticky inset-bs-0 z-10 -mx-6 -mbs-6 mbe-6 flex shrink-0
+                  items-center justify-between border-be bg-popover px-6
+                  block-12
+                "
+              >
                 <DialogTitle class="group-label">
                   Menu
                 </DialogTitle>
