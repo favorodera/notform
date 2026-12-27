@@ -13,7 +13,7 @@ Docs: `https://notform.favorodera.dev`
 ## Procedure
 
 1. **Identify the stack and version.** Check `package.json` for `notform` (Vue) or `@notform/nuxt` (Nuxt), and note the version. In Nuxt, `useForm` and the components are auto-imported. Import types from `@notform/nuxt`; you do not need to add `notform` directly.
-2. **Handle v3 first.** If the project is on `notform` 3.x, or uses `useNotForm`, `NotForm`, `NotField`, `NotArrayField`, or `NotMessage`, read `migrations/notform-v3` before anything else. The docs describe v4.
+2. **Handle v3 first.** If the project is on `notform` 3.x, or uses `useNotForm`, `NotForm`, `NotField`, `NotArrayField`, or `NotMessage`, read `migrate/notform-3` before anything else. The docs describe v4.
 3. **Read the index.** Fetch `https://notform.favorodera.dev/llms.txt` to see which pages exist.
 4. **Load only the pages the task needs** (table below). Fetch a page as Markdown with `https://notform.favorodera.dev/docs/<section>/<page>.md`. Fetch `https://notform.favorodera.dev/llms-full.txt` only when a task spans many sections or you cannot fetch several pages.
 5. **Write code from those pages.** If a behavior or option is not documented, say so. Do not invent NotForm options, props, or methods.
@@ -21,35 +21,37 @@ Docs: `https://notform.favorodera.dev`
 
 ## Choose pages by task
 
-Sections are `getting-started`, `guides`, `recipes`, `integrations`, `api`, `migrations`, and `ai`.
+Sections are `get-started`, `learn`, `guides`, `ui-libraries`, `reference`, `migrate`, and `ai`.
 
 | Task | Read (`<section>/<page>`) |
 | --- | --- |
-| New form, setup | `getting-started/installation`, `getting-started/quickstart` |
-| Nuxt setup, type imports, aliases, auto-import problems | `getting-started/nuxt-module` |
-| How the pieces fit: schema, input vs output, initial values, paths, baseline | `getting-started/core-concepts` |
-| Binding native inputs (checkbox, radio, select, number, file) | `guides/binding-inputs` |
-| When errors appear, debounce, validation config, async rules, reactive schema | `guides/validation`, `api/field` |
-| Rendering or adding errors, accessible markup | `guides/errors`, `api/field-error` |
-| Submit, reset, form flags | `guides/submission-and-reset`, `guides/form-state` |
-| Repeatable or nested lists | `guides/array-fields`, `api/array-field` |
-| Typing props, passing a form to a child, naming schema types | `guides/typescript`, `api/types` |
-| Errors returned by an API | `recipes/server-errors` |
-| Confirm password, dependent fields | `recipes/cross-field-validation` |
-| Async checks such as availability | `recipes/async-validation` |
-| Editing saved data, unsaved-changes guard | `recipes/editing-existing-data` |
-| Multi-step wizard | `recipes/multi-step-forms` |
-| Custom component, reusable field wrapper, a library not listed below | `integrations/overview` |
-| Date or time pickers, file inputs with previews, checkbox or radio groups, `Field` or `FieldError` name collisions in any library | `integrations/overview`, then the library page |
-| Nuxt UI, ShadcnVue, Reka UI | `integrations/overview`, then `integrations/nuxt-ui`, `integrations/shadcn-vue`, or `integrations/reka-ui` |
-| Exact contract of a component or composable | `api/use-form`, `api/form`, `api/field`, `api/array-field`, `api/field-error` |
+| New form in Vue | `get-started/vue` |
+| New form in Nuxt, renaming auto-imports, type imports | `get-started/nuxt`, `reference/nuxt-module` |
+| Schema, input vs output, starting values, what a value can be, a schema that changes | `learn/schema` |
+| Paths, binding, reading or writing a value from code | `learn/fields` |
+| When errors appear, debounce, validation config, stale async results | `learn/validation` |
+| Showing or adding errors, form-level errors | `learn/errors` |
+| Submit, reset, buttons | `learn/submit` |
+| Form flags such as `isDirty` and `isValid` | `learn/form-state` |
+| Repeatable or nested lists | `learn/lists` |
+| Native inputs (checkbox, radio, select, number, date, file) | `guides/native-inputs` |
+| Accessible markup, focus after a failed submit | `guides/accessible-forms` |
+| Errors returned by an API | `guides/server-errors` |
+| Async checks such as availability | `guides/async-checks` |
+| Confirm password, conditional fields | `guides/related-fields` |
+| Editing saved data, unsaved-changes guard | `guides/saved-data` |
+| Multi-step wizard | `guides/steps` |
+| Reusable field component, passing a form to a child, typing props | `guides/split-a-form`, `reference/types` |
+| Tests | `guides/test-a-form` |
+| Custom component, or a library not listed below | `ui-libraries/any-component` |
+| Nuxt UI, shadcn-vue, Reka UI | `ui-libraries/any-component`, then `ui-libraries/nuxt-ui`, `ui-libraries/shadcn-vue`, or `ui-libraries/reka-ui` |
+| Exact contract of a function, component or type | `reference/use-form`, `reference/components`, `reference/fields`, `reference/types` |
 | Something misbehaves | `guides/troubleshooting` |
-| Migrating from NotForm v3 | `migrations/notform-v3`, then the page for each API it names |
-| Pointing an assistant at the docs | `ai/llms-txt`, `ai/agent-skill` |
+| Migrating from VeeValidate or NotForm v3 | `migrate/vee-validate`, `migrate/notform-3` |
 
-For a task that touches several rows, read each row's pages. For example, "a registration form with a repeatable phone list and API errors" needs the quickstart, array fields, and server errors.
+For a task that touches several rows, read each row's pages. For example, "a registration form with a repeatable phone list and API errors" needs the quick start, lists, and server errors.
 
-`integrations/overview` defines the three binding patterns (native events, value events, manual) and the shared recipes for converting date and time values, reporting blur on grouped controls, and file inputs. Each library page then names the pattern for every one of its controls and covers only what is specific to that library. Use the pattern the page assigns, not a guess, and take shared recipes from the overview, not from a library page.
+`ui-libraries/any-component` defines the three bindings (native events, value events, by hand), how to convert date values, and how to report blur on grouped controls. Each library page then says which binding each control takes. Use the binding the page assigns, not a guess.
 
 ## Rules that are easy to break
 

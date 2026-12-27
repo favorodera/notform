@@ -9,6 +9,7 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "paths": {
+      "@/components/ui/*": ["./examples/shadcn-vue/*"],
       "@/*": ["./src/*"],
       "~/*": ["./*"]
     },
@@ -24,8 +25,10 @@
   },
   "include": [
     "*.ts",
+    "examples",
     "site",
     "src",
     "tests"
-  ]
+  ],
+  "exclude": ["examples/nuxt-ui"]
 }

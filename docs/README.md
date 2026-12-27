@@ -6,7 +6,7 @@
 
 The [documentation site](https://notform.favorodera.dev/) for NotForm, built with [Vuesho](https://www.vuesho.dev/) and [ui-sdk](https://ui-sdk.dev/).
 
-The landing page, the logo and the colours are in `site/`, the text is in `content/`, and the layout is in `src/`.
+The landing page and the logo are in `site/`, the text is in `content/`, the forms that run in the pages are in `examples/`, and the layout is in `src/`.
 
 ## License
 

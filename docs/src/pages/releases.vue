@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { definePage, Link } from 'vuesho/client'
 import GrainCanvas from '@/components/grain-canvas.vue'
-import ReleaseContributors from '@/components/release-contributors.vue'
-import ReleaseNotes from '@/components/release-notes.vue'
-import SitePage from '@/components/shell/site-page.vue'
+import ReleaseContributors from '@/components/releases/contributors.vue'
+import ReleaseNotes from '@/components/releases/notes.vue'
+import SitePage from '@/components/site/page.vue'
 import { getReleases, type Release } from '@/server/releases'
 import { formatDate } from '@/utils/format-date'
 import { paintWord } from '~/site/paint'

@@ -17,7 +17,7 @@ tsup.config.bundled*
 # Generated files
 auto-imports.d.ts
 components.d.ts
-docs/public/demos/
+docs/public/examples/
 
 # Turborepo
 .turbo/

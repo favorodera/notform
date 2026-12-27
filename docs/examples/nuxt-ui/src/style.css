@@ -1,0 +1,43 @@
+@import '@fontsource-variable/geist';
+@import "tailwindcss";
+@import "@nuxt/ui";
+@import "../../../src/styles/tokens.css";
+
+/* A frame with another scheme than the page around it gets a solid background from the browser. */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+/* Nuxt UI in the colours of the docs page around it. */
+:root,
+.light,
+.dark {
+  --ui-primary: var(--primary);
+  --ui-error: var(--destructive);
+  --ui-success: var(--success);
+  --ui-radius: var(--radius);
+
+  --ui-text: var(--foreground);
+  --ui-text-highlighted: var(--foreground);
+  --ui-text-toned: var(--foreground);
+  --ui-text-muted: var(--muted-foreground);
+  --ui-text-dimmed: var(--muted-foreground);
+  --ui-text-inverted: var(--background);
+
+  --ui-bg: var(--card);
+  --ui-bg-muted: var(--muted);
+  --ui-bg-elevated: var(--secondary);
+  --ui-bg-accented: var(--accent);
+  --ui-bg-inverted: var(--foreground);
+
+  --ui-border: var(--border);
+  --ui-border-muted: var(--border);
+  --ui-border-accented: var(--input);
+  --ui-border-inverted: var(--foreground);
+}
+
+@layer base {
+  /* The docs page is the background. */
+  body {
+    @apply bg-transparent;
+  }
+}

@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import { ChevronDown } from '@lucide/vue'
 import { AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from '@ui-sdk/vue/accordion'
-import { ChevronDown } from '@/ui/icons'
 
 const props = defineProps<{ title: string }>()
 </script>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { Link } from 'vuesho/client'
 import GrainCanvas from '@/components/grain-canvas.vue'
-import InstallCommand from '@/components/install-command.vue'
 import { button } from '@/ui/button'
 import { paintHero, paintLines } from '~/site/paint'
 import { site } from '~/site/site'
 import { features } from './features'
+import InstallCommand from './install-command.vue'
 
 const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feature.lines) }))
 </script>

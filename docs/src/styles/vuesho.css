@@ -38,6 +38,7 @@
   :not(pre) > code {
     padding: 0.15em 0.3em;
     border: 0;
+    border-radius: var(--radius);
     color: var(--foreground);
     background: color-mix(in oklab, var(--foreground) 6%, transparent);
     /* eslint-disable-next-line css/relative-font-units -- code in a heading grows with it */
@@ -79,6 +80,17 @@
   }
 
   tr > td { border-block-start: 1px solid var(--border); }
+
+  /* In the reference, the last column explains the row. A phone has no room beside it, so it goes below. */
+  @media (width < 40rem) {
+    table:has(th:nth-child(3):last-child:empty, th:nth-child(4):last-child:empty) {
+      tr { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; padding: 0.5rem 1rem; }
+      tr + tr, tbody tr { border-block-start: 1px solid var(--border); }
+      :is(th, td) { padding: 0.125rem 0; border: 0; }
+      th:empty { display: none; }
+      td:last-child { flex-basis: 100%; }
+    }
+  }
 }
 
 /* The body of a note, a tab or an accordion. */
@@ -99,6 +111,13 @@ figure.shiki {
   background: color-mix(in oklab, var(--foreground) 3.5%, var(--background));
   box-shadow: none;
   .prose & { margin-block: 1.25rem; }
+
+  /* Code shows whole. Only code that folds scrolls, see `Example.vue`. */
+  .fd-scroll-container {
+    max-block-size: none;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
+    scrollbar-width: thin;
+  }
 }
 
 /* The package managers of an install command. */

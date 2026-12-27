@@ -4,15 +4,16 @@ import { mcpPlugin } from '@vuesho/ai/mcp'
 import { blogPlugin } from '@vuesho/blog'
 import { readFile } from 'node:fs/promises'
 import { createSite, recommendedPreset } from 'vuesho/config'
-import { defineCollections } from 'vuesho/content'
+import { defineCollections, defineDocs } from 'vuesho/content'
 import { ogImagePlugin } from 'vuesho/og'
 import { site } from './site/site'
+import { hideRegions } from './src/markdown/hide-regions'
 import { chatLimit } from './src/server/chat-limit'
 import { getReleases } from './src/server/releases'
 
 const ogFont = 'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2'
 
-const docs = defineCollections({ dir: 'content/docs', type: 'doc' })
+const docs = defineDocs({ dir: 'content/docs' })
 const blog = defineCollections({ dir: 'content/blog', type: 'doc' })
 
 async function indexReleases() {
@@ -51,6 +52,7 @@ export default createSite({
         images: [ { data: await readFile('site/og-image.png'), src: 'grain' } ],
       }),
     }),
+    hideRegions,
     blogPlugin({ authors: site.authors, source: 'blog' }),
     mcpPlugin({ server: { name: `${site.name} docs`, version: site.version } }),
     chatLimit,

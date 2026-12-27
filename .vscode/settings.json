@@ -26,12 +26,10 @@
   "tailwindCSS.experimental.configFile": {
     "docs/src/theme.css": [
       "docs/src/**",
-      "docs/site/**"
+      "docs/site/**",
+      "docs/examples/**"
     ],
-    "docs/demos/native/src/style.css": "docs/demos/native/src/**",
-    "docs/demos/nuxt-ui/src/style.css": "docs/demos/nuxt-ui/src/**",
-    "docs/demos/shadcn-vue/src/style.css": "docs/demos/shadcn-vue/src/**",
-    "docs/demos/reka-ui/src/style.css": "docs/demos/reka-ui/src/**"
+    "docs/examples/nuxt-ui/src/style.css": "docs/examples/nuxt-ui/src/**"
   },
   "tailwindCSS.classAttributes": [
     "class",
@@ -168,11 +166,13 @@
     "focusable",
     "focusout",
     "fontsource",
+    "geist",
     "iconify",
     "klona",
     "llms",
     "lucide",
     "minimark",
+    "modelcontextprotocol",
     "Navigations",
     "Neighbour",
     "neighbouring",
@@ -218,7 +218,8 @@
     "vitejs",
     "vitest",
     "vuesho",
-    "vueuse"
+    "vueuse",
+    "wght"
   ],
 
   // NPM

@@ -2,7 +2,12 @@
   "title": "Docs",
   "pages": [
     "index",
-    "getting-started",
-    "..."
-  ] 
+    "get-started",
+    "learn",
+    "guides",
+    "ui-libraries",
+    "reference",
+    "migrate",
+    "ai"
+  ]
 }

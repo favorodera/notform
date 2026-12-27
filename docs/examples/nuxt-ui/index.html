@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <!-- Before the first paint, so it never shows in the wrong mode. -->
+    <script>
+      document.documentElement.classList.toggle('dark', parent.document.documentElement.classList.contains('dark'))
+    </script>
+    <title>NotForm NuxtUI</title>
+  </head>
+
+  <body>
+    <div id="app" class="isolate"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

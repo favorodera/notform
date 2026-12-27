@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { definePage } from 'vuesho/client'
-import SitePage from '@/components/shell/site-page.vue'
+import SitePage from '@/components/site/page.vue'
 import Landing from '~/site/landing/index.vue'
 import { site } from '~/site/site'
 

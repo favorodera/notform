@@ -45,7 +45,7 @@ export const site = {
   sponsor: 'https://github.com/sponsors/favorodera',
 
   /** Where a new reader begins. */
-  start: '/docs/getting-started/quick-start',
+  start: '/docs/get-started/vue',
   url: 'https://notform.favorodera.dev',
   version,
 } as const

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { definePage, Link } from 'vuesho/client'
-import ErrorPage from '@/components/shell/error-page.vue'
+import ErrorPage from '@/components/error-page.vue'
 import { button } from '@/ui/button'
 
 definePage({ data: { title: 'Page not found' } })

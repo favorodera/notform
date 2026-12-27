@@ -29,10 +29,10 @@ export default defineTheme<typeof app>({
     },
   }),
   layouts: {
-    'blog.post': () => import('./views/blog-post.vue'),
+    'blog.post': () => import('./views/blog/post.vue'),
     'default': DocsLayout,
   },
   ServerError: () => import('./views/server-error.vue'),
-  slots: { 'search-dialog': defineAsyncComponent(() => import('./components/search-dialog.vue')) },
-  views: { 'blog.index': () => import('./views/blog-index.vue') },
+  slots: { 'search-dialog': defineAsyncComponent(() => import('./components/search/dialog.vue')) },
+  views: { 'blog.index': () => import('./views/blog/index.vue') },
 })

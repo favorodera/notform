@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ErrorPage from '@/components/shell/error-page.vue'
+import ErrorPage from '@/components/error-page.vue'
 import { button } from '@/ui/button'
 
 function reload() {
