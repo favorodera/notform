@@ -52,6 +52,16 @@ Any other client that can use an MCP server over HTTP takes the same address.
 
 The server gives an assistant the pages. The skill tells it which pages to read for a task, and which mistakes to avoid.
 
+With pnpm 12.11 or later, the skill comes with the package. Approve it once, and pnpm links it into the skills folder of your tool:
+
+```sh
+pnpm approve
+```
+
+It then always matches the version of NotForm in your project.
+
+With any other package manager, add it from GitHub:
+
 ```sh
 npx skills add favorodera/notform
 ```

@@ -18,6 +18,7 @@ tsup.config.bundled*
 auto-imports.d.ts
 components.d.ts
 docs/public/examples/
+packages/*/skills/
 
 # Turborepo
 .turbo/
