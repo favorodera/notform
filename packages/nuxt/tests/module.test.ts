@@ -36,7 +36,7 @@ describe('without aliases', () => {
     declarations = await prepareApp()
   }, 60_000)
 
-  it.for([ 'Field', 'ArrayField', 'FieldError' ])('registers %s from notform', (name) => {
+  it.for([ 'Field', 'ArrayField', 'ErrorMessage', 'FieldError' ])('registers %s from notform', (name) => {
     expect(declarations).toMatch(new RegExp(String.raw`^export const ${name}: .*/vue/dist/index"\)\['${name}'\]`, 'm'))
   })
 

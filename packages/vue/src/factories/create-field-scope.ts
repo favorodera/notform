@@ -22,15 +22,17 @@ export function createFieldScope(host: FieldHost, getBasePath: () => string): Fi
 
   let isDisposed = false
 
-  function field(path: string, config?: FieldConfig): FieldInstance<unknown> {
-    const key = `field:${path}`
+  /**
+   * Returns the cached field for a key, or creates it.
+   * @param key Kind and relative path of the field.
+   * @param create Creates the field and its teardown.
+   * @returns The field instance.
+   */
+  function getOrCreate<TInstance>(key: string, create: () => FieldNode<TInstance>): TInstance {
     let node = nodes.get(key)
 
     if (!node) {
-      node = createField<unknown>(host, {
-        config,
-        getPath: () => joinPath(getBasePath(), path),
-      })
+      node = create()
       nodes.set(key, node)
 
       // a stale handle (e.g. a removed array item) must not get live fields
@@ -39,27 +41,22 @@ export function createFieldScope(host: FieldHost, getBasePath: () => string): Fi
       }
     }
 
-    return node.instance as FieldInstance<unknown>
+    return node.instance as TInstance
+  }
+
+  function field(path: string, config?: FieldConfig): FieldInstance<unknown> {
+    return getOrCreate(`field:${path}`, () => createField<unknown>(host, {
+      config,
+      getPath: () => joinPath(getBasePath(), path),
+    }))
   }
 
   function arrayField(path: string, config?: FieldConfig): ArrayFieldInstance<unknown> {
-    const key = `array:${path}`
-    let node = nodes.get(key)
-
-    if (!node) {
-      node = createArrayField<unknown>(host, {
-        config,
-        createScope: (getItemPath) => createFieldScope(host, getItemPath),
-        getPath: () => joinPath(getBasePath(), path),
-      })
-      nodes.set(key, node)
-
-      if (isDisposed) {
-        node.dispose()
-      }
-    }
-
-    return node.instance as ArrayFieldInstance<unknown>
+    return getOrCreate(`array:${path}`, () => createArrayField<unknown>(host, {
+      config,
+      createScope: (getItemPath) => createFieldScope(host, getItemPath),
+      getPath: () => joinPath(getBasePath(), path),
+    }))
   }
 
   function dispose(): void {

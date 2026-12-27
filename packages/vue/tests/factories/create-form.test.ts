@@ -40,6 +40,23 @@ function createGatedSchema() {
 }
 
 describe('createForm', () => {
+  it('copies a value that is set, so the original object never changes with the form', () => {
+    const address = object({ city: string() })
+    const form = createForm({
+      initialValues: { billing: { city: 'Accra' }, shipping: { city: 'Lagos' } },
+      schema: object({ billing: address, shipping: address }),
+    })
+    const empty = { city: '' }
+
+    form.setValue('billing', form.values.shipping)
+    form.values.billing.city = 'Abuja'
+    form.field('shipping').model = empty
+    form.values.shipping.city = 'Kano'
+
+    expect(form.values).toStrictEqual({ billing: { city: 'Abuja' }, shipping: { city: 'Kano' } })
+    expect(empty).toStrictEqual({ city: '' })
+  })
+
   it('replaces only errors at the validated field path', async () => {
     const form = createForm({
       initialErrors: [

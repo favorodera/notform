@@ -22,7 +22,7 @@ export default defineNuxtConfig({
 
 ## Auto-imports
 
-The module registers `Form`, `Field`, `ArrayField`, `FieldError`, and `useForm`.
+The module registers `Form`, `Field`, `ArrayField`, `ErrorMessage`, and `useForm`. `FieldError`, the old name of `ErrorMessage`, is registered too.
 
 Public types aren't auto-imported; import them explicitly from the module:
 

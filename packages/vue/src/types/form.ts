@@ -127,7 +127,7 @@ export type FormInstance<TSchema extends FormSchema> = {
   setError: (error: ValidationIssue) => void
 
   /**
-   * Writes `value` into the form at `path`.
+   * Writes a deep copy of `value` into the form at `path`.
    * @param path Dot-notation path.
    * @param value The new value (typed from the schema).
    */

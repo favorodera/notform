@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { Field, FieldError, Form, useForm } from '../../src'
+import { ErrorMessage, Field, Form, useForm } from '../../src'
 import { number, object, string } from '../../tests/helpers/schemas'
 
 const schema = object({
@@ -48,7 +48,7 @@ const fieldsState = reactive({
             autocomplete="name"
           >
 
-          <FieldError :errors="field" />
+          <ErrorMessage :errors="field" />
         </div>
       </Field>
 
@@ -67,7 +67,7 @@ const fieldsState = reactive({
             v-bind="field.events"
           >
 
-          <FieldError :errors="field" />
+          <ErrorMessage :errors="field" />
         </div>
       </Field>
 

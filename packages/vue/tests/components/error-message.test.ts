@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
+import { ErrorMessage, FieldError } from '../../src'
 import { mountForm } from '../helpers/mount-form'
 import { object, string } from '../helpers/schemas'
 
@@ -12,7 +13,7 @@ const defaultTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
   </Form>
 `
@@ -21,7 +22,7 @@ const errorsArrayTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field.errors" />
+      <ErrorMessage :errors="field.errors" />
     </Field>
   </Form>
 `
@@ -30,12 +31,12 @@ const multiTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
 
     <Field :field="form.field('email')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
   </Form>
 `
@@ -44,7 +45,7 @@ const pTagTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" as="p" />
+      <ErrorMessage :errors="field" as="p" />
     </Field>
   </Form>
 `
@@ -53,9 +54,9 @@ const customRenderTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" v-slot="{ message }" as="div">
+      <ErrorMessage :errors="field" v-slot="{ message }" as="div">
         <p id="custom">{{ message }}</p>
-      </FieldError>
+      </ErrorMessage>
     </Field>
   </Form>
 `
@@ -63,12 +64,17 @@ const customRenderTemplate = `
 const attrsTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
-      <FieldError id="name-error" class="error" role="alert" :errors="field" />
+      <ErrorMessage id="name-error" class="error" role="alert" :errors="field" />
     </Field>
   </Form>
 `
 
-const emptyListTemplate = '<FieldError :errors="[]" />'
+const levelsTemplate = `
+  <ErrorMessage id="first" :errors="form" />
+  <ErrorMessage id="form-level" :errors="form" level="form" />
+`
+
+const emptyListTemplate = '<ErrorMessage :errors="[]" />'
 
 function useMountedForm(...args: Partial<Parameters<typeof mountForm>>) {
   const [ userConfig = {}, template = defaultTemplate ] = args
@@ -186,6 +192,31 @@ describe('states', () => {
 
     expect(error.classes()).toContain('error')
     expect(error.attributes('role')).toBe('alert')
+  })
+
+  it('shows the first error of the form, or the first one without a path', async () => {
+    const { form, wrapper } = mountForm({ schema }, levelsTemplate)
+
+    form.replaceErrors([ { message: 'Name', path: [ 'name' ] } ])
+    await nextTick()
+
+    expect(wrapper.get('#first').text()).toBe('Name')
+    expect(wrapper.find('#form-level').exists()).toBe(false)
+
+    form.replaceErrors([ { message: 'Name', path: [ 'name' ] }, { message: 'Empty path', path: [] }, { message: 'No path' } ])
+    await nextTick()
+
+    expect(wrapper.get('#form-level').text()).toBe('Empty path')
+
+    form.replaceErrors([ { message: 'No path' } ])
+    await nextTick()
+
+    expect(wrapper.get('#first').text()).toBe('No path')
+    expect(wrapper.get('#form-level').text()).toBe('No path')
+  })
+
+  it('is still exported under its old name', () => {
+    expect(FieldError).toBe(ErrorMessage)
   })
 
   it('renders nothing for an empty list of issues', () => {

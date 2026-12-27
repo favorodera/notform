@@ -15,13 +15,13 @@ const template = `
       <div v-for="item in arrayField.items" :key="item.id" class="row">
         <Field :field="item.field('name')" v-slot="{ field }">
           <input :id="field.path" v-model="field.model" v-bind="field.events" />
-          <FieldError :errors="field" />
+          <ErrorMessage :errors="field" />
         </Field>
 
         <button class="remove" type="button" @click="arrayField.remove(item.index)">Remove</button>
       </div>
 
-      <FieldError id="array-error" :errors="arrayField" />
+      <ErrorMessage id="array-error" :errors="arrayField" />
 
       <button id="add" type="button" @click="arrayField.append({ name: 'New' })">Add</button>
     </ArrayField>

@@ -14,7 +14,7 @@ const defaultTemplate = `
     <button id="reset" type="reset">Reset</button>
   </Form>
 `
-const nonPropTemplate = '<Form :form="form" action="/submit" method="post" novalidate />'
+const nonPropTemplate = '<Form :form="form" action="/submit" method="post" />'
 
 const multiTemplate = `
   <Form :form>
@@ -34,12 +34,12 @@ const completeTemplate = `
   <Form :form>
     <Field :field="form.field('name')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
  
     <Field :field="form.field('email')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <FieldError :errors="field" />
+      <ErrorMessage :errors="field" />
     </Field>
  
     <button id="reset" type="reset">Reset</button>
@@ -73,7 +73,14 @@ describe('rendering', () => {
 
     expect(formElement.attributes('action')).toBe('/submit')
     expect(formElement.attributes('method')).toBe('post')
-    expect(formElement.attributes('novalidate')).toBe('')
+  })
+
+  it('turns the browser validation off, unless novalidate is false', () => {
+    const { wrapper } = useMountedForm()
+    const { wrapper: nativeWrapper } = useMountedForm(undefined, '<Form :form="form" :novalidate="false" />')
+
+    expect(wrapper.get('form').attributes('novalidate')).toBe('')
+    expect(nativeWrapper.get('form').attributes('novalidate')).toBeUndefined()
   })
 })
 
