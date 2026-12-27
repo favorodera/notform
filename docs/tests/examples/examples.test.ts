@@ -6,6 +6,7 @@ import Delivery from '~/examples/delivery.vue'
 import EditProfile from '~/examples/edit-profile.vue'
 import Guests from '~/examples/guests.vue'
 import InputOutput from '~/examples/input-output.vue'
+import LateAnswers from '~/examples/late-answers.vue'
 import RelatedFields from '~/examples/related-fields.vue'
 import Review from '~/examples/review.vue'
 import ServerErrors from '~/examples/server-errors.vue'
@@ -158,5 +159,22 @@ describe('examples', () => {
     await flushPromises()
 
     expect(page.text()).not.toContain('Pick at least one star.')
+  })
+
+  it('drops the answer about a name that is gone', async () => {
+    vi.useFakeTimers()
+
+    try {
+      const page = mount(LateAnswers)
+      const input = page.get('input')
+
+      await input.setValue('ada')
+      await input.setValue('ada2')
+      await vi.advanceTimersByTimeAsync(3000)
+
+      expect(page.findAll('dd').map((line) => line.text())).toStrictEqual([ 'ada is taken', 'ada2 is free' ])
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

@@ -41,7 +41,7 @@ const others = computed(() => props.page.props.posts.slice(1))
       </p>
     </header>
 
-    <div class="gutter pbe-24">
+    <div class="gutter pbe-12">
       <Link
         v-if="newest"
         :href="newest.url"

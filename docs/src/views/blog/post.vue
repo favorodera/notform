@@ -33,7 +33,7 @@ const neighbours = computed(() => {
       "
     />
 
-    <div class="split gutter pbs-12 pbe-24">
+    <div class="split gutter py-12">
       <aside
         class="
           self-start

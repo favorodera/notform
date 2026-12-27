@@ -7,7 +7,7 @@ import { site } from '~/site/site'
   <Link
     :href="site.sponsor"
     class="
-      group block p-4 text-[0.8125rem]/5 transition-colors surface
+      block bg-foreground/5 p-4 text-[0.8125rem]/5 transition-colors
 
       hover:bg-foreground/8
     "

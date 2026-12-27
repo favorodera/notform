@@ -53,10 +53,10 @@ const drawings = features.map((feature) => ({ ...feature, paint: paintLines(feat
         "
       >
         <Link
-          :href="site.start"
+          href="/docs"
           :class="button({ intent: 'solid', size: 'md' })"
         >
-          Quick start
+          Get started
         </Link>
 
         <InstallCommand packages="notform zod" />

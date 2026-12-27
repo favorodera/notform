@@ -6,6 +6,7 @@ import { Link, useRoute } from 'vuesho/client'
 import { useSearchContext } from 'vuesho/ui/contexts/search'
 import ChatDialog from '@/components/chat/dialog.vue'
 import GithubIcon from '@/components/github-icon.vue'
+import SponsorCard from '@/components/sponsor-card.vue'
 import ThemeButton from '@/components/theme/button.vue'
 import { button } from '@/ui/button'
 import SiteMark from '~/site/mark.vue'
@@ -108,7 +109,7 @@ watch(() => route.path, () => {
         </Link>
 
         <Dialog v-model:open="isMenuOpen">
-          <DialogTrigger :class="button({ class: 'md:hidden' })">
+          <DialogTrigger :class="button({ class: isDocs ? 'lg:hidden' : 'md:hidden' })">
             Menu
           </DialogTrigger>
 
@@ -124,32 +125,36 @@ watch(() => route.path, () => {
               starting:translate-x-full
             "
           >
-            <div class="mbe-6 flex items-center justify-between">
-              <DialogTitle class="group-label">
-                Menu
-              </DialogTitle>
+            <div class="flex flex-col min-block-full">
+              <div class="mbe-6 flex items-center justify-between">
+                <DialogTitle class="group-label">
+                  Menu
+                </DialogTitle>
 
-              <DialogClose :class="button()">
-                Close
-              </DialogClose>
-            </div>
+                <DialogClose :class="button()">
+                  Close
+                </DialogClose>
+              </div>
 
-            <nav
-              aria-label="Main"
-              class="mbe-8 flex flex-col"
-            >
-              <Link
-                v-for="item in site.nav"
-                :key="item.url"
-                :href="item.url"
-                class="py-1.5 quiet-link"
-                :data-active="isIn(item.url) || undefined"
+              <nav
+                aria-label="Main"
+                class="mbe-8 flex flex-col"
               >
-                {{ item.text }}
-              </Link>
-            </nav>
+                <Link
+                  v-for="item in site.nav"
+                  :key="item.url"
+                  :href="item.url"
+                  class="py-1.5 quiet-link"
+                  :data-active="isIn(item.url) || undefined"
+                >
+                  {{ item.text }}
+                </Link>
+              </nav>
 
-            <slot />
+              <slot />
+
+              <SponsorCard class="mbs-auto" />
+            </div>
           </DialogContent>
         </Dialog>
 

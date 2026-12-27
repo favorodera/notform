@@ -14,9 +14,9 @@ const links = [
   <footer class="border-bs">
     <div
       class="
-        flex flex-wrap items-center gap-x-4 gap-y-2 gutter py-3 text-[0.8125rem]
+        flex flex-wrap items-center gap-x-4 gap-y-2 gutter py-6 text-[0.8125rem]
 
-        sm:gap-x-6
+        sm:gap-x-6 sm:py-4
       "
     >
       <p class="me-auto flex gap-5">

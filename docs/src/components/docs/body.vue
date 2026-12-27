@@ -38,7 +38,7 @@ const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overs
 
     <article
       class="
-        mx-auto flex-1 px-6 pbs-10 pbe-24 max-inline-2xl min-inline-0
+        mx-auto flex-1 px-6 py-10 max-inline-2xl min-inline-0
 
         lg:box-content lg:px-10
       "
