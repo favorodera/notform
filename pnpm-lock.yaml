@@ -184,7 +184,7 @@ settings:
 catalogs:
   default:
     '@ai-sdk/google':
-      specifier: ^4.0.148
+      specifier: ^4.0.149
       version: 4.0.149
     '@ai-sdk/vue':
       specifier: ^4.0.210
@@ -202,7 +202,7 @@ catalogs:
       specifier: ^3.12.4
       version: 3.12.4
     '@lucide/vue':
-      specifier: ^1.95.0
+      specifier: ^1.96.0
       version: 1.96.0
     '@modelcontextprotocol/server':
       specifier: ^2.6.0
@@ -262,7 +262,7 @@ catalogs:
       specifier: ^15.1.0
       version: 15.1.0
     ai:
-      specifier: ^7.1.17
+      specifier: ^7.1.20
       version: 7.1.20
     arktype:
       specifier: ^3.0.11
@@ -310,7 +310,7 @@ catalogs:
       specifier: ^2.23.2
       version: 2.23.2
     tsdown:
-      specifier: ^0.23.11
+      specifier: ^0.23.12
       version: 0.23.12
     turbo:
       specifier: ^2.11.17
@@ -325,7 +325,7 @@ catalogs:
       specifier: ^1.6.0
       version: 1.6.0
     vite:
-      specifier: ^8.4.5
+      specifier: ^8.4.6
       version: 8.4.6
     vitest:
       specifier: ^5.1.2

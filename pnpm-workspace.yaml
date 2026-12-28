@@ -30,13 +30,13 @@ patchedDependencies:
   vuesho@0.4.0: patches/vuesho@0.4.0.patch
 
 catalog:
-  '@ai-sdk/google': ^4.0.148
+  '@ai-sdk/google': ^4.0.149
   '@ai-sdk/vue': ^4.0.210
   '@favorodera/eslint-config': ^5.0.0
   '@fontsource-variable/geist': ^5.3.1
   '@fontsource-variable/geist-mono': ^5.3.1
   '@internationalized/date': ^3.12.4
-  '@lucide/vue': ^1.95.0
+  '@lucide/vue': ^1.96.0
   '@modelcontextprotocol/server': ^2.6.0
   '@nuxt/kit': ^4.7.1
   '@nuxt/module-builder': ^1.0.4
@@ -56,7 +56,7 @@ catalog:
   '@vuesho/blog': ^0.4.0
   '@vuesho/changelog': ^0.4.0
   '@vueuse/core': ^15.1.0
-  ai: ^7.1.17
+  ai: ^7.1.20
   arktype: ^3.0.11
   class-variance-authority: ^0.7.1
   cn: ^0.5.2
@@ -72,12 +72,12 @@ catalog:
   tailwind-variants: ^4.2.1
   tailwindcss: ^4.3.5
   takumi-js: ^2.23.2
-  tsdown: ^0.23.11
+  tsdown: ^0.23.12
   turbo: ^2.11.17
   type-fest: ^6.0.3
   typescript: ^6.0.3
   valibot: ^1.6.0
-  vite: ^8.4.5
+  vite: ^8.4.6
   vitest: ^5.1.2
   vue: ^3.5.48
   vue-tsc: ^3.4.4
