@@ -69,6 +69,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
             autocomplete="name"
             class="inline-full"
             @blur="field.events.onBlur"
+            @change="field.events.onChange"
             @update:model-value="field.events.onInput"
           />
         </UFormField>
@@ -87,6 +88,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
             v-model="field.model"
             class="inline-full"
             @blur="field.events.onBlur"
+            @change="field.events.onChange"
             @update:model-value="field.events.onInput"
           />
         </UFormField>

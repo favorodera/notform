@@ -77,6 +77,8 @@ export default defineConfig({
       files: [ 'examples/**/*' ],
       rules: {
         'unicorn/max-nested-calls': 'off',
+        // An empty select is `null` in ui-sdk.
+        'unicorn/no-null': 'off',
         // False positives: labels of Reka UI and shadcn-vue controls are not detected.
         'vue-a11y/form-control-has-label': 'off',
         'vue-a11y/label-has-for': 'off',

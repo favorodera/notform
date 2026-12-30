@@ -31,7 +31,7 @@ Use NotForm's `<Form>`, not `<UForm>`: [a form has one owner](/docs/ui-libraries
 
 | Control | Changed | Left |
 | --- | --- | --- |
-| `UInput`, `UTextarea` | `onInput` | `@blur` |
+| `UInput`, `UTextarea` | `onInput`, and `onChange` on `@change` | `@blur` |
 | `USelect`, `UInputNumber`, `UCheckbox`, `USwitch` | `onChange` | `@blur` |
 | `UCheckboxGroup`, `URadioGroup` | `onChange` | [`@focusout`](#groups) |
 | `UInputDate`, `UInputTime` | [Convert the value](#dates) | `@blur` |

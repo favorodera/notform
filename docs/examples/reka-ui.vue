@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { parseDate } from '@internationalized/date'
+import { ChevronDown } from '@lucide/vue'
 import { ErrorMessage, Field, Form, useForm } from 'notform'
 import {
   CheckboxGroupRoot,
@@ -15,6 +16,7 @@ import {
   RadioGroupItem,
   RadioGroupRoot,
   SelectContent,
+  SelectIcon,
   SelectItem,
   SelectItemText,
   SelectRoot,
@@ -106,6 +108,10 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
           @blur="field.events.onBlur"
         >
           <SelectValue placeholder="Pick a role" />
+
+          <SelectIcon as-child>
+            <ChevronDown />
+          </SelectIcon>
         </SelectTrigger>
 
         <SelectContent position="popper">

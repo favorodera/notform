@@ -44,7 +44,7 @@ Sections are `get-started`, `learn`, `guides`, `ui-libraries`, `reference`, `mig
 | Reusable field component, passing a form to a child, typing props | `guides/split-a-form`, `reference/types` |
 | Tests | `guides/test-a-form` |
 | Custom component, or a library not listed below | `ui-libraries/any-component` |
-| Nuxt UI, shadcn-vue, Reka UI | `ui-libraries/any-component`, then `ui-libraries/nuxt-ui`, `ui-libraries/shadcn-vue`, or `ui-libraries/reka-ui` |
+| Nuxt UI, shadcn-vue, Reka UI, ui-sdk | `ui-libraries/any-component`, then `ui-libraries/nuxt-ui`, `ui-libraries/shadcn-vue`, `ui-libraries/reka-ui`, or `ui-libraries/ui-sdk` |
 | Exact contract of a function, component or type | `reference/use-form`, `reference/components`, `reference/fields`, `reference/types` |
 | Something misbehaves | `guides/troubleshooting` |
 | Migrating from VeeValidate or NotForm v3 | `migrate/vee-validate`, `migrate/notform-3` |

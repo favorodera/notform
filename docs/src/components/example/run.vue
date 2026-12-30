@@ -24,9 +24,24 @@ function listen() {
   }
 }
 
+/** Key of the example. A new one mounts it again, which also clears what a form reset keeps. */
+const run = shallowRef(0)
+
 function print(body: unknown) {
   return JSON.stringify(body, (_key, value: unknown) => (value instanceof File ? `File: ${value.name}` : value), 2)
 }
+
+async function reset() {
+  // Until the code of the example is there, a new one would be empty and the page would jump.
+  await load?.()
+
+  // Requests sent while mounting are not listed, as on the first load.
+  watcher.onRequest = undefined
+  requests.value = []
+  run.value++
+}
+
+defineExpose({ reset })
 </script>
 
 <template>
@@ -43,7 +58,10 @@ function print(body: unknown) {
       "
       :class="{ example: !props.hasOwnStyles }"
     >
-      <component :is="Example" />
+      <component
+        :is="Example"
+        :key="run"
+      />
     </div>
 
     <div

@@ -4,6 +4,7 @@
     "any-component",
     "nuxt-ui",
     "shadcn-vue",
-    "reka-ui"
+    "reka-ui",
+    "ui-sdk"
   ]
 }

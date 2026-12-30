@@ -4,7 +4,7 @@ export const tabs = tv({
   slots: {
     list: 'flex gap-1 overflow-x-auto border-be p-2',
     panel: 'min-inline-0',
-    root: 'border min-inline-0 surface',
+    root: 'relative border min-inline-0 surface',
     tab: `
       shrink-0 px-2.5 text-[0.8125rem] text-muted-foreground transition-colors
       block-7

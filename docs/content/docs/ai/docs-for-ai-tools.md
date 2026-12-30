@@ -62,7 +62,7 @@ It then always matches the version of NotForm in your project.
 
 With any other package manager, add it from GitHub:
 
-```sh
+```npm
 npx skills add favorodera/notform
 ```
 

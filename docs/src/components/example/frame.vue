@@ -46,6 +46,9 @@ function stop() {
 // A server-rendered iframe can finish loading before hydration, in which case `load` is missed.
 onMounted(connect)
 onBeforeUnmount(stop)
+
+// Reloads the document and not the iframe, which keeps its height.
+defineExpose({ reset: () => frame.value?.contentWindow?.location.reload() })
 </script>
 
 <template>
