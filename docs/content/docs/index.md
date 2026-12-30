@@ -23,7 +23,7 @@ NotForm does that part. You describe the data once, with the schema library you 
 
 ## What it leaves to you
 
-NotForm renders a `<form>`, and a `<span>` for an error. It has no inputs, no styles and no opinion on your markup. That is why it works with plain HTML, and with [Nuxt UI, shadcn-vue, Reka UI or your own components](/docs/ui-libraries/any-component).
+NotForm renders a `<form>`, and a `<span>` for an error. It has no inputs, no styles and no opinion on your markup. That is why it works with plain HTML, and with [Nuxt UI, shadcn-vue, Reka UI, ui-sdk or your own components](/docs/ui-libraries/any-component).
 
 It also does not send anything. You get valid data, and you decide where it goes.
 
