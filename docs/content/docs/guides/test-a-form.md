@@ -5,7 +5,7 @@ description: Fill in the inputs, submit, and look at what a person would see.
 
 This test covers the [quick start form](/docs/get-started/vue): it shows errors when it is empty, and sends the data when it is right. It uses [Vitest](https://vitest.dev) and [Vue Test Utils](https://test-utils.vuejs.org).
 
-<include cwd meta='title="sign-up.test.ts"'>tests/examples/sign-up.test.ts</include>
+<include cwd meta='title="sign-up.test.ts"'>examples/snippets/test-a-form.ts</include>
 
 ## 1. Install the tools
 
