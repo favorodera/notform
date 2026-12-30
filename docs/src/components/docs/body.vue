@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ContentPage } from 'vuesho/client'
 import type { Root } from 'vuesho/page-tree'
+import ArticleContents from '@/components/article/contents.vue'
+import ArticleNeighbours from '@/components/article/neighbours.vue'
+import DocsActions from '@/components/docs/actions.vue'
+import DocsArrows from '@/components/docs/arrows.vue'
 import DocsSidebar from '@/components/docs/sidebar.vue'
-import PageActions from '@/components/page/actions.vue'
-import PageArrows from '@/components/page/arrows.vue'
-import PageContents from '@/components/page/contents.vue'
-import PageNeighbours from '@/components/page/neighbours.vue'
 import SponsorCard from '@/components/sponsor-card.vue'
 import { useNeighbours } from '@/composables/use-neighbours'
 
@@ -55,7 +55,7 @@ const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overs
           </h1>
 
           <div class="flex shrink-0 items-center gap-2 block-9">
-            <PageArrows
+            <DocsArrows
               :next="neighbours.next"
               :previous="neighbours.previous"
             />
@@ -72,7 +72,7 @@ const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overs
           {{ props.page.pageData.description }}
         </p>
 
-        <PageActions
+        <DocsActions
           :page="props.page"
           class="
             mbs-5
@@ -86,7 +86,7 @@ const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overs
         <component :is="props.page.Content" />
       </div>
 
-      <PageNeighbours
+      <ArticleNeighbours
         :next="neighbours.next"
         :previous="neighbours.previous"
       />
@@ -103,9 +103,9 @@ const railClass = 'sticky top-12 max-h-[calc(100dvh-3rem)] overflow-y-auto overs
         class="grid gap-6 ps-6 pe-4"
         :class="[railClass]"
       >
-        <PageContents :page="props.page" />
+        <ArticleContents :page="props.page" />
 
-        <PageActions
+        <DocsActions
           :page="props.page"
           class="border-be pbe-5"
           :class="{ 'border-bs pbs-5': props.page.toc.length > 1 }"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from 'vuesho/client'
-import ThemeToggle from '@/components/theme/toggle.vue'
+import ThemeToggle from '@/components/site/theme-toggle.vue'
 import { site } from '~/site/site'
 
 const links = [

@@ -8,6 +8,8 @@ The [documentation site](https://notform.favorodera.dev/) for NotForm, built wit
 
 The landing page and the logo are in `site/`, the text is in `content/`, the forms that run in the pages are in `examples/`, and the layout is in `src/`.
 
+In `src/components/`, a folder holds what one part of the site uses, such as `docs/` or `site/`. `article/` is for docs pages and blog posts, and `content/` for what Markdown can use. Components that several parts share are not in a folder.
+
 ## License
 
 MIT © [Favour Emeka](https://github.com/favorodera)

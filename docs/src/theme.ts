@@ -6,7 +6,7 @@ import { defineAsyncComponent, h } from 'vue'
 import { baseTheme, defineTheme } from 'vuesho/theme'
 import type app from '~/vuesho.config'
 import { site } from '~/site/site'
-import DocsLayout from './layouts/docs.vue'
+import DocsLayout from './views/docs.vue'
 
 export default defineTheme<typeof app>({
   bodies: { 'og-image': () => import('./views/og-image.vue') },

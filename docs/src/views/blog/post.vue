@@ -3,9 +3,9 @@ import { ChevronLeft } from '@lucide/vue'
 import { computed } from 'vue'
 import { Link, type PageOf } from 'vuesho/client'
 import type app from '~/vuesho.config'
+import ArticleContents from '@/components/article/contents.vue'
+import ArticleNeighbours from '@/components/article/neighbours.vue'
 import PostCover from '@/components/blog/cover.vue'
-import PageContents from '@/components/page/contents.vue'
-import PageNeighbours from '@/components/page/neighbours.vue'
 import SitePage from '@/components/site/page.vue'
 import { formatDate } from '@/utils/format-date'
 
@@ -58,7 +58,7 @@ const neighbours = computed(() => {
           All posts
         </Link>
 
-        <PageContents
+        <ArticleContents
           :page="props.page"
           class="
             mbs-8
@@ -114,7 +114,7 @@ const neighbours = computed(() => {
           <component :is="props.page.Content" />
         </div>
 
-        <PageNeighbours
+        <ArticleNeighbours
           :next="neighbours.next"
           :previous="neighbours.previous"
         />
