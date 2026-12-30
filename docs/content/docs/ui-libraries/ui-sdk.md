@@ -28,7 +28,7 @@ In Nuxt, [set an alias](/docs/reference/nuxt-module#aliases) for `Field` and `Fi
 
 <include cwd>examples/ui-sdk.vue#text</include>
 
-- `Input` passes on the [native events](/docs/ui-libraries/any-component#native-events).
+- Call `onInput` from `@update:value`. With `v-bind="field.events"`, NotForm would check the old text, and an error would stay while someone fixes it.
 - `invalid` on `Field` shows the error, and sets `aria-invalid` on the control. There is no `id` or `for` to write.
 - `match` tells `FieldError` that the message is yours, not the browser's.
 
@@ -36,7 +36,7 @@ In Nuxt, [set an alias](/docs/reference/nuxt-module#aliases) for `Field` and `Fi
 
 | Control | Changed | Left |
 | --- | --- | --- |
-| `Input`, `Textarea` | `v-bind="field.events"` | The same |
+| `Input`, `Textarea` | `onInput` | `@blur` |
 | `NumberInput` | `onChange` | `@blur` on `NumberInputControl` |
 | `Select` | [`onChange`](#a-select) | `@focusout` on the `Field` |
 | `Checkbox`, `Switch` | `onChange` | `@blur` |

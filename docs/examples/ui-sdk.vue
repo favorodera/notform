@@ -57,7 +57,8 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         <Input
           v-model:value="field.model"
           autocomplete="name"
-          v-bind="field.events"
+          @blur="field.events.onBlur"
+          @update:value="field.events.onInput"
         />
 
         <FieldError match>
