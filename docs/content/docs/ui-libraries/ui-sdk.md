@@ -12,8 +12,10 @@ description: Bind the unstyled controls of ui-sdk, and let its Field connect the
 ## Set up
 
 ```npm
-npm install @ui-sdk/vue @ui-sdk/core
+npm install @ui-sdk/vue @ui-sdk/core @lucide/vue
 ```
+
+You need `@lucide/vue` only for the arrow of the select.
 
 Both libraries have a `Field`. This page calls NotForm's `NotField`, and shows errors with the `FieldError` of ui-sdk:
 
@@ -36,7 +38,7 @@ In Nuxt, [set an alias](/docs/reference/nuxt-module#aliases) for `Field` and `Fi
 
 | Control | Changed | Left |
 | --- | --- | --- |
-| `Input`, `Textarea` | `onInput` | `@blur` |
+| `Input`, `Textarea` | `onInput`, and `onChange` on `@change` | `@blur` |
 | `NumberInput` | `onChange` | `@blur` on `NumberInputControl` |
 | `Select` | [`onChange`](#a-select) | `@focusout` on the `Field` |
 | `Checkbox`, `Switch` | `onChange` | `@blur` |

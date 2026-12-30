@@ -12,10 +12,10 @@ description: Bind the unstyled controls of Reka UI, and know which part of each 
 Reka UI has a `FormRoot` and a `FieldRoot` that check fields themselves. This form uses neither: [a form has one owner](/docs/ui-libraries/any-component#one-owner).
 
 ```npm
-npm install reka-ui @internationalized/date
+npm install reka-ui @internationalized/date @lucide/vue
 ```
 
-You need `@internationalized/date` only for dates and times.
+You need `@internationalized/date` only for dates and times, and `@lucide/vue` only for the arrow of the select.
 
 ## Every control
 
