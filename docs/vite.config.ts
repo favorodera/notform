@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import vuesho from 'vuesho/vite'
@@ -47,6 +48,13 @@ export default defineConfig(async () => ({
       { find: '@/components/ui', replacement: folder('examples/shadcn-vue') },
       { find: '@', replacement: folder('src') },
       { find: '~', replacement: folder('.').replace(/[\\/]$/, '') },
+    ],
+  },
+  test: {
+    include: [
+      'tests/**/*.test.ts',
+      // Shown in the guide on testing a form.
+      'examples/snippets/sign-up.test.ts',
     ],
   },
 }))
