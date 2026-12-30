@@ -209,7 +209,7 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
             <Checkbox :value="channel">
               <CheckboxIndicator>✓</CheckboxIndicator>
             </Checkbox>
-            
+
             {{ channel }}
           </label>
         </CheckboxGroup>
