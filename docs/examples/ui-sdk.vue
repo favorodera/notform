@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ChevronDown } from '@lucide/vue'
 import { Checkbox, CheckboxGroup, CheckboxIndicator } from '@ui-sdk/vue/checkbox'
 import { DateInput } from '@ui-sdk/vue/date-input'
 import { Field, FieldError, FieldLabel } from '@ui-sdk/vue/field'
@@ -119,6 +120,8 @@ function onGroupBlur(event: FocusEvent, onBlur: () => void) {
         >
           <SelectTrigger>
             <SelectValue />
+
+            <ChevronDown aria-hidden="true" />
           </SelectTrigger>
 
           <SelectContent>

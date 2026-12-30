@@ -192,8 +192,15 @@
   }
 
   [role="combobox"] {
+    justify-content: space-between;
     font-weight: 400;
     &[data-placeholder] { color: var(--muted-foreground); }
+
+    > svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      color: var(--muted-foreground);
+    }
   }
 
   /* Empty element left by a closed select, which would add an extra grid gap. */
