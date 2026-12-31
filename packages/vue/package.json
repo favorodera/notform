@@ -18,8 +18,18 @@
   "keywords": [
     "notform",
     "vue",
+    "vue3",
     "form",
-    "standard-schema"
+    "forms",
+    "form-validation",
+    "validation",
+    "composable",
+    "headless",
+    "typescript",
+    "standard-schema",
+    "zod",
+    "valibot",
+    "arktype"
   ],
   "publishConfig": {
     "access": "public"
