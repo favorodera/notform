@@ -8,23 +8,19 @@
   <img alt="Five steps, each with its line of code above a working form: pick a field, connect your input, show its error, move a row with its error, and send valid data." src="https://notform.favorodera.dev/notform.gif" width="1200">
 </a>
 
-NotForm is a form library for Vue and Nuxt. You bring a schema and your own inputs. It takes care of the values, the errors, the rows and the slow checks in between.
+NotForm is a headless form library. It holds the state, and you keep the markup.
 
-It needs Vue 3.5 or newer. For Nuxt, there is [`@notform/nuxt`](https://www.npmjs.com/package/@notform/nuxt). The [docs](https://notform.favorodera.dev/docs) have the setup and dozens of examples to try.
+- **Any schema.** Zod, Valibot, ArkType, or another [Standard Schema](https://standardschema.dev) library.
+- **Lists that stay correct.** Move or remove a row, and [every error stays with its own row](https://notform.favorodera.dev/docs/learn/lists).
+- **No late answers.** When a slow check finishes after the value has changed, [its result is ignored](https://notform.favorodera.dev/blog/late-answers).
+- **Full types.** A wrong path or value is a type error.
+- **Any UI.** Plain HTML, [Nuxt UI](https://notform.favorodera.dev/docs/ui-libraries/nuxt-ui), [shadcn-vue](https://notform.favorodera.dev/docs/ui-libraries/shadcn-vue), [Reka UI](https://notform.favorodera.dev/docs/ui-libraries/reka-ui), [ui-sdk](https://notform.favorodera.dev/docs/ui-libraries/ui-sdk) or [your own components](https://notform.favorodera.dev/docs/ui-libraries/any-component).
 
-## What you get
+## Get started
 
-- **Your schema, without an adapter.** Zod, Valibot, ArkType, or anything else that implements [Standard Schema](https://standardschema.dev).
-- **Rows that keep their errors.** Move or remove a row, and its errors and touched state stay with the right one.
-- **No answers from the past.** When a slow check comes back about a value that is no longer there, the form ignores it.
-- **Types from the schema.** A wrong path or a wrong value is a type error.
-- **Your markup.** NotForm renders a `<form>`, and a `<span>` for an error. Use plain HTML, [Nuxt UI](https://notform.favorodera.dev/docs/ui-libraries/nuxt-ui), [shadcn-vue](https://notform.favorodera.dev/docs/ui-libraries/shadcn-vue), [Reka UI](https://notform.favorodera.dev/docs/ui-libraries/reka-ui), [ui-sdk](https://notform.favorodera.dev/docs/ui-libraries/ui-sdk) or [your own components](https://notform.favorodera.dev/docs/ui-libraries/any-component).
+Follow the [quick start](https://notform.favorodera.dev/docs/get-started/vue). You need Vue 3.5 or newer. For Nuxt, use [`@notform/nuxt`](https://www.npmjs.com/package/@notform/nuxt).
 
-## Where to go
-
-- [Quick start for Vue](https://notform.favorodera.dev/docs/get-started/vue)
-- [Quick start for Nuxt](https://notform.favorodera.dev/docs/get-started/nuxt)
-- [Questions and ideas](https://github.com/favorodera/notform/discussions)
+Questions and ideas are welcome in [Discussions](https://github.com/favorodera/notform/discussions).
 
 ## License
 
