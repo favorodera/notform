@@ -4,15 +4,27 @@
   <p>Vue forms without the friction</p>
 </div>
 
-NotForm keeps your form's values, errors and field state in one place and leaves the markup to you. Describe the data with the schema library you already use, bind inputs, and read form states wherever you need them.
+<a href="https://notform.favorodera.dev/">
+  <img alt="Five steps, each with its line of code above a working form: pick a field, connect your input, show its error, move a row with its error, and send valid data." src="https://notform.favorodera.dev/notform.gif" width="1200">
+</a>
 
-- **Bring your own schema.** Zod, Valibot, ArkType, or anything else that implements [Standard Schema](https://standardschema.dev). No adapters.
-- **Typed safe.** Field paths, values, and method signatures are checked against your schema.
-- **Dynamic arrays that behave.** Add, remove or reorder rows and each row keeps its touched state and its errors.
-- **Safe async validation.** Auto disposal of inflight validation results making sure stale results cannot overwrite newer form state.
-- **No UI imposed.** The components render a native `<form>` and, for errors, a `<span>` you can change. Everything else is yours.
+NotForm is a form library for Vue and Nuxt. You bring a schema and your own inputs. It takes care of the values, the errors, the rows and the slow checks in between.
 
-See the [Documentation](https://notform.favorodera.dev/) for validation, submission, and array-field guides.
+It needs Vue 3.5 or newer. For Nuxt, there is [`@notform/nuxt`](https://www.npmjs.com/package/@notform/nuxt). The [docs](https://notform.favorodera.dev/docs) have the setup and dozens of examples to try.
+
+## What you get
+
+- **Your schema, without an adapter.** Zod, Valibot, ArkType, or anything else that implements [Standard Schema](https://standardschema.dev).
+- **Rows that keep their errors.** Move or remove a row, and its errors and touched state stay with the right one.
+- **No answers from the past.** When a slow check comes back about a value that is no longer there, the form ignores it.
+- **Types from the schema.** A wrong path or a wrong value is a type error.
+- **Your markup.** NotForm renders a `<form>`, and a `<span>` for an error. Use plain HTML, [Nuxt UI](https://notform.favorodera.dev/docs/ui-libraries/nuxt-ui), [shadcn-vue](https://notform.favorodera.dev/docs/ui-libraries/shadcn-vue), [Reka UI](https://notform.favorodera.dev/docs/ui-libraries/reka-ui), [ui-sdk](https://notform.favorodera.dev/docs/ui-libraries/ui-sdk) or [your own components](https://notform.favorodera.dev/docs/ui-libraries/any-component).
+
+## Where to go
+
+- [Quick start for Vue](https://notform.favorodera.dev/docs/get-started/vue)
+- [Quick start for Nuxt](https://notform.favorodera.dev/docs/get-started/nuxt)
+- [Questions and ideas](https://github.com/favorodera/notform/discussions)
 
 ## License
 

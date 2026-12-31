@@ -20,10 +20,18 @@
   },
   "keywords": [
     "notform",
-    "vue",
     "nuxt",
+    "nuxt-module",
+    "vue",
     "form",
-    "standard-schema"
+    "forms",
+    "form-validation",
+    "validation",
+    "typescript",
+    "standard-schema",
+    "zod",
+    "valibot",
+    "arktype"
   ],
   "exports": {
     ".": {
