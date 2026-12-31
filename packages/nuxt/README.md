@@ -10,7 +10,7 @@
 
 NotForm is a form library for Vue and Nuxt. You bring a schema and your own inputs. It takes care of the values, the errors, the rows and the slow checks in between.
 
-This module brings it to Nuxt 4. Install `@notform/nuxt`, add it to `modules` in `nuxt.config.ts`, and leave out the NotForm import you see above. The [quick start](https://notform.favorodera.dev/docs/get-started/nuxt) takes you from there to a working form.
+This module brings it to Nuxt 4. Install `@notform/nuxt` and add it to `modules` in `nuxt.config.ts`. NotForm's components and `useForm` are then imported for you. The [quick start](https://notform.favorodera.dev/docs/get-started/nuxt) takes you from there to a working form.
 
 ## What the module adds
 
