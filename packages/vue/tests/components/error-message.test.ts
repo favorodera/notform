@@ -2,176 +2,86 @@ import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import { ErrorMessage, FieldError } from '../../src'
 import { mountForm } from '../helpers/mount-form'
-import { object, string } from '../helpers/schemas'
 
-const schema = object({
-  email: string(5),
-  name: string(2),
-})
-
-const defaultTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
+/**
+ * Renders an input for one field, with its error message.
+ * @param errorMessage The markup of the error message.
+ * @param path The path of the field.
+ * @returns The template.
+ */
+function fieldTemplate(errorMessage = '<ErrorMessage :errors="field" />', path = 'name'): string {
+  return `
+    <Field :field="form.field('${path}')" v-slot="{ field }">
       <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field" />
+      ${errorMessage}
     </Field>
-  </Form>
-`
-
-const errorsArrayTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
-      <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field.errors" />
-    </Field>
-  </Form>
-`
-
-const multiTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
-      <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field" />
-    </Field>
-
-    <Field :field="form.field('email')" v-slot="{ field }">
-      <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field" />
-    </Field>
-  </Form>
-`
-
-const pTagTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
-      <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field" as="p" />
-    </Field>
-  </Form>
-`
-
-const customRenderTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
-      <input :id="field.path" v-model="field.model" v-bind="field.events" />
-      <ErrorMessage :errors="field" v-slot="{ message }" as="div">
-        <p id="custom">{{ message }}</p>
-      </ErrorMessage>
-    </Field>
-  </Form>
-`
-
-const attrsTemplate = `
-  <Form :form>
-    <Field :field="form.field('name')" v-slot="{ field }">
-      <ErrorMessage id="name-error" class="error" role="alert" :errors="field" />
-    </Field>
-  </Form>
-`
+  `
+}
 
 const levelsTemplate = `
   <ErrorMessage id="first" :errors="form" />
   <ErrorMessage id="form-level" :errors="form" level="form" />
 `
 
-const emptyListTemplate = '<ErrorMessage :errors="[]" />'
-
-function useMountedForm(...args: Partial<Parameters<typeof mountForm>>) {
-  const [ userConfig = {}, template = defaultTemplate ] = args
-
-  const config = {
-    schema,
-    ...userConfig,
-  }
-
-  const form = mountForm(config, template)
-  return form
-}
-
-describe('rendering', () => {
+describe('message', () => {
   it('renders nothing when the field has no error', () => {
-    const { wrapper } = useMountedForm()
+    const { wrapper } = mountForm(fieldTemplate())
+
+    expect(wrapper.find('span').exists()).toBe(false)
+  })
+
+  it('renders nothing for an empty list of issues', () => {
+    const { wrapper } = mountForm('<ErrorMessage :errors="[]" />')
 
     expect(wrapper.find('span').exists()).toBe(false)
   })
 
   it('renders the error message after blur on an invalid field', async () => {
-    const { wrapper } = useMountedForm()
+    const { wrapper } = mountForm(fieldTemplate())
 
-    await wrapper.find('#name').setValue('H')
-    await wrapper.find('#name').trigger('blur')
+    await wrapper.get('#name').setValue('H')
+    await wrapper.get('#name').trigger('blur')
 
-    expect(wrapper.find('span').exists()).toBe(true)
-    expect(wrapper.find('span').text()).toBe('Must be at least 2 characters')
+    expect(wrapper.get('span').text()).toBe('Must be at least 2 characters')
   })
 
   it('accepts and resolves bare errors array', async () => {
-    const { wrapper } = useMountedForm(undefined, errorsArrayTemplate)
+    const { wrapper } = mountForm(fieldTemplate('<ErrorMessage :errors="field.errors" />'))
 
-    await wrapper.find('#name').setValue('H')
-    await wrapper.find('#name').trigger('blur')
+    await wrapper.get('#name').setValue('H')
+    await wrapper.get('#name').trigger('blur')
 
-    expect(wrapper.find('span').exists()).toBe(true)
-    expect(wrapper.find('span').text()).toBe('Must be at least 2 characters')
+    expect(wrapper.get('span').text()).toBe('Must be at least 2 characters')
   })
 
   it('clears the message after the field becomes valid', async () => {
-    const { wrapper } = useMountedForm()
+    const { wrapper } = mountForm(fieldTemplate())
 
-    await wrapper.find('#name').trigger('blur')
+    await wrapper.get('#name').trigger('blur')
 
     expect(wrapper.find('span').exists()).toBe(true)
 
-    await wrapper.find('#name').setValue('Jane')
+    await wrapper.get('#name').setValue('Jane')
 
     expect(wrapper.find('span').exists()).toBe(false)
   })
 
   it('shows errors independently across multiple fields', async () => {
-    const { wrapper } = useMountedForm(undefined, multiTemplate)
+    const { wrapper } = mountForm(fieldTemplate() + fieldTemplate(undefined, 'email'))
 
-    await wrapper.find('#name').setValue('H')
-    await wrapper.find('#name').trigger('blur')
+    await wrapper.get('#name').setValue('H')
+    await wrapper.get('#name').trigger('blur')
+    await wrapper.get('#email').setValue('H')
+    await wrapper.get('#email').trigger('blur')
 
-    await wrapper.find('#email').setValue('H')
-    await wrapper.find('#email').trigger('blur')
-
-    expect(wrapper.findAll('span')).toHaveLength(2)
-    expect(wrapper.findAll('span')[0].text()).toBe('Must be at least 2 characters')
-    expect(wrapper.findAll('span')[1].text()).toBe('Must be at least 5 characters')
+    expect(wrapper.findAll('span').map((error) => error.text())).toStrictEqual([
+      'Must be at least 2 characters',
+      'Must be at least 5 characters',
+    ])
   })
 
-  it('renders as span by default', async () => {
-    const { wrapper } = useMountedForm()
-
-    await wrapper.find('#name').trigger('blur')
-
-    expect(wrapper.find('span').exists()).toBe(true)
-    expect(wrapper.find('p').exists()).toBe(false)
-  })
-
-  it('renders as the specified element', async () => {
-    const { wrapper } = useMountedForm(undefined, pTagTemplate)
-
-    await wrapper.find('#name').trigger('blur')
-
-    expect(wrapper.find('p').exists()).toBe(true)
-    expect(wrapper.find('span').exists()).toBe(false)
-  })
-
-  it('exposes message via the default slot for custom rendering', async () => {
-    const { wrapper } = useMountedForm(undefined, customRenderTemplate)
-
-    await wrapper.find('#name').setValue('H')
-    await wrapper.find('#name').trigger('blur')
-
-    expect(wrapper.find('#custom').text()).toBe('Must be at least 2 characters')
-  })
-})
-
-describe('states', () => {
   it('shows only the first message when a field has several issues', async () => {
-    const { form, wrapper } = mountForm({ schema }, attrsTemplate)
+    const { form, wrapper } = mountForm(fieldTemplate())
 
     form.replaceErrors([
       { message: 'First', path: [ 'name' ] },
@@ -179,23 +89,11 @@ describe('states', () => {
     ])
     await nextTick()
 
-    expect(wrapper.get('#name-error').text()).toBe('First')
-  })
-
-  it('forwards attributes to the rendered element', async () => {
-    const { form, wrapper } = mountForm({ schema }, attrsTemplate)
-
-    form.setError({ message: 'Bad', path: [ 'name' ] })
-    await nextTick()
-
-    const error = wrapper.get('#name-error')
-
-    expect(error.classes()).toContain('error')
-    expect(error.attributes('role')).toBe('alert')
+    expect(wrapper.get('span').text()).toBe('First')
   })
 
   it('shows the first error of the form, or the first one without a path', async () => {
-    const { form, wrapper } = mountForm({ schema }, levelsTemplate)
+    const { form, wrapper } = mountForm(levelsTemplate)
 
     form.replaceErrors([ { message: 'Name', path: [ 'name' ] } ])
     await nextTick()
@@ -214,14 +112,50 @@ describe('states', () => {
     expect(wrapper.get('#first').text()).toBe('No path')
     expect(wrapper.get('#form-level').text()).toBe('No path')
   })
+})
 
-  it('is still exported under its old name', () => {
-    expect(FieldError).toBe(ErrorMessage)
+describe('rendering', () => {
+  it('renders as span by default', async () => {
+    const { wrapper } = mountForm(fieldTemplate())
+
+    await wrapper.get('#name').trigger('blur')
+
+    expect(wrapper.find('span').exists()).toBe(true)
+    expect(wrapper.find('p').exists()).toBe(false)
   })
 
-  it('renders nothing for an empty list of issues', () => {
-    const { wrapper } = mountForm({ schema }, emptyListTemplate)
+  it('renders as the specified element', async () => {
+    const { wrapper } = mountForm(fieldTemplate('<ErrorMessage :errors="field" as="p" />'))
 
+    await wrapper.get('#name').trigger('blur')
+
+    expect(wrapper.find('p').exists()).toBe(true)
     expect(wrapper.find('span').exists()).toBe(false)
   })
+
+  it('forwards attributes to the rendered element', async () => {
+    const { wrapper } = mountForm(fieldTemplate('<ErrorMessage class="error" role="alert" :errors="field" />'))
+
+    await wrapper.get('#name').trigger('blur')
+
+    expect(wrapper.get('span').classes()).toContain('error')
+    expect(wrapper.get('span').attributes('role')).toBe('alert')
+  })
+
+  it('exposes message via the default slot for custom rendering', async () => {
+    const { wrapper } = mountForm(fieldTemplate(`
+      <ErrorMessage :errors="field" v-slot="{ message }" as="div">
+        <p id="custom">{{ message }}</p>
+      </ErrorMessage>
+    `))
+
+    await wrapper.get('#name').setValue('H')
+    await wrapper.get('#name').trigger('blur')
+
+    expect(wrapper.get('#custom').text()).toBe('Must be at least 2 characters')
+  })
+})
+
+it('is still exported under its old name', () => {
+  expect(FieldError).toBe(ErrorMessage)
 })

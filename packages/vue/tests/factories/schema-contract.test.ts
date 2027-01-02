@@ -3,7 +3,7 @@ import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { shallowRef } from 'vue'
 import { createForm } from '../../src/factories/create-form'
-import { object, props, string } from '../helpers/schemas'
+import { contactSchema, object, props, string } from '../helpers/schemas'
 
 /**
  * These tests pin down the engine's side of the Standard Schema contract.
@@ -201,7 +201,7 @@ describe('results', () => {
     const form = createForm({
       initialValues: { email: 'jane@example.com', name: 'Jane' },
       onSubmit,
-      schema: object({ email: string(5), name: string(2) }),
+      schema: contactSchema,
     })
 
     await expect(form.submit()).rejects.toThrow('server down')

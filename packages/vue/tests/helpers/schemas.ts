@@ -39,7 +39,7 @@ export function array<TItem extends StandardSchemaV1>(itemSchema: TItem, min?: n
           const result = itemSchema['~standard'].validate(element)
 
           if ('issues' in result && result.issues) {
-          // Prefixes issues with the item index
+            // Prefixes issues with the item index.
             const resultIssues = result.issues.map((issue) => ({
               ...issue,
               path: [
@@ -155,3 +155,9 @@ export function string(min?: number): StandardSchemaV1<string> {
     },
   }
 }
+
+/** The schema most tests use. */
+export const contactSchema = object({
+  email: string(5),
+  name: string(2),
+})

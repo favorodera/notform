@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
-import { describe, expect, it } from 'vitest'
+import { expect, it } from 'vitest'
 import { redirects } from '~/site/redirects'
 
 const content = fileURLToPath(new URL('../../content/docs', import.meta.url))
@@ -34,55 +34,53 @@ function membersOf(typeName: string) {
   return parts.flatMap((part) => (ts.isTypeLiteralNode(part) ? part.members.map((member) => member.name?.getText() ?? '') : []))
 }
 
-describe('docs', () => {
-  it('takes code from files that are type-checked, or says that it does not', () => {
-    const unchecked = read(content, '**/*.md').flatMap(({ file, text }) => text
-      .matchAll(/^```(?:ts|vue|vue-html)\b(?!.*\bnocheck\b).*$/gm)
-      .map(([ line ]) => `${file}: ${line}`)
-      .toArray())
+it('takes code from files that are type-checked, or says that it does not', () => {
+  const unchecked = read(content, '**/*.md').flatMap(({ file, text }) => text
+    .matchAll(/^```(?:ts|vue|vue-html)\b(?!.*\bnocheck\b).*$/gm)
+    .map(([ line ]) => `${file}: ${line}`)
+    .toArray())
 
-    expect(unchecked).toStrictEqual([])
-  })
+  expect(unchecked).toStrictEqual([])
+})
 
-  it('sends each address that moved to a page and a heading that exist', () => {
-    const missing = Object.entries(redirects).filter(([ from, to ]) => {
-      const [ path = '', heading ] = to.replace('/docs', '').split('#', 2)
-      const [ page ] = read(content, `${path.slice(1) || 'index'}.md`)
-      const headings = page?.text.matchAll(/^## (.+?)(?: \[#(\w+)\])?$/gm).map(([ , text, id ]) => id ?? text?.toLowerCase()
-        .replaceAll(' ', '-'))
-        .toArray()
-
-      return from === to || !headings || (heading && !headings.includes(heading))
-    })
-
-    expect(missing).toStrictEqual([])
-  })
-
-  it('has every public name in the reference', () => {
-    expect(publicNames.length).toBeGreaterThan(20)
-    expect(publicNames.filter((name) => !entry(name) && !reference.includes(`\`${name}\`,`) && !reference.includes(`\`${name}\` |`))).toStrictEqual([])
-  })
-
-  it('has no entry for a name that is gone', () => {
-    const entries = reference.matchAll(/^## .*\[#(\w+)\]$/gm)
-      .map(([ , name ]) => name as string)
+it('sends each address that moved to a page and a heading that exist', () => {
+  const missing = Object.entries(redirects).filter(([ from, to ]) => {
+    const [ path = '', heading ] = to.replace('/docs', '').split('#', 2)
+    const [ page ] = read(content, `${path.slice(1) || 'index'}.md`)
+    const headings = page?.text.matchAll(/^## (.+?)(?: \[#(\w+)\])?$/gm).map(([ , text, id ]) => id ?? text?.toLowerCase()
+      .replaceAll(' ', '-'))
       .toArray()
 
-    expect(entries.filter((name) => name !== 'aliases' && !publicNames.includes(name))).toStrictEqual([])
+    return from === to || !headings || (heading && !headings.includes(heading))
   })
 
-  it.for([
-    [ 'FormConfig', 'FormConfig' ],
-    [ 'FormInstance', 'UseFormInstance', 'FormInstance' ],
-    [ 'FieldInstance', 'FieldInstance' ],
-    [ 'FieldConfig', 'FieldConfig' ],
-    [ 'ArrayFieldInstance', 'ArrayFieldInstance' ],
-    [ 'ArrayItemInstance', 'ArrayItemInstance' ],
-  ])('lists every member of %s', ([ typeName, ...entries ]) => {
-    const text = entries.map((name) => entry(name)).join('\n')
-    const members = membersOf(typeName)
+  expect(missing).toStrictEqual([])
+})
 
-    expect(members.length).toBeGreaterThan(0)
-    expect(members.filter((name) => !text.includes(`| \`${name}\` |`))).toStrictEqual([])
-  })
+it('has every public name in the reference', () => {
+  expect(publicNames.length).toBeGreaterThan(20)
+  expect(publicNames.filter((name) => !entry(name) && !reference.includes(`\`${name}\`,`) && !reference.includes(`\`${name}\` |`))).toStrictEqual([])
+})
+
+it('has no entry for a name that is gone', () => {
+  const entries = reference.matchAll(/^## .*\[#(\w+)\]$/gm)
+    .map(([ , name ]) => name as string)
+    .toArray()
+
+  expect(entries.filter((name) => name !== 'aliases' && !publicNames.includes(name))).toStrictEqual([])
+})
+
+it.for([
+  [ 'FormConfig', 'FormConfig' ],
+  [ 'FormInstance', 'UseFormInstance', 'FormInstance' ],
+  [ 'FieldInstance', 'FieldInstance' ],
+  [ 'FieldConfig', 'FieldConfig' ],
+  [ 'ArrayFieldInstance', 'ArrayFieldInstance' ],
+  [ 'ArrayItemInstance', 'ArrayItemInstance' ],
+])('lists every member of %s', ([ typeName, ...entries ]) => {
+  const text = entries.map((name) => entry(name)).join('\n')
+  const members = membersOf(typeName)
+
+  expect(members.length).toBeGreaterThan(0)
+  expect(members.filter((name) => !text.includes(`| \`${name}\` |`))).toStrictEqual([])
 })
