@@ -1,5 +1,5 @@
 import { flushPromises } from '@vue/test-utils'
-import { expect, it, vi } from 'vitest'
+import { afterEach, expect, it, vi } from 'vitest'
 import { createForm } from '../../src/factories/create-form'
 import { array, contactSchema, object, string } from '../helpers/schemas'
 
@@ -33,6 +33,10 @@ function createGatedSchema() {
 
   return { gatedSchema, release, validate }
 }
+
+afterEach(() => {
+  vi.useRealTimers()
+})
 
 it('copies a value that is set, so the original object never changes with the form', () => {
   const address = object({ city: string() })
@@ -147,17 +151,68 @@ it('checks a field again when another field changed during its check, and shows 
   expect(username.errors).toStrictEqual([ { message: 'Taken', path: [ 'username' ] } ])
 })
 
-it('drops the result when the checked field changed during its check', async () => {
+it('stops validating at once, and drops the result, when the checked field changed', async () => {
   const { gatedSchema, release, validate } = createGatedSchema()
   const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+  const username = form.field('username')
 
-  form.field('username').events.onBlur()
-  form.setValue('username', 'take')
+  username.events.onBlur()
+
+  expect(username.isValidating).toBe(true)
+  expect(form.isValidating).toBe(true)
+
+  username.model = 'take'
+
+  expect(username.isValidating).toBe(false)
+  expect(form.isValidating).toBe(false)
+
   await release()
 
   expect(validate).toHaveBeenCalledTimes(1)
   expect(form.isValidating).toBe(false)
   expect(form.errors).toHaveLength(0)
+})
+
+it('validates again when the checked field goes back to the checked value', async () => {
+  const { gatedSchema, release, validate } = createGatedSchema()
+  const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+  const username = form.field('username')
+
+  username.events.onBlur()
+  username.model = 'take'
+  username.model = 'taken'
+
+  expect(username.isValidating).toBe(true)
+  expect(form.isValidating).toBe(true)
+
+  await release()
+  await release()
+
+  expect(validate).toHaveBeenCalledTimes(2)
+  expect(form.isValidating).toBe(false)
+  expect(username.errors).toStrictEqual([ { message: 'Taken', path: [ 'username' ] } ])
+})
+
+it('is not validating while a check waits for its debounce', async () => {
+  vi.useFakeTimers()
+
+  const { gatedSchema, release, validate } = createGatedSchema()
+  const form = createForm({ initialValues: { email: '', rows: [], username: 'taken' }, schema: gatedSchema })
+  const username = form.field('username', { debounce: 100, validateOn: { input: true } })
+
+  username.events.onInput()
+
+  expect(username.isValidating).toBe(false)
+  expect(form.isValidating).toBe(false)
+
+  await vi.advanceTimersByTimeAsync(100)
+
+  expect(validate).toHaveBeenCalledTimes(1)
+  expect(username.isValidating).toBe(true)
+
+  await release()
+
+  expect(username.isValidating).toBe(false)
 })
 
 it('does not check again when values changed during a check that a reset cancelled', async () => {

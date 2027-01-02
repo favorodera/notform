@@ -45,6 +45,12 @@ export type ValidationRun = {
   /** Unique, ever-increasing number. */
   id: number
 
+  /**
+   * Tells whether the value being checked has changed since, so the result will not count.
+   * It can turn back to `false`. Left out by whole-form runs: they always run again.
+   */
+  isOutdated?: () => boolean
+
   /** `true` once the run became obsolete; its result must be discarded. */
   isStale: boolean
 

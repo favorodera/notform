@@ -120,7 +120,15 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    */
   let latestSubmitAttemptId = 0
 
-  const isValidating = computed(() => validationRuns.activeRuns.size > 0)
+  const isValidating = computed(() => {
+    for (const activeRun of validationRuns.activeRuns.values()) {
+      if (!activeRun.isOutdated?.()) {
+        return true
+      }
+    }
+
+    return false
+  })
 
   /**
    * Validates a snapshot of the current values against the schema.
@@ -141,14 +149,16 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
    * @param origin What started this validation.
    * @param path Dot-notation field path. Leave out for a whole-form run.
    * @param fieldId Id of the field that starts the run, if a field does.
+   * @param isOutdated Tells whether the checked value has changed since. Leave out for a whole-form run.
    * @returns The schema result and the run, still active.
    */
   async function runValidation(
     origin: ValidationOrigin,
     path?: MaybeRefOrGetter<string>,
     fieldId?: symbol,
+    isOutdated?: () => boolean,
   ): Promise<ValidationOutcome<SchemaOutput<TSchema>>> {
-    const run = validationRuns.startRun(origin, path, fieldId)
+    const run = validationRuns.startRun(origin, path, fieldId, isOutdated)
 
     try {
       return { result: await validateAgainstSchema(), run }
@@ -192,7 +202,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const fieldSegments = splitPath(path)
 
     for (const activeRun of validationRuns.activeRuns.values()) {
-      if (isFieldAffectedByScope(activeRun.scope, fieldSegments)) {
+      if (!activeRun.isOutdated?.() && isFieldAffectedByScope(activeRun.scope, fieldSegments)) {
         return true
       }
     }
@@ -214,11 +224,14 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
     const fieldSegments = splitPath(toValue(path))
     const checkedValue = getValue(toValue(path))
 
-    const { result, run } = await runValidation('field', path, id)
-    validationRuns.finishRun(run)
-    const currentValue = getValue(toValue(path))
+    function isOutdated(): boolean {
+      return !Object.is(getValue(toValue(path)), checkedValue)
+    }
 
-    if (!run.isStale && run.needsRerun && Object.is(currentValue, checkedValue)) {
+    const { result, run } = await runValidation('field', path, id, isOutdated)
+    validationRuns.finishRun(run)
+
+    if (!run.isStale && run.needsRerun && !isOutdated()) {
       // eslint-disable-next-line unicorn/no-useless-recursion -- a loop would have to await inside it
       return validateField(path, id)
     }
@@ -231,7 +244,7 @@ export function createForm<TSchema extends FormSchema>(config: FormConfig<TSchem
 
     return fieldIssues.length > 0
       ? { issues: fieldIssues }
-      : { value: currentValue }
+      : { value: getValue(toValue(path)) }
   }
 
   /**
