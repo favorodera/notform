@@ -95,7 +95,10 @@ export type FormInstance<TSchema extends FormSchema> = {
   /** `true` when there are no errors. Reflects the last validation; reading it does not validate. */
   isValid: boolean
 
-  /** `true` while any validation is running. */
+  /**
+   * `true` while any validation is running. One that waits for its `debounce` does not count, and a
+   * field's validation stops counting as soon as its value changes.
+   */
   isValidating: boolean
 
   /**

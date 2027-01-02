@@ -34,12 +34,19 @@ export function createValidationRunRegistry() {
    * @param origin What started the run.
    * @param path Dot-notation field path. Leave out for a whole-form run.
    * @param fieldId Id of the field that starts the run, if a field does.
+   * @param isOutdated Tells whether the checked value has changed since. Leave out for a whole-form run.
    * @returns The new run. Check `run.isStale` and `run.needsRerun` after awaiting.
    */
-  function startRun(origin: ValidationOrigin, path?: MaybeRefOrGetter<string>, fieldId?: symbol): ValidationRun {
+  function startRun(
+    origin: ValidationOrigin,
+    path?: MaybeRefOrGetter<string>,
+    fieldId?: symbol,
+    isOutdated?: () => boolean,
+  ): ValidationRun {
     const newRun: ValidationRun = {
       fieldId,
       id: ++latestRunId,
+      isOutdated,
       isStale: false,
       needsRerun: false,
       origin,

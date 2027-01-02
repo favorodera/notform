@@ -1,13 +1,6 @@
 import { defineConfig } from '@favorodera/eslint-config'
 
 export default defineConfig({
-  codeInMarkdown: {
-    overrides: {
-      'css/no-invalid-properties': 'off',
-      'vue/no-unused-properties': 'off',
-      'vue/no-unused-refs': 'off',
-    },
-  },
   css: {
     overrides: {
       // The rule cannot resolve the custom properties, which are defined in another file.
@@ -46,20 +39,14 @@ export default defineConfig({
       'typescript/no-explicit-any': 'off',
     },
   },
+  vitest: true,
+  vue: true,
 })
   .append(
     {
       files: [ '**/package.json' ],
       rules: {
         'jsonc/array-bracket-newline': 'off',
-      },
-    },
-    {
-      // The Vuesho build validates links and supports the `[#id]` heading syntax, which these rules do not.
-      files: [ 'content/**/*.md' ],
-      rules: {
-        'markdown/no-missing-label-refs': 'off',
-        'markdown/no-missing-link-fragments': 'off',
       },
     },
     {
@@ -76,7 +63,6 @@ export default defineConfig({
       // Schemas are deeply nested, and writing to `field.model` is part of the API.
       files: [ 'examples/**/*' ],
       rules: {
-        'unicorn/max-nested-calls': 'off',
         // An empty select is `null` in ui-sdk.
         'unicorn/no-null': 'off',
         // False positives: labels of Reka UI and shadcn-vue controls are not detected.
@@ -90,7 +76,6 @@ export default defineConfig({
       rules: {
         'css/no-invalid-at-rules': 'off',
         'tailwind/no-unknown-classes': 'off',
-        'unicorn/max-nested-calls': 'off',
         // False positive: the label is associated with the select trigger.
         'vue-a11y/form-control-has-label': 'off',
       },

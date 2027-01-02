@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { clampIndex, createDiscardMapper, createInsertMapper, createMoveMapper, createRemoveMapper, createSwapMapper, type IndexMapper, isIndexInRange, moveListItem, swapListItems } from '../../src/utils/array'
+import {
+  clampIndex,
+  createDiscardMapper,
+  createInsertMapper,
+  createMoveMapper,
+  createRemoveMapper,
+  createSwapMapper,
+  type IndexMapper,
+  isIndexInRange,
+  moveListItem,
+  swapListItems,
+} from '../../src/utils/array'
 
 const source = [ 'a', 'b', 'c', 'd' ]
 const indexes = [ 0, 1, 2, 3 ]

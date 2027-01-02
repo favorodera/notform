@@ -52,7 +52,10 @@ export type FieldInstance<TValue> = {
   /** `true` when {@link FieldInstance.errors} is empty. */
   isValid: boolean
 
-  /** `true` while this field, a field nested in it, or the whole form is being validated. */
+  /**
+   * `true` while this field, a field nested in it, or the whole form is being validated. A validation
+   * that waits for its `debounce` does not count, nor does one whose value has changed since it started.
+   */
   isValidating: boolean
 
   /** The field's value. Assign to it (or `v-model` it) to write a deep copy into `form.values`. */

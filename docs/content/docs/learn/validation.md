@@ -42,7 +42,9 @@ A check of one field runs the **whole schema**, then keeps only the issues at th
 
 ## Slow checks
 
-A rule may be async. While one runs, `field.isValidating` and `form.isValidating` are true.
+A rule may be async. While one runs, `field.isValidating` and `form.isValidating` are true. A check that waits for its `debounce` does not count yet, and the check of a field stops counting as soon as its value changes.
+
+Disable a button on `form.isSubmitting`, not on `isValidating`: a submit always checks the current values first.
 
 Answers can arrive in the wrong order. Someone types `ada`, then `ada2`, and the answer for `ada` comes last. NotForm throws it away: a check counts only while the value it looked at is still there. You do not have to cancel anything.
 

@@ -29,7 +29,9 @@ A check of any field [runs the whole schema](/docs/learn/validation#what-one-che
 
 ## 5. Say that you are checking
 
-`field.isValidating` is true while the request runs.
+`field.isValidating` is true while the request runs. It is false while the field waits for its `debounce`, and turns false as soon as the name changes.
+
+The button is disabled on `form.isSubmitting` only. A submit always checks the current values first, so it does not have to wait for this check.
 
 ## Before you ship
 

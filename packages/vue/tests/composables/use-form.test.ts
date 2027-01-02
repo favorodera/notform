@@ -1,13 +1,8 @@
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
 import { type FormConfig, type FormSchema, useForm, type UseFormInstance } from '../../src'
-import { object, string } from '../helpers/schemas'
-
-const schema = object({
-  email: string(5),
-  name: string(2),
-})
+import { contactSchema, object, string } from '../helpers/schemas'
 
 /**
  * Mounts a component that calls `useForm` in `setup()`, the way an app does,
@@ -34,72 +29,46 @@ function mountUseForm<TSchema extends FormSchema>(config: FormConfig<TSchema>) {
   return { form: holder.form, wrapper }
 }
 
-describe('useForm', () => {
-  it('works outside a component, where there is no scope to clean up', () => {
-    expect(() => useForm({ schema })).not.toThrow()
-  })
+afterEach(() => {
+  vi.useRealTimers()
+})
 
-  it('creates independent forms', () => {
-    const first = useForm({ initialValues: { name: 'Ada' }, schema })
-    const second = useForm({ initialValues: { name: 'Bea' }, schema })
+it('works outside a component, where there is no scope to clean up', () => {
+  expect(() => useForm({ schema: contactSchema })).not.toThrow()
+})
 
-    first.setValue('name', 'Changed')
+it('creates independent forms', () => {
+  const first = useForm({ initialValues: { name: 'Ada' }, schema: contactSchema })
+  const second = useForm({ initialValues: { name: 'Bea' }, schema: contactSchema })
 
-    expect(second.values.name).toBe('Bea')
-    expect(first.field('name').id).not.toBe(second.field('name').id)
-  })
+  first.setValue('name', 'Changed')
 
-  it('submits through the handler with the validated data', async () => {
-    const onSubmit = vi.fn()
-    const { form } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, onSubmit, schema })
+  expect(second.values.name).toBe('Bea')
+  expect(first.field('name').id).not.toBe(second.field('name').id)
+})
 
-    await form.submit()
+it('submits through the handler with the validated data', async () => {
+  const onSubmit = vi.fn()
+  const { form } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, onSubmit, schema: contactSchema })
 
-    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ email: 'jane@example.com', name: 'Jane' })
-  })
+  await form.submit()
 
-  it('cancels a submit that is still validating when the component unmounts', async () => {
-    const gate = Promise.withResolvers<void>()
-    const slowSchema = object({ name: string(2) })
-
-    const validate = vi.spyOn(slowSchema['~standard'], 'validate').mockImplementation(async (value) => {
-      await gate.promise
-
-      return { value: value as { name: string } }
-    })
-
-    const onSubmit = vi.fn()
-    const { form, wrapper } = mountUseForm({ initialValues: { name: 'Jane' }, onSubmit, schema: slowSchema })
-    const submission = form.submit()
-
-    wrapper.unmount()
-    gate.resolve()
-    await submission
-    await flushPromises()
-
-    expect(validate).toHaveBeenCalledTimes(1)
-    expect(onSubmit).not.toHaveBeenCalled()
-    expect(form.isSubmitting).toBe(false)
-  })
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ email: 'jane@example.com', name: 'Jane' })
 })
 
 describe('unmounting the component that called useForm', () => {
   it('cancels a pending debounced validation', async () => {
     vi.useFakeTimers()
 
-    try {
-      const debounced = object({ name: string(2) })
-      const validate = vi.spyOn(debounced['~standard'], 'validate')
-      const { form, wrapper } = mountUseForm({ initialValues: { name: 'J' }, schema: debounced })
+    const debounced = object({ name: string(2) })
+    const validate = vi.spyOn(debounced['~standard'], 'validate')
+    const { form, wrapper } = mountUseForm({ initialValues: { name: 'J' }, schema: debounced })
 
-      form.field('name', { debounce: 100 }).events.onChange()
-      wrapper.unmount()
-      await vi.advanceTimersByTimeAsync(200)
+    form.field('name', { debounce: 100 }).events.onChange()
+    wrapper.unmount()
+    await vi.advanceTimersByTimeAsync(200)
 
-      expect(validate).not.toHaveBeenCalled()
-    } finally {
-      vi.useRealTimers()
-    }
+    expect(validate).not.toHaveBeenCalled()
   })
 
   it('discards a validation that is still running', async () => {
@@ -127,8 +96,32 @@ describe('unmounting the component that called useForm', () => {
     expect(form.errors).toHaveLength(0)
   })
 
+  it('cancels a submit that is still validating', async () => {
+    const gate = Promise.withResolvers<void>()
+    const slowSchema = object({ name: string(2) })
+
+    const validate = vi.spyOn(slowSchema['~standard'], 'validate').mockImplementation(async (value) => {
+      await gate.promise
+
+      return { value: value as { name: string } }
+    })
+
+    const onSubmit = vi.fn()
+    const { form, wrapper } = mountUseForm({ initialValues: { name: 'Jane' }, onSubmit, schema: slowSchema })
+    const submission = form.submit()
+
+    wrapper.unmount()
+    gate.resolve()
+    await submission
+    await flushPromises()
+
+    expect(validate).toHaveBeenCalledTimes(1)
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(form.isSubmitting).toBe(false)
+  })
+
   it('turns fields handed out earlier into inert handles', async () => {
-    const { form, wrapper } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, schema })
+    const { form, wrapper } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, schema: contactSchema })
     const field = form.field('name')
 
     wrapper.unmount()
@@ -143,7 +136,7 @@ describe('unmounting the component that called useForm', () => {
   })
 
   it('creates inert fields for paths first asked for after unmount', () => {
-    const { form, wrapper } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, schema })
+    const { form, wrapper } = mountUseForm({ initialValues: { email: 'jane@example.com', name: 'Jane' }, schema: contactSchema })
 
     wrapper.unmount()
 

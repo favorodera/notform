@@ -39,7 +39,7 @@ function inputValues(wrapper: Mounted): string[] {
 }
 
 function mountPeople() {
-  return mountForm({ initialValues, schema }, template)
+  return mountForm(template, { initialValues, schema })
 }
 
 function rowErrors(wrapper: Mounted): string[][] {
