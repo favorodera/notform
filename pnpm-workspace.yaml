@@ -1,6 +1,6 @@
 catalogMode: prefer
 minimumReleaseAgeExclude:
-  - '@favorodera/eslint-config@7.0.0'
+  - '@favorodera/eslint-config@7.1.0'
 shellEmulator: true
 
 trustPolicy: no-downgrade
@@ -34,7 +34,7 @@ patchedDependencies:
 catalog:
   '@ai-sdk/google': ^4.0.149
   '@ai-sdk/vue': ^4.0.210
-  '@favorodera/eslint-config': ^7.0.0
+  '@favorodera/eslint-config': ^7.1.0
   '@fontsource-variable/geist': ^5.3.1
   '@fontsource-variable/geist-mono': ^5.3.1
   '@internationalized/date': ^3.12.4
