@@ -1,5 +1,37 @@
 # Changelog
 
+## v4.2.1 [2027-01-02]
+
+[compare changes](https://github.com/favorodera/notform/compare/v4.2.0...v4.2.1)
+
+### Bug Fixes
+
+- **vue:** Stop validating as soon as the checked value changes ([83de54d](https://github.com/favorodera/notform/commit/83de54d))
+
+  isValidating stayed true until the old request returned, so a button disabled on it
+  stayed blocked for a value nobody was checking. A field check now stops counting when
+  its own value changes. Checks that will run again still count.
+
+
+### Documentation
+
+- Rewrite the readmes around a gif and add npm keywords ([d8f3384](https://github.com/favorodera/notform/commit/d8f3384))
+- Shorten the readmes and remove repetition ([e955d19](https://github.com/favorodera/notform/commit/e955d19))
+
+### Chores
+
+- **deps:** Update patch dependencies ([e6a0d99](https://github.com/favorodera/notform/commit/e6a0d99))
+- **deps:** Update @favorodera/eslint-config to v7 ([3193da3](https://github.com/favorodera/notform/commit/3193da3))
+
+  Turn on the vitest and vue rules, which are opt-in since v6, and drop the overrides
+  v7 no longer needs. Rename the private root package to notform-monorepo: pnpm refuses
+  to install while the root and packages/vue share a name and a version.
+
+### ❤️ Contributors
+
+- Favour Emeka <favorodera@gmail.com>
+
+
 ## v4.2.0 [2026-12-27]
 
 [compare changes](https://github.com/favorodera/notform/compare/v4.1.3...v4.2.0)
