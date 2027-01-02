@@ -7,6 +7,7 @@ export default defineConfig({
     pnpmWorkspace: false,
   },
   tailwind: false,
+  vitest: true,
   vue: false,
   yaml: {
     pnpmWorkspace: false,

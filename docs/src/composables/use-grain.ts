@@ -1,4 +1,4 @@
-import { onBeforeUnmount, onMounted, type ShallowRef } from 'vue'
+import { onBeforeUnmount, onMounted, type TemplateRef } from 'vue'
 import { drawGrain, type Grain, type GrainState, sowGrain } from '@/utils/grain'
 
 /**
@@ -21,7 +21,7 @@ type GrainOptions = {
  * @param canvas The canvas.
  * @param options Returns the options of the drawing.
  */
-export function useGrain(canvas: Readonly<ShallowRef<HTMLCanvasElement | null>>, options: () => GrainOptions) {
+export function useGrain(canvas: TemplateRef<HTMLCanvasElement>, options: () => GrainOptions) {
   let stop: (() => void) | undefined
 
   onMounted(() => {

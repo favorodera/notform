@@ -11,11 +11,8 @@ export default defineConfig({
       'typescript/no-invalid-void-type': 'off',
     },
   },
-  unicorn: {
-    overrides: {
-      'unicorn/consistent-boolean-name': 'off',
-    },
-  },
+  vitest: true,
+  vue: true,
   yaml: {
     pnpmWorkspace: false,
   },
